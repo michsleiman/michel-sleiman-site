@@ -182,6 +182,10 @@ body.sound .dots i:nth-child(2){animation-delay:.2s}body.sound .dots i:nth-child
 #flip .b{opacity:0}
 #pIn{transition:opacity .7s}
 body.flipping #pIn{opacity:0;transition:none}
+/* a direct link: once the loader lifts, the page rises in as one piece, then its own reveals play */
+#panel.deep{transition:none!important}   /* already there as the loader lifts: no glimpse of the scene behind */
+#panel.deep #pIn{animation:deepIn 1.1s cubic-bezier(.2,.8,.2,1) .35s both}
+@keyframes deepIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
 body.flipping #panel.open{transition:opacity 1.2s ease-in}
 #scope{position:fixed;inset:0;z-index:60;pointer-events:none;background:#08080a;opacity:0;transition:opacity .45s cubic-bezier(.4,0,.2,1) .28s}
 #scope.in{opacity:1;transition:opacity .5s cubic-bezier(.4,0,.2,1)}
@@ -199,6 +203,20 @@ body.scoping #intro,body.scoping #hint,body.scoping #bubble{opacity:0!important}
 #panel>.bar .ttl{font:600 15px var(--sans)}
 #panel>.bar .acts{display:flex;gap:8px}
 #panel .inner{max-width:1120px;margin:0 auto;padding:72px 32px 140px}
+#panel.framed{display:flex;flex-direction:column;overflow:hidden}#panel.framed .inner{flex:1;max-width:none;width:100%;padding:0;min-height:0}.p-frame{display:block;width:100%;height:100%;border:0;background:#fff}
+/* chapter links live in the panel bar, between the title and the buttons */
+.pnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 20px;min-width:0}.pnav:empty{display:none}.pnav::-webkit-scrollbar{display:none}
+.pnav a{flex:none;display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:980px;font:500 13px var(--sans);color:var(--ink2);text-decoration:none;transition:background .3s,color .3s}
+.pnav a i{font-style:normal;font-weight:600;color:var(--ink3)}.pnav a:hover{background:#f5f5f7}
+.pnav a.on{background:var(--ink);color:#fff}.pnav a.on i{color:rgba(255,255,255,.6)}
+#pIn .cs-rail{visibility:hidden;height:0;padding:0;box-shadow:none;overflow:hidden}   /* the bar above shows it */
+/* over a dark section of a case page, the bar turns dark with it */
+#panel .bar{transition:background .45s ease,border-color .45s ease}#panel .bar .ttl,#panel .bar .pill,.pnav a{transition:color .45s,background .3s}
+#panel.bar-dark .bar{border-color:transparent}#panel.bar-dark .bar .ttl{color:#f5f5f7}
+#panel.bar-dark .bar .pill{background:rgba(255,255,255,.1);color:#f5f5f7;box-shadow:none}
+#panel.bar-dark .pnav a{color:#a1a1a6}#panel.bar-dark .pnav a i{color:#6e6e73}#panel.bar-dark .pnav a:hover{background:rgba(255,255,255,.08)}
+#panel.bar-dark .pnav a.on{background:#f5f5f7;color:#1d1d1f}#panel.bar-dark .pnav a.on i{color:rgba(0,0,0,.45)}
+@media(max-width:900px){#panel .bar{flex-wrap:wrap;row-gap:8px}#panel .bar .ttl{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:10px}#panel .bar .acts{flex:none}.pnav{order:3;width:100%;margin:0 -6px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .p-eye{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
@@ -211,7 +229,7 @@ body.scoping #intro,body.scoping #hint,body.scoping #bubble{opacity:0!important}
 .p-meta dt{font:500 13px var(--sans);color:var(--ink2)}
 .p-meta dd{margin-top:4px;font:600 19px/1.3 var(--sans);letter-spacing:-.02em}
 .p-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin:0 0 64px}
-.p-stats b{display:block;font-size:clamp(52px,6vw,80px);line-height:1;font-weight:600;letter-spacing:-.05em;background:linear-gradient(120deg,var(--ink),#86868b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p-stats b{display:block;font-size:clamp(52px,6vw,80px);line-height:1;font-weight:600;letter-spacing:-.05em;color:var(--ink);padding-bottom:.14em;margin-bottom:-.14em}
 .p-stats span{display:block;margin-top:10px;font:500 15px var(--sans);color:var(--ink2)}
 .p-gal{columns:2;column-gap:24px}
 .p-gal figure{break-inside:avoid;margin:0 0 24px;border-radius:22px;overflow:hidden;background:#f5f5f7}
@@ -812,7 +830,7 @@ body.outside #hudBR,body.outside #prog{opacity:0;pointer-events:none}
   <h2>Work</h2>
   <ul>
     <li><h3>Spectra</h3><p>AI tool: a color engine designed for how humans see color, fully designed, built and deployed with AI.</p></li>
-    <li><h3>AI design transformation</h3><p>How AI is changing the way design gets made, one process end to end.</p></li>
+    <li><h3>Reinventing how designers design</h3><p>How AI is changing the way design gets made, one process end to end.</p></li>
     <li><h3>Armani/Casa</h3><p>Bringing Armani/Casa's Milan Design Week exhibition at Palazzo Orsini to a global audience.</p></li>
     <li><h3>Moncler</h3><p>A redesign proposal for Moncler's product page, from friction to confidence.</p></li>
     <li><h3>SHAA Live</h3><p>Turning live streams into interactive, shoppable experiences.</p></li>
@@ -833,7 +851,7 @@ body.outside #hudBR,body.outside #prog{opacity:0;pointer-events:none}
 <div id="labels"></div>
 <div id="bubble"></div><div id="tip"></div><div id="voiceBar" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="al">Connecting…</span><span class="tm"></span><button class="x" type="button">End</button></div> <div id="scope"><div class="view"></div><div class="ring"></div><span>Mount Royal, through Michel's telescope · click to step back</span></div>
 <div id="veil"></div>
-<div id="panel"><div class="bar"><span class="ttl" id="pTtl"></span><span class="acts"><button class="pill" id="pPrev">‹</button><button class="pill" id="pNext">›</button><button class="pill" id="pClose">Close</button></span></div><div class="inner" id="pIn"></div></div>
+<div id="panel"><div class="bar"><span class="ttl" id="pTtl"></span><nav class="pnav" id="pNav" aria-label="Sections"></nav><span class="acts"><button class="pill" id="pPrev">‹</button><button class="pill" id="pNext">›</button><button class="pill" id="pClose">Close</button></span></div><div class="inner" id="pIn"></div></div>
 <footer id="footer" aria-label="Footer">
   <div class="fcol brand"><div class="fk">Michel Sleiman</div><p>Designing products people love, and systems teams trust.</p><small>© Michel Sleiman · Design | Strategy</small></div>
   <div class="fcol"><div class="fk">Floors</div><a href="#" data-floor="0">Who I am</a><a href="#" data-floor="1">AI Lab</a><a href="#" data-floor="2">Studio</a><a href="#" data-floor="3">Systems</a></div>
@@ -888,7 +906,7 @@ const WORK = [
   {id:"spectra", floor:1, t:.27, label:"Spectra", kind:"AI tool", cover:P.spectra.cover, gallery:P.spectra.gallery, wide:true,
    desc:"A color engine designed for how humans see color, not how math describes it.",
    extra:"Fully designed, built, and deployed with AI.", meta:[["Type","AI tool"],["Tech stack","Google AI Studio • GitHub • Vercel"]], link:["Explore tool","https://color-with-spectra.vercel.app/"]},
-  {id:"ai-process", floor:1, t:.73, label:"AI design transformation", kind:"Process", text:true, draft:true,
+  {id:"ai-process", floor:1, t:.73, label:"Reinventing how designers design", kind:"Process", cover:["ai-process-hero.png", 1600, 900], page:"case/ai-process.html",
    desc:"How we're transforming the way design gets made with AI — one process, end to end.", meta:[["Status","In progress"]]},
   {id:"armani", floor:2, t:.11, label:"Armani/Casa", kind:"", cover:P.armani.cover, gallery:P.armani.gallery,
    desc:"Bringing Armani's exhibition from Milan to the world.", meta:[["Agency","SHAA"],["Date","April 2023"],["Venue","Palazzo Orsini, Milano"]]},
@@ -2587,7 +2605,9 @@ function artRect(mesh){
 }
 // one continuous move: the camera flies in, centred, until the picture is exactly the size it has on the page; the world turns white
 // around it during the flight; then its corners round and it slides into its place on the page
-function flyFlip(mesh, fromSrc, toFile, open, pick){
+const rectIn = el=>{ const r = el.getBoundingClientRect(), fe = el.ownerDocument.defaultView.frameElement; if(!fe) return r;
+  const f = fe.getBoundingClientRect(); return { left: r.left + f.left, top: r.top + f.top, width: r.width, height: r.height }; };
+function flyFlip(mesh, fromSrc, toFile, open, pick, late=false){
   document.getElementById("flip")?.remove();
   const ov = document.createElement("div"); ov.id = "flip";
   const px = r => ({ left: r.left+"px", top: r.top+"px", width: r.width+"px", height: r.height+"px" });
@@ -2596,11 +2616,15 @@ function flyFlip(mesh, fromSrc, toFile, open, pick){
   document.body.appendChild(ov);
   document.body.classList.add("flipping");               // the page fades in white over the flight, its content held back
   open();
-  const tgt = pick();
-  if(!tgt){ document.body.classList.remove("flipping"); ov.remove(); return false; }
-  const box = tgt.closest(".rv"); if(box){ box.classList.remove("rv"); box.style.transitionDelay = ""; }
-  tgt.style.transition = "none"; tgt.style.transform = "none"; tgt.style.visibility = "hidden";
-  const r = tgt.getBoundingClientRect(), rad = getComputedStyle(tgt.closest(".p-hero,.ph,figure") || tgt).borderRadius || "0px";
+  let tgt = pick();
+  if(!tgt && !late){ document.body.classList.remove("flipping"); ov.remove(); return false; }
+  const hold = t=>{ const box = t.closest(".rv"); if(box){ box.classList.remove("rv"); box.style.transitionDelay = ""; }
+    t.style.transition = "none"; t.style.transform = "none"; t.style.visibility = "hidden"; };
+  if(tgt) hold(tgt);
+  // a case page in a frame loads during the flight: size the camera stop from where its hero will sit, then find it on arrival
+  const estW = innerWidth >= 1180 ? 1120 : innerWidth - (innerWidth <= 760 ? 40 : 64);
+  let r = tgt ? rectIn(tgt) : { left: (innerWidth - estW)/2, top: innerHeight*.45, width: estW, height: estW*900/1600 };
+  let rad = tgt ? getComputedStyle(tgt.closest(".p-hero,.ph,figure") || tgt).borderRadius || "0px" : "28px";
   ov.querySelector(".b").animate([{opacity:0},{opacity:1}], { duration: 600, delay: 400, fill: "forwards" });
   // where the camera must stop: the picture's width on screen equals its width on the page, centred
   const c = mesh.getWorldPosition(new THREE.Vector3()), w = mesh.geometry.parameters.width;
@@ -2608,6 +2632,7 @@ function flyFlip(mesh, fromSrc, toFile, open, pick){
   const d = w*innerWidth/(2*Math.tan(hf/2)*r.width);
   flyTo(new THREE.Vector3(c.x, c.y, c.z + d), c, ()=>{
     focus.track = null; focus.done = true;
+    if(late && !tgt){ tgt = pick(); if(tgt){ hold(tgt); r = rectIn(tgt); rad = getComputedStyle(tgt.closest(".p-hero") || tgt).borderRadius || rad; } else { ov.animate([{opacity:1},{opacity:0}], { duration: 500, fill: "forwards" }).onfinish = ()=>ov.remove(); document.body.classList.remove("flipping"); return; } }
     const now = { left: parseFloat(ov.style.left), top: parseFloat(ov.style.top), width: parseFloat(ov.style.width), height: parseFloat(ov.style.height) };
     const mid = { left: (innerWidth - r.width)/2, top: (innerHeight - r.height)/2, width: r.width, height: r.height };
     const D = 1300;
@@ -2616,7 +2641,7 @@ function flyFlip(mesh, fromSrc, toFile, open, pick){
       { ...px(mid), borderRadius: rad, easing: "cubic-bezier(.65,0,.25,1)", offset: .3 },   // corners round
       { ...px(r),   borderRadius: rad }                                                      // and it slides into place
     ], { duration: D, fill: "forwards" });
-    setTimeout(()=>document.body.classList.remove("flipping"), D*.45);
+    setTimeout(()=>{ document.body.classList.remove("flipping"); playFrame(); }, D*.45);
     anim.onfinish = ()=>{ tgt.style.visibility = ""; requestAnimationFrame(()=>requestAnimationFrame(()=>ov.remove())); };
   }, true);
   focus.dur = 1.35;
@@ -2633,7 +2658,8 @@ function openWork(i, direct=false){
   const flip = !!s.w.cover && !reduce;
   if(flip){ const tx = s.fading && s.fade.opacity > .5 ? s.fade.map : s.mat.map;
     if(flyFlip(s.art, tx && tx.image && tx.image.src ? tx.image.src : imgSrc(s.w.cover[0]), s.w.cover[0], ()=>showWork(s.w),
-      ()=>$("#pIn").querySelector(s.w.about ? ".about-top .ph img" : ".p-hero img"))) return; }
+      ()=>{ if(s.w.page){ const f = $("#pIn iframe.p-frame"), d = f && f.contentDocument; return d && d.readyState !== "loading" ? d.querySelector(".p-hero img") : null; }
+        return $("#pIn").querySelector(s.w.about ? ".about-top .ph img" : ".p-hero img"); }, !!s.w.page)) return; }
   flyTo(new THREE.Vector3(c.x, c.y, c.z + Math.max(2.6, (s.iw*.7)/Math.tan(hf/2))), c, ()=>showWork(s.w));
 }
 function openAlbum(ai, ph){
@@ -2644,7 +2670,7 @@ function openAlbum(ai, ph){
       flyTo(new THREE.Vector3(c.x, c.y, c.z + 4.4), c, ()=>showAlbum(ai)); } else showAlbum(ai);
 }
 function showPanel(title, html, accent, ctx){
-  panelCtx = ctx; $("#pTtl").textContent = title; $("#panel").classList.toggle("idx", !!(ctx && ctx.type === "index"));
+  panelCtx = ctx; $("#pTtl").textContent = title; $("#panel").classList.toggle("idx", !!(ctx && ctx.type === "index")); $("#panel").classList.toggle("framed", html.includes('class="p-frame"')); frameReady = false; $("#pNav").innerHTML = ""; $("#panel .bar").style.background = ""; $("#panel").classList.remove("bar-dark");
   $("#panel").style.setProperty("--pa", accent); $("#pIn").innerHTML = html; $("#panel").scrollTop = 0;
   if(!panelOpen){ sfx("click", .6); $("#panel").classList.add("open"); panelOpen = true; panelAt = performance.now(); document.body.style.overflow = "hidden"; sfx("chime"); }
   const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {root:$("#panel"), threshold:.08});
@@ -2653,6 +2679,15 @@ function showPanel(title, html, accent, ctx){
   $("#pIn").querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{ e.preventDefault(); closePanel(); "press" in b.dataset ? goPress(b.dataset.go) : goStation(b.dataset.go); });
 }
 $("#lightbox").onclick = ()=>$("#lightbox").classList.remove("on");
+// a full case study page in the panel: its section links live in the panel bar
+let frameReady = false, deepHold = false;
+function playFrame(){ const f = $("#pIn iframe.p-frame"); if(f && frameReady && !deepHold && !document.body.classList.contains("flipping")) f.contentWindow.postMessage({ cs: "play" }, "*"); }
+addEventListener("message", e=>{ const f = $("#pIn iframe.p-frame"), d = e.data || {}; if(!f || e.source !== f.contentWindow) return;
+  if(d.cs === "ready"){ frameReady = true; playFrame(); }
+  if(d.cs === "nav"){ const n = $("#pNav"); n.innerHTML = d.links.map((l,k)=>`<a href="#" data-id="${l.id}"><i>${String(k+1).padStart(2,"0")}</i>${l.label}</a>`).join("");
+    n.querySelectorAll("a").forEach(a=>a.onclick = ev=>{ ev.preventDefault(); f.contentWindow.postMessage({ cs: "go", id: a.dataset.id }, "*"); }); }
+  if(d.cs === "active") $("#pNav").querySelectorAll("a").forEach(a=>a.classList.toggle("on", a.dataset.id === d.id));
+  if(d.cs === "tone"){ $("#panel .bar").style.background = d.bg; $("#panel").classList.toggle("bar-dark", !!d.dark); } });
 // closing a piece: its picture leaves the page, shrinks and lands back on its wall
 function closeFlip(){
   if(reduce || !panelCtx) return;
@@ -2672,7 +2707,7 @@ function closeFlip(){
     if(u < 1) requestAnimationFrame(step); else ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" }).onfinish = ()=>ov.remove(); };
   requestAnimationFrame(step);
 }
-function closePanel(){ document.getElementById("flip")?.remove(); document.getElementById("flipBack")?.remove(); closeFlip(); setHash(""); $("#panel").classList.remove("open"); $("#veil").classList.remove("on"); panelOpen = false; document.body.style.overflow = ""; focus = null; releasing = 1.2; lastMove = performance.now(); sfx("air"); }
+function closePanel(){ if(deepSnap){ deepSnap = false; cur = scrollY; snapCam = true; } document.getElementById("flip")?.remove(); document.getElementById("flipBack")?.remove(); closeFlip(); setHash(""); $("#panel").classList.remove("open"); $("#veil").classList.remove("on"); panelOpen = false; document.body.style.overflow = ""; focus = null; releasing = 1.2; lastMove = performance.now(); sfx("air"); }
 $("#pClose").onclick = closePanel;
 $("#pPrev").onclick = ()=>stepPanel(-1); $("#pNext").onclick = ()=>stepPanel(1);
 function stepPanel(d){ if(panelCtx && panelCtx.type === "index") return;
@@ -2800,7 +2835,8 @@ function bindCase(){
   }
 
   // chapter bar: jump to a chapter, and light the one you're reading
-  const links = [...I.querySelectorAll(".cs-rail a")];
+  { const r = I.querySelector(".cs-rail"); if(r) $("#pNav").innerHTML = r.innerHTML; }   // the chapter bar moves up into the panel bar
+  const links = [...$("#pNav").querySelectorAll("a"), ...I.querySelectorAll(".cs-rail a")];
   links.forEach(a=>a.onclick = e=>{ e.preventDefault(); const t = I.querySelector("#ch-" + a.dataset.to); if(t) P.scrollTo({ top: t.offsetTop - 40, behavior: "smooth" }); });
   if(links.length){ const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle("on", l.dataset.to === e.target.dataset.ch)); const on = links.find(l=>l.classList.contains("on")); on && on.scrollIntoView({ block: "nearest", inline: "center" }); } }), { root: P, rootMargin: "-45% 0px -50% 0px" }); I.querySelectorAll(".cs-ch").forEach(c=>io.observe(c)); }
   // building: tabs
@@ -2837,6 +2873,7 @@ function showWork(w){
   const i = WORK.indexOf(w), F = FLOORS[w.floor]; setHash(w.id);
   if(w.about) return showAbout(i);
   if(w.contact) return showContact(i);
+  if(w.page) return showPanel(w.label, `<iframe class="p-frame" src="${w.page}" title="${w.label}"></iframe>`, "#0071e3", {type:"work", i});   // a full case study page of its own
   const C = CASES[w.id];
   if(C){
     showPanel(w.label, `
@@ -3260,19 +3297,21 @@ function onResize(){
   const frac = TOTAL ? cur/TOTAL : 0; buildPath(); cur = frac*TOTAL;
 }
 addEventListener("resize", onResize);
-const __msDev = { seg:(type,k)=>{ const g = SEG.find(x=>x.type===type && x.k===k); return g ? [g.a, g.b] : null; }, photo:(ai)=>openAlbum(ai, PHOTOS.find(p=>p.ai===ai)), photos:()=>PHOTOS.map(p=>p.ai+':'+p.k+':'+p.p[0]), tele:()=>openTele(), pigeons:()=>ROOF.pigeons.map(p=>p.state+' '+p.g.position.toArray().map(v=>v.toFixed(1)).join(',')), dbg:()=>({ act: act && act.phase, hov: hovered && hovered.userData, curFloor, introDone, focus: !!focus }), press:(id)=>pressFor(WORK.findIndex(w=>w.id===id)), openWork:(id)=>openWork(WORK.findIndex(w=>w.id===id), true), openAlbum:(i)=>openAlbum(i) };
+const __msDev = { seg:(type,k)=>{ const g = SEG.find(x=>x.type===type && x.k===k); return g ? [g.a, g.b] : null; }, photo:(ai)=>openAlbum(ai, PHOTOS.find(p=>p.ai===ai)), photos:()=>PHOTOS.map(p=>p.ai+':'+p.k+':'+p.p[0]), tele:()=>openTele(), pigeons:()=>ROOF.pigeons.map(p=>p.state+' '+p.g.position.toArray().map(v=>v.toFixed(1)).join(',')), dbg:()=>({ act: act && act.phase, hov: hovered && hovered.userData, curFloor, introDone, focus: !!focus }), press:(id)=>pressFor(WORK.findIndex(w=>w.id===id)), openWork:(id)=>openWork(WORK.findIndex(w=>w.id===id), true), fly:(id)=>openWork(WORK.findIndex(w=>w.id===id)), openAlbum:(i)=>openAlbum(i) };
 if(location.protocol === "file:") $("#fileNote").style.display = "block";
-// a link like …#moncler lands you in front of that work; …#by-the-sea opens that album
+// a link like …#moncler opens that work (and closing it leaves you in front of it); …#by-the-sea opens that album
+let deepSnap = false;
+function deepIn(open){ const P = $("#panel"); deepHold = true; P.classList.add("deep"); open();
+  setTimeout(()=>{ deepHold = false; playFrame(); }, 650);          // a case page starts its intro as the page settles
+  setTimeout(()=>P.classList.remove("deep"), 1700); }
 function routeHash(){
   const id = decodeURIComponent(location.hash.slice(1)); if(!id) return;
   const w = WORK.find(w=>w.id===id), ai = ALBUMS.findIndex(a=>a.id===id); if(!w && ai < 0) return;
-  (function wait(){ if(!introDone) return setTimeout(wait, 120);
-    if(w){ if(panelOpen) closePanel(); setHash(id); goStation(id);
-      const wi = WORK.findIndex(x=>x.id===id); let n = 0;
-      (function arrive(){ if(++n > 120) return;   // he walks there, settles, then presses the button himself
-        if(trip || act || panelOpen || Math.abs(cur - scrollY) > 1.5) return setTimeout(arrive, 120);
-        setTimeout(()=>{ if(!panelOpen && !act && !pressFor(wi)) openWork(wi); }, 500); })();
-    } else openAlbum(ai); })();
+  (function wait(){ if(!started) return setTimeout(wait, 120);   // straight in: the piece opens as the loader lifts
+    if(!introDone) introT = INTRO;   // the building is already standing behind it
+    if(w){ if(panelOpen) closePanel(); const wi = WORK.findIndex(x=>x.id===id), sg = SEG.find(s=>s.station === STATIONS[wi].i);
+      if(sg) scrollTo(0, sg.a + sg.len*.4); deepSnap = true; deepIn(()=>openWork(wi, true));   // close it and you're standing at that work
+    } else deepIn(()=>openAlbum(ai)); })();
 }
 addEventListener("hashchange", routeHash); routeHash();
 const ENVMATS = []; { const seen = new Set(); scene.traverse(o=>{ const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m=>{ if(m && m.isMeshStandardMaterial && !seen.has(m)){ seen.add(m); ENVMATS.push([m, m.envMapIntensity]); } }); }); }
