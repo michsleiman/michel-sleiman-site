@@ -654,15 +654,15 @@ section+section{margin-top:-1px}   /* sections overlap by a pixel: no hairline s
 .embedded{--navh:0px}.embedded .nav{display:none}   /* inside the portfolio, the panel bar carries the section links */
 /* intro: the portfolio's case-study opening, rule for rule (title, tagline, hero, summary, role, numbers) */
 .hold section.hero .rv{opacity:0!important;transform:translateY(28px)!important;transition:none!important}   /* inside the portfolio, the intro waits for the panel to be on screen */
-.hold section.hero .hero-ph{transform:scale(1.04)!important;transition:none!important}
+
 section.hero{background:#fff;text-align:left;padding:72px 0 120px;overflow:visible}
 .hero .wrap{max-width:1120px;padding:0 32px}
 .hero .p-eye{font:500 11px/1.4 var(--text);letter-spacing:.24em;text-transform:uppercase;color:#6e6e73}
-.hero .p-title{font:400 clamp(52px,7.5vw,108px)/1 var(--serif)!important;letter-spacing:-.015em!important;margin-top:12px;color:#1d1d1f}
+.hero .p-title{font:400 clamp(44px,5.6vw,80px)/1 var(--serif)!important;letter-spacing:-.015em!important;margin-top:12px;color:#1d1d1f}
 .hero .tag-link{color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:#aeaeb2;transition:text-decoration-color .2s}.hero .tag-link:hover{text-decoration-color:currentColor}
-.hero .p-tag{font:400 clamp(22px,2.1vw,28px)/1.35 var(--text);letter-spacing:-.015em;color:#6e6e73;max-width:34ch;margin-top:18px}
+.hero .p-tag{font:400 clamp(18px,1.55vw,21px)/1.4 var(--text);letter-spacing:-.01em;color:#6e6e73;max-width:40ch;margin-top:14px}
 .hero .p-hero{margin:56px -32px 0;border-radius:28px;overflow:hidden;background:#f5f5f7}
-.hero .p-hero .hero-ph{display:block;width:100%;height:auto;aspect-ratio:1600/1050;background:#e3d3c6;transform:scale(1.04);transition:transform 2.2s cubic-bezier(.2,.8,.2,1)}
+.hero .p-hero .hero-ph{display:block;width:100%;height:auto;aspect-ratio:1600/1050;background:#e3d3c6;}
 .hero .p-hero.in .hero-ph{transform:none}
 .hero .cs-sum{margin-top:64px}
 .hero .cs-sum .lead{font:400 clamp(21px,1.9vw,25px)/1.55 var(--text);letter-spacing:-.012em;color:#1d1d1f;max-width:46ch;margin:0;text-wrap:pretty}
@@ -683,6 +683,18 @@ h1,h2{font-family:var(--serif)!important;font-weight:400!important;letter-spacin
 h1 b,h2 b{font-weight:500}
 .ek{font-family:var(--text)!important;font-weight:500!important;font-size:12px!important;letter-spacing:.22em!important;text-transform:uppercase;color:var(--muted)!important}
 .dark .ek,[class*="dark"] .ek{color:var(--muted-dark)!important}
+
+/* ---- next project ---- */
+.nx{background:#000;color:#f5f5f7;padding:clamp(120px,18vh,200px) 0 clamp(72px,12vh,140px)}
+.nx a{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:28px;border-top:1px solid #2c2c2e;color:#f5f5f7;text-decoration:none}
+.nx span{font:500 12px var(--text);letter-spacing:.16em;text-transform:uppercase;color:#6e6e73}
+.nx b{display:block;font:400 clamp(32px,3.6vw,48px)/1.1 var(--serif);letter-spacing:-.015em;margin-top:10px;transition:color .3s}
+.nx em{display:block;font:400 15px/1.5 var(--text);font-style:normal;color:#86868b;margin-top:6px;max-width:52ch}
+.nx i{color:#86868b;transition:transform .45s cubic-bezier(.2,.8,.2,1),color .3s;padding-bottom:6px}
+.nx a:hover i{transform:translateX(8px);color:#f5f5f7}
+.nx a:hover b{color:#d2d2d7}
+.nx svg{width:28px;height:28px;display:block}
+@media(max-width:760px){.nx em{font-size:14px}.nx svg{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -861,6 +873,20 @@ h1 b,h2 b{font-weight:500}
 <div class="gps" data-mode="fix"></div>
 </div>
 </section>
+
+<!-- NEXT PROJECT -->
+<section class="nx" id="nextp">
+<div class="wrap">
+<a id="nxa" href="../#spectra" data-id="spectra"><div><span>Next project</span><b>Spectra</b><em>A colour engine designed for how humans see colour, not how maths describes it.</em></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+</div>
+</section>
+<script>
+(function(){var a=document.getElementById('nxa');
+  /* inside the portfolio, the portfolio says which project is next and opens it */
+  addEventListener('message',function(e){var d=e.data||{};if(d.cs==='next'&&d.id){a.dataset.id=d.id;a.href='../#'+d.id;a.querySelector('b').textContent=d.label;a.querySelector('em').textContent=d.desc}});
+  a.addEventListener('click',function(e){if(window.top!==window){e.preventDefault();parent.postMessage({cs:'next',id:a.dataset.id},'*')}});
+})();
+</script>
 
 
 <script>
@@ -1343,10 +1369,12 @@ h1 b,h2 b{font-weight:500}
   function upd(){ var y=innerHeight*.35, on=null; secs.forEach(function(el,i){ if(el && el.getBoundingClientRect().top<y) on=links[i].id; });
     if(on!==cur){ cur=on; parent.postMessage({cs:'active',id:on},'*'); }
     // the colour right under the panel bar, so the bar can match the section
+    // the bar only ever goes light or dark: coloured things under it (chart bars, swatches, cards) are skipped
     var el=document.elementFromPoint(innerWidth/2,1), bg='';
-    while(el && el!==document.documentElement){ var c=getComputedStyle(el).backgroundColor; if(c && c!=='transparent' && !/^rgba\(.*,\s*0\)$/.test(c)){ bg=c; break; } el=el.parentElement; }
+    while(el && el!==document.documentElement){ var c=getComputedStyle(el).backgroundColor, v=(c.match(/[\d.]+/g)||[]).map(Number);
+      if(v.length>=3 && !(v.length>3 && v[3]<.9) && Math.max(v[0],v[1],v[2])-Math.min(v[0],v[1],v[2])<24){ bg=c; break; } el=el.parentElement; }
     bg=bg||getComputedStyle(document.body).backgroundColor;
-    if(bg!==tone){ tone=bg; var m=bg.match(/\d+(\.\d+)?/g)||[255,255,255], L=(.2126*m[0]+.7152*m[1]+.0722*m[2])/255; parent.postMessage({cs:'tone',bg:bg,dark:L<.45},'*'); } }
+    if(bg!==tone){ tone=bg; var m=bg.match(/\d+(\.\d+)?/g)||[255,255,255], L=(.2126*m[0]+.7152*m[1]+.0722*m[2])/255; parent.postMessage({cs:'tone',bg:L<.45?'rgb(0,0,0)':'rgb(255,255,255)',dark:L<.45},'*'); } }
   addEventListener('scroll',upd,{passive:true}); upd();
   addEventListener('message',function(e){ var d=e.data||{}; if(d.cs==='play'){ document.documentElement.classList.remove('hold'); } if(d.cs==='go'){ var el=document.getElementById(d.id); if(el) el.scrollIntoView({behavior:'smooth'}); } });
 })();

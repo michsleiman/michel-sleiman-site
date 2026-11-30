@@ -220,8 +220,8 @@ body.scoping #intro,body.scoping #hint,body.scoping #bubble{opacity:0!important}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .p-eye{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
-.p-title{font:400 clamp(52px,7.5vw,108px)/1 var(--serif);letter-spacing:-.015em;margin-top:12px}
-.p-tag{font:400 clamp(22px,2.1vw,28px)/1.35 var(--sans);letter-spacing:-.015em;color:var(--ink2);max-width:34ch;margin-top:18px}
+.p-title{font:400 clamp(44px,5.6vw,80px)/1 var(--serif);letter-spacing:-.015em;margin-top:12px}
+.p-tag{font:400 clamp(18px,1.55vw,21px)/1.4 var(--sans);letter-spacing:-.01em;color:var(--ink2);max-width:40ch;margin-top:14px}
 .p-hero{margin:56px -32px 0;border-radius:28px;overflow:hidden;background:#f5f5f7;position:relative}
 .p-hero img{display:block;width:100%;height:auto;transform:scale(1.04);transition:transform 2.2s cubic-bezier(.2,.8,.2,1)}
 #panel.open .p-hero img{transform:none}
@@ -901,7 +901,7 @@ const LINES = {
 };
 const AGAIN = ["Back for another look?", "Good call, this one's worth a second look.", "Missed something? Step back in.", "Couldn't stay away, huh?"];   // what he says at a piece you've already opened
 const WORK = [
-  {id:"about", floor:0, t:.3, label:"Michel Sleiman", kind:"Who I am", cover:P.about.cover, about:true,
+  {id:"about", floor:0, t:.854, label:"Michel Sleiman", kind:"Who I am", cover:P.about.cover, about:true,
    desc:"Michel Sleiman\nSenior Product Designer"},
   {id:"ai-process", floor:1, t:.27, label:"Reinventing how designers design", kind:"Process", cover:["ai-process-cover.jpg", 1600, 1050], page:"case/ai-process.html",
    desc:"An agency design process, rebuilt around AI.\u2028An internal initiative at Datmos.", meta:[["Status","In progress"]]},
@@ -1096,7 +1096,7 @@ const fy = k => -k*H;
 const side = k => k%2===0 ? 1 : -1;
 const xi = k => side(k)*(W/2 - S);
 const xo = k => side(k)*(W/2 - 1.2);
-const xa = k => k===0 ? -W/2+5 : xo(k-1);
+const xa = k => k===0 ? 2.5 : xo(k-1);   // he starts mid-roof, by the telescope, with the badge a few steps ahead
 const xe = k => k===LAST ? DOORX : xi(k);
 const inner0 = k => k===0 ? -W/2+5 : -side(k)*(W/2 - S);
 const stationX = (k,t) => lerp(inner0(k), xe(k), t);
@@ -1143,7 +1143,8 @@ box(.3, 1.05, D + 1.4, M.white, -W/2 - ROOFEXT + .15, fy(0) + .52, -.2);   // le
 box(W + 3.35, .06, .42, M.alu, -.2, fy(0) + 1.08, -D/2 - .75, false); box(.42, .06, D + 1.5, M.alu, -W/2 - ROOFEXT + .15, fy(0) + 1.08, -.2, false);   // metal copings
 // pergola
 {
-  const px0 = W/2 - S - 9.5, px1 = W/2 - S - .8, pz0 = -D/2 + .2, pz1 = -D/2 + 4.8, top = fy(0) + 3.4;
+  const px0 = -11.0, px1 = -2.6,   // over the west terrace, where the badge used to hang
+  pz0 = -D/2 + .2, pz1 = -D/2 + 4.8, top = fy(0) + 3.4;
   for(const x of [px0, px1]) for(const z of [pz0, pz1]) box(.22, 3.4, .22, M.white, x, fy(0) + 1.7, z);
   box(px1 - px0 + .4, .26, .26, M.white, (px0+px1)/2, top, pz0); box(px1 - px0 + .4, .26, .26, M.white, (px0+px1)/2, top, pz1);
   const n = 36, g = new THREE.BoxGeometry(.09, .22, pz1 - pz0 + .6), im = new THREE.InstancedMesh(g, M.oak, n); im.castShadow = true;
@@ -1343,16 +1344,18 @@ const CITY = { night:[], cross:null, beacon:null, bridgeLights:null, wheelLights
   const quay = new THREE.Mesh(new THREE.BoxGeometry(900, 1.2, 3), stone); quay.position.set(0, GY - .6, -21.5); add2(quay);
   // the Cité du Havre spit that carries Habitat 67
   const spit = new THREE.Mesh(new THREE.BoxGeometry(110, 1.2, 40), M.sand); spit.position.set(-56, GY - .6, -41); spit.receiveShadow = true; add2(spit);
-  const water = CITY.water = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshStandardMaterial({color:0x7f9cb0, roughness:.12, metalness:.08, envMapIntensity:.55}));
-  water.rotation.x = -Math.PI/2; water.position.set(0, WY, -400); add2(water);
+  const water = CITY.water = new THREE.Mesh(new THREE.PlaneGeometry(1400, 172),   // the river only, quay to quay: nothing hidden under the ground planes to z-fight
+    new THREE.MeshStandardMaterial({color:0x7f9cb0, roughness:.12, metalness:.08, envMapIntensity:.55}));
+  water.rotation.x = -Math.PI/2; water.position.set(0, WY, -106.5); add2(water);
   // ripples calculated per pixel from the water's real position: crisp up close, calming to a smooth surface in the distance
   water.material.roughness = .1;
   water.material.onBeforeCompile = sh=>{
     sh.uniforms.uWT = WATERT;
     sh.vertexShader = "varying vec3 vWPos;\n" + sh.vertexShader.replace("#include <project_vertex>", "#include <project_vertex>\n vWPos = (modelMatrix*vec4(transformed,1.)).xyz;");
-    sh.fragmentShader = "varying vec3 vWPos; uniform float uWT;\nvec2 wv(vec2 p, vec2 d, float L, float sp, float a){ float k = 6.2831853/L; return d*(a*k*cos(dot(d,p)*k + uWT*sp*k)); }\n" +
-      sh.fragmentShader.replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n reflectedLight.directSpecular *= vec3(.32, .5, .95); reflectedLight.indirectSpecular *= vec3(.5, .68, 1.0);").replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
-      { float amp = 1. - smoothstep(12., 150., length(vWPos - cameraPosition));
+    sh.fragmentShader = "varying vec3 vWPos; uniform float uWT;\nfloat gFW;\nvec2 wv(vec2 p, vec2 d, float L, float sp, float a){ float k = 6.2831853/L; return d*(a*k*cos(dot(d,p)*k + uWT*sp*k))*(1. - smoothstep(L*.12, L*.45, gFW)); }\n" +
+      sh.fragmentShader.replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n reflectedLight.directSpecular *= vec3(.32, .5, .95); reflectedLight.indirectSpecular *= vec3(.5, .68, 1.0)*mix(.55, 1., smoothstep(.0, .25, abs(normalize(cameraPosition - vWPos).y)));").replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      { vec3 vv = normalize(cameraPosition - vWPos); gFW = length(fwidth(vWPos.xz));   // waves smaller than a few pixels are filtered out, so the surface never shimmers seen edge-on
+        float amp = (1. - smoothstep(12., 150., length(vWPos - cameraPosition)))*mix(.55, 1., smoothstep(.02, .2, vv.y));
         if(amp > .001){ vec2 p = vWPos.xz;
           float wpat = .55 + .45*sin(p.x*.043 + p.y*.021 + uWT*.07)*sin(p.x*-.017 + p.y*.039 - uWT*.05);
           vec2 g = wv(p, vec2(.6,.8), 13., 1.1, .06) + wv(p, vec2(-.8,.6), 8.3, .9, .04) + wv(p, vec2(.28,-.96), 5.1, .75, .026)
@@ -1397,7 +1400,12 @@ const CITY = { night:[], cross:null, beacon:null, bridgeLights:null, wheelLights
     const p = add2(new THREE.Mesh(new THREE.ConeGeometry(8.2, 12, 4), new THREE.MeshStandardMaterial({color:0xb8c5bd, roughness:.6, metalness:.3}))); p.rotation.y = Math.PI/4; p.position.set(x, GY + 80, z); }
   // 1250 René-Lévesque: slim tower with a canted crown
   { const x = -92, z = -312; const a = add2(new THREE.Mesh(unit, tower)); a.scale.set(13, 64, 9); a.position.set(x, GY, z);
-    const c = add2(new THREE.Mesh(new THREE.CylinderGeometry(3.5, 6.6, 9, 4), tower)); c.rotation.y = Math.PI/4; c.scale.set(1.4,1,1); c.position.set(x, GY + 68, z); }
+    // a crown of two quiet setbacks, a glass lantern and a thin cap, instead of a heavy hipped hat
+    for(const [w, h, d, y0] of [[11.6, 3.2, 7.8, 64], [10.2, 2.8, 6.6, 67.2]]){ const sb = add2(new THREE.Mesh(unit, tower)); sb.scale.set(w, h, d); sb.position.set(x, GY + y0, z); }
+    const glassM = new THREE.MeshStandardMaterial({color:0xc9d4da, roughness:.18, metalness:.45, envMapIntensity:1, emissive:0xffe2b0, emissiveIntensity:0}); CITY.night.push([glassM, .9]);
+    const ln = add2(new THREE.Mesh(unit, glassM)); ln.scale.set(7.4, 4.2, 4.8); ln.position.set(x, GY + 70, z);
+    const cap = add2(new THREE.Mesh(unit, tower)); cap.scale.set(8.2, .45, 5.6); cap.position.set(x, GY + 74.2, z);
+    const mast = add2(new THREE.Mesh(new THREE.CylinderGeometry(.12, .2, 6, 8), tower)); mast.position.set(x, GY + 77.6, z); }
   // a darker tower for contrast in the skyline
   { const a = add2(new THREE.Mesh(unit, facade(new THREE.MeshStandardMaterial({color:0x9d9a95, roughness:.45, metalness:.15, emissive:0xffffff, emissiveIntensity:0}), { bay: 1.6, fl: 3.7, tint: .9, lit: .7 }))); a.scale.set(12, 46, 12); a.position.set(44, GY, -275); CITY.night.push([a.material, 1.2]); }
   // Mount Royal and its cross
@@ -1774,10 +1782,13 @@ function buildBadge(g, ww, wh, i){
   const clipM = new THREE.MeshStandardMaterial({ color: 0xd9dadc, roughness: .25, metalness: .9 });
   const clip = new THREE.Mesh(new RoundedBoxGeometry(.2, .26, .05, 2, .02), clipM); clip.position.set(0, top - .02, .13); g.add(clip);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(.07, .014, 8, 24), clipM); ring.position.set(0, top + .16, .1); g.add(ring);
-  const lanM = new THREE.MeshStandardMaterial({ color: 0x2e2e30, roughness: .85 });
-  const cy = BADGE.cordH - BADGE.sag;
-  for(const sx of [-1, 1]) strap(g, new THREE.Vector3(sx*.04, top + .22, .1), new THREE.Vector3(sx*.32, cy - .02, BADGE.cordZ), lanM);
-  const fold = new THREE.Mesh(new THREE.BoxGeometry(.72, .012, .085), lanM); fold.position.set(0, cy + .03, BADGE.cordZ); g.add(fold);   // looped over the cord
+  // one soft fabric lanyard: up from the clip in front of the cord, folded tightly over it, and back down behind it to the same clip
+  const cy = BADGE.cordH - BADGE.sag, cz = BADGE.cordZ, V = (x,y,z)=>new THREE.Vector3(x,y,z), R = .028;   // R: the fold hugs the cord
+  const path = new THREE.CatmullRomCurve3([V(-.035, top + .2, .1), V(-.03, (top + cy)/2, (.1 + cz + R)/2), V(-.02, cy - .18, cz + R), V(-.012, cy - .03, cz + R), V(0, cy + R*.95, cz), V(.012, cy - .03, cz - R), V(.02, cy - .18, cz - R), V(.03, (top + cy)/2, (.1 + cz - R)/2), V(.035, top + .2, .1)], false, "centripetal");
+  const N = 140, half = .046, pos = [], idx = [];
+  for(let j=0;j<=N;j++){ const p0 = path.getPointAt(j/N); pos.push(p0.x - half, p0.y, p0.z, p0.x + half, p0.y, p0.z); if(j < N){ const a = j*2; idx.push(a, a+1, a+2, a+1, a+3, a+2); } }
+  const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); lg.setIndex(idx); lg.computeVertexNormals();
+  const lan = new THREE.Mesh(lg, new THREE.MeshStandardMaterial({ color: 0x2b2b2e, roughness: .88, side: THREE.DoubleSide })); lan.castShadow = true; g.add(lan);
 }
 
 /* ============================ stations ============================ */
@@ -1936,12 +1947,18 @@ CUR = FG[LAST];
   // client logos engraved on a travertine wall
   const lx = stationX(LAST, .22), lw = 9, lh = 3.4;
   box(lw, lh + .6, .3, M.trav, lx, y + (lh+.6)/2, -D/2 + .4);
-  const mg = .65, cols = 5, rowsN = Math.ceil(DATA.logos.length/cols), cellW = (lw - mg*2)/cols, top = y + lh - .55, bot = y + .45, cellH = (top - bot)/rowsN;
-  const hdr = new THREE.Mesh(new THREE.PlaneGeometry(4, .5), new THREE.MeshBasicMaterial({map:labelTex("Brands I've designed for"), transparent:true})); hdr.position.set(lx - lw/2 + mg + 2, y + lh + .02, -D/2 + .56); add(hdr);
+  const mg = .65, cols = 5, rowsN = Math.ceil(DATA.logos.length/cols), cellW = (lw - mg*2)/cols, top = y + lh - .6, bot = y + .45, cellH = (top - bot)/rowsN;
+  // the title is carved into the stone like the logos: centred, small capitals, widely spaced, between two hairlines
+  { const W2 = 2048, H2 = 128, c = document.createElement("canvas"); c.width = W2; c.height = H2; const x = c.getContext("2d"), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    whenFont(()=>{ x.clearRect(0, 0, W2, H2); x.fillStyle = "#fff"; x.font = "500 46px Inter, Helvetica, Arial"; if("letterSpacing" in x) x.letterSpacing = "17px"; x.textAlign = "center"; x.textBaseline = "middle";
+      const txt = "BRANDS I\u2019VE DESIGNED FOR", tw = x.measureText(txt).width; x.fillText(txt, W2/2 + 8, H2/2 + 2);
+      const g = 70, L = 260; x.fillRect(W2/2 - tw/2 - g - L, H2/2, L, 2); x.fillRect(W2/2 + tw/2 + g, H2/2, L, 2); }, t);
+    const hw = lw - 2*mg, hdr = new THREE.Mesh(new THREE.PlaneGeometry(hw, hw*H2/W2), new THREE.MeshStandardMaterial({map:t, transparent:true, color:0x4f473f, roughness:.7})); hdr.position.set(lx, y + lh - .05, -D/2 + .56); add(hdr); }
   DATA.logos.forEach((l, j)=>{ const col = j % cols, row = Math.floor(j/cols);
     const tr = LOGOTRIM[l[0]] || l, t = T(tr[0], false); const a = tr[1]/tr[2], A = cellW*cellH*.2; let pw = Math.sqrt(A*a), ph = Math.sqrt(A/a); if(pw > cellW*.9){ pw = cellW*.9; ph = pw/a; } if(ph > cellH*.5){ ph = cellH*.5; pw = ph*a; } ph = Math.max(ph, Math.min(.16, cellH*.5)); pw = Math.min(ph*a, cellW*.92); ph = pw/a;   // every logo fits its cell
     const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshStandardMaterial({map:t, transparent:true, color:0x4f473f, roughness:.7}));
-    m.position.set(lx - lw/2 + mg + (col + .5)*cellW, top - (row + .5)*cellH, -D/2 + .56); add(m); });
+    const inRow = Math.min(cols, DATA.logos.length - row*cols), off = (cols - inRow)*cellW/2;   // a short last row sits centred
+    m.position.set(lx - lw/2 + mg + off + (col + .5)*cellW, top - (row + .5)*cellH, -D/2 + .56); add(m); });
 }
 CUR = FG[2];
 box(5.4, .08, 1.1, M.walnut, stationX(2,.5), fy(2) + .44, 3.4); BENCHES.push({k:2, x:stationX(2,.5), z:3.4, top:.48});
@@ -2007,7 +2024,7 @@ const ROOF = {};
       bars(M.alu, Array.from({length:7}, (_,i)=>[hx - .78, y0 + .2 + i*.12, -5.5, .03, .02, 1.1]), false); }
     box(.35, .35, 1.1, hvacM, 1.85, y0 + .9, -6.3);
     // mushroom vents
-    for(const [vx, vz] of [[-2.8, -6.0], [-2.1, -6.2], [-13.4, -6.1], [8.6, -6.2]]){ mesh(new THREE.CylinderGeometry(.09, .09, .55, 12), hvacM, vx, y0 + .27, vz); mesh(new THREE.ConeGeometry(.2, .16, 16), hvacM, vx, y0 + .62, vz); }
+    for(const [vx, vz] of [[-1.5, -6.1], [-0.8, -6.3], [-13.4, -6.1], [8.6, -6.2]]){ mesh(new THREE.CylinderGeometry(.09, .09, .55, 12), hvacM, vx, y0 + .27, vz); mesh(new THREE.ConeGeometry(.2, .16, 16), hvacM, vx, y0 + .62, vz); }
     // solar panels, tilted toward the morning sun
     const pc = document.createElement("canvas"); pc.width = 128; pc.height = 192; const px = pc.getContext("2d"); px.fillStyle = "#1c2a44"; px.fillRect(0,0,128,192);
     px.strokeStyle = "rgba(170,190,220,.35)"; px.lineWidth = 2; for(let i=0;i<=4;i++){ px.beginPath(); px.moveTo(i*32,0); px.lineTo(i*32,192); px.stroke(); } for(let j=0;j<=6;j++){ px.beginPath(); px.moveTo(0,j*32); px.lineTo(128,j*32); px.stroke(); }
@@ -2030,7 +2047,7 @@ const ROOF = {};
     add(fim);
   }
   // ---- the telescope, aimed at the cross on Mount Royal ----
-  { const tg = new THREE.Group(); tg.position.set(-1.0, y0, -3.2); add(tg);
+  { const tg = new THREE.Group(); tg.position.set(-22.3, y0, -1.9); add(tg);   // out in the far west corner, by the green roof
     for(let i=0;i<3;i++){ const a = i/3*Math.PI*2 + .5, top = new THREE.Vector3(0, 1.24, 0), foot = new THREE.Vector3(Math.cos(a)*.42, 0, Math.sin(a)*.42), d = foot.clone().sub(top);
       const leg = new THREE.Mesh(new THREE.CylinderGeometry(.016, .02, d.length(), 6), iron); leg.position.copy(top).add(foot).multiplyScalar(.5); leg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.normalize()); leg.castShadow = true; tg.add(leg); }
     const head = new THREE.Mesh(new THREE.SphereGeometry(.06, 12, 8), iron); head.position.y = 1.25; tg.add(head);
@@ -2045,12 +2062,12 @@ const ROOF = {};
   }
   // ---- string lights, zig-zagging over the terrace on slim iron poles ----
   { const AB = STATIONS.find(s=>s.w.about), ax = AB.x, az = WALLZ + BADGE.cordZ;
-    const P = [[-19.5,-6.45,3.2],[-14.5,-1.4,3.0],[ax - BADGE.pole, az, BADGE.cordH],[ax + BADGE.pole, az, BADGE.cordH],[-1.6,-1.4,3.0],[3.4,-6.45,3.2],[6.8,-1.4,3.0],[12.8,-1.2,3.5]];   // the strand climbs to two tall poles and carries the visitor badge
+    const P = [[-19.5,-6.45,3.2],[-14.5,-1.4,3.0],[-7.0,-6.45,3.2],[-1.6,-1.4,3.0],[ax - BADGE.pole, az, BADGE.cordH],[ax + BADGE.pole, az, BADGE.cordH],[12.8,-1.2,3.5]], BI = 4;   // the strand zig-zags over the terrace, then climbs to two tall poles and carries the visitor badge
     P.forEach(([x,z,h],i)=>{ if(i < P.length - 1) mesh(new THREE.CylinderGeometry(.03, .04, h, 8), iron, x, y0 + h/2, z); });
     const wire = [], bulbs = [];
-    for(let i=0;i<P.length-1;i++){ const A = P[i], B = P[i+1], L = Math.hypot(B[0]-A[0], B[1]-A[1]), n = Math.round(L/.18), sag = i === 2 ? BADGE.sag : .55;
+    for(let i=0;i<P.length-1;i++){ const A = P[i], B = P[i+1], L = Math.hypot(B[0]-A[0], B[1]-A[1]), n = Math.round(L/.18), sag = i === BI ? BADGE.sag : .55;
       let prev = null; for(let j=0;j<=n;j++){ const t = j/n, v = new THREE.Vector3(lerp(A[0],B[0],t), y0 + lerp(A[2],B[2],t) - sag*4*t*(1-t), lerp(A[1],B[1],t));
-        if(prev) wire.push(prev, v); prev = v; if(j % 3 === 1 && !(i === 2 && Math.abs(v.x - ax) < .7)) bulbs.push(v.clone().add(new THREE.Vector3(0, -.07, 0))); } }
+        if(prev) wire.push(prev, v); prev = v; if(j % 3 === 1 && !(i === BI && Math.abs(v.x - ax) < .7)) bulbs.push(v.clone().add(new THREE.Vector3(0, -.07, 0))); } }
     add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(wire), new THREE.LineBasicMaterial({color:0x2a2826})));
     ROOF.bulbM = new THREE.MeshStandardMaterial({color:0xfff5df, emissive:0xffbe62, emissiveIntensity:.15, roughness:.3});
     const bim = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 10, 6), ROOF.bulbM, bulbs.length), m = new THREE.Matrix4();
@@ -2230,9 +2247,11 @@ function signUpdate(dt, N){
 CUR = FG[LAST];
 { const pm = new THREE.MeshStandardMaterial({map: ctex(deckC, 26/2.2, 13.4/4.6), roughness:.72, envMapIntensity:.5});   // terrace: timber decking, long boards running out to the water const t = new THREE.Mesh(new THREE.BoxGeometry(26, .72, 13.4), [M.trav, M.trav, pm, M.trav, M.trav, M.trav]); t.position.set(DOORX, fy(LAST) - .36, -13.2); t.castShadow = t.receiveShadow = true; add(t);
   box(26.1, .06, .06, M.alu, DOORX, fy(LAST) - .03, -19.9, false); }
-{ const rail = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.1), M.glass); rail.position.set(DOORX, fy(LAST) + .55, -19.6); add(rail);
+{ // an open rail: oak handrail on slim posts, no glass panels (they caught the sunset and read as an orange wall)
   box(24, .06, .1, M.oak, DOORX, fy(LAST) + 1.12, -19.6); for(let x = DOORX - 12; x <= DOORX + 12.01; x += 4) box(.05, 1.1, .05, M.alu, x, fy(LAST) + .55, -19.6);
-  for(const sx of [-1,1]){ const r = new THREE.Mesh(new THREE.PlaneGeometry(12.6, 1.1), M.glass); r.rotation.y = Math.PI/2; r.position.set(DOORX + sx*12, fy(LAST) + .55, -13.3); add(r); } }
+  box(24, .03, .03, M.alu, DOORX, fy(LAST) + .6, -19.6, false);
+  for(const sx of [-1,1]){ box(.1, .06, 12.6, M.oak, DOORX + sx*12, fy(LAST) + 1.12, -13.3); box(.03, .03, 12.6, M.alu, DOORX + sx*12, fy(LAST) + .6, -13.3, false);
+    for(let z = -19.6 + 4.2; z < -7; z += 4.2) box(.05, 1.1, .05, M.alu, DOORX + sx*12, fy(LAST) + .55, z); } }
 const door = new THREE.Group(); door.position.set(DOORX, fy(LAST), -D/2 - .42); add(door);
 { const pane = new THREE.Mesh(new THREE.PlaneGeometry(4.3, H - .7), M.glass); pane.position.y = (H - .7)/2; door.add(pane);
   for(const dx of [-2.15, 2.15]){ const f = new THREE.Mesh(new THREE.BoxGeometry(.08, H - .7, .1), M.alu); f.position.set(dx, (H - .7)/2, 0); door.add(f); } }
@@ -2627,8 +2646,10 @@ function flyFlip(mesh, fromSrc, toFile, open, pick, late=false){
     t.style.transition = "none"; t.style.transform = "none"; t.style.visibility = "hidden"; };
   if(tgt) hold(tgt);
   // a case page in a frame loads during the flight: size the camera stop from where its hero will sit, then find it on arrival
-  const estW = innerWidth >= 1180 ? 1120 : innerWidth - (innerWidth <= 760 ? 40 : 64);
-  let r = tgt ? rectIn(tgt) : { left: (innerWidth - estW)/2, top: innerHeight*.45, width: estW, height: estW*900/1600 };
+  // the hero's size inside the case page: the frame's width, less the page margins (hero bleeds 32px past the 1056 column on wide screens)
+  const fr = document.querySelector("#pIn iframe.p-frame")?.getBoundingClientRect(), FW = fr && fr.width ? fr.width : innerWidth;
+  const estW = FW > 1180 ? 1120 : FW - (FW <= 760 ? 40 : 64), fl = fr && fr.width ? fr.left : 0;
+  let r = tgt ? rectIn(tgt) : { left: fl + (FW - estW)/2, top: innerHeight*.45, width: estW, height: estW*1050/1600 };
   let rad = tgt ? getComputedStyle(tgt.closest(".p-hero,.ph,figure") || tgt).borderRadius || "0px" : "28px";
   ov.querySelector(".b").animate([{opacity:0},{opacity:1}], { duration: 600, delay: 400, fill: "forwards" });
   // where the camera must stop: the picture's width on screen equals its width on the page, centred
@@ -2688,7 +2709,11 @@ $("#lightbox").onclick = ()=>$("#lightbox").classList.remove("on");
 let frameReady = false, deepHold = false;
 function playFrame(){ const f = $("#pIn iframe.p-frame"); if(f && frameReady && !deepHold && !document.body.classList.contains("flipping")) f.contentWindow.postMessage({ cs: "play" }, "*"); }
 addEventListener("message", e=>{ const f = $("#pIn iframe.p-frame"), d = e.data || {}; if(!f || e.source !== f.contentWindow) return;
-  if(d.cs === "ready"){ frameReady = true; playFrame(); }
+  if(d.cs === "ready"){ frameReady = true; playFrame();
+    // tell the case page which project comes next, so it can end with a way onwards
+    const w = panelCtx && panelCtx.type === "work" ? WORK[panelCtx.i] : null, L = WORK.filter(x=>!x.about && !x.contact), n = w ? L[(L.indexOf(w) + 1) % L.length] : null;
+    if(n) f.contentWindow.postMessage({ cs: "next", id: n.id, label: n.label, desc: n.desc.replace(/\u2028/g," ") }, "*"); }
+  if(d.cs === "next"){ const k = WORK.findIndex(x=>x.id === d.id); if(k > -1){ openWork(k, true); $("#panel").scrollTop = 0; } }
   if(d.cs === "nav"){ const n = $("#pNav"); n.innerHTML = d.links.map((l,k)=>`<a href="#" data-id="${l.id}"><i>${String(k+1).padStart(2,"0")}</i>${l.label}</a>`).join("");
     n.querySelectorAll("a").forEach(a=>a.onclick = ev=>{ ev.preventDefault(); f.contentWindow.postMessage({ cs: "go", id: a.dataset.id }, "*"); }); }
   if(d.cs === "active") $("#pNav").querySelectorAll("a").forEach(a=>a.classList.toggle("on", a.dataset.id === d.id));
@@ -3302,7 +3327,7 @@ function onResize(){
   const frac = TOTAL ? cur/TOTAL : 0; buildPath(); cur = frac*TOTAL;
 }
 addEventListener("resize", onResize);
-const __msDev = { seg:(type,k)=>{ const g = SEG.find(x=>x.type===type && x.k===k); return g ? [g.a, g.b] : null; }, photo:(ai)=>openAlbum(ai, PHOTOS.find(p=>p.ai===ai)), photos:()=>PHOTOS.map(p=>p.ai+':'+p.k+':'+p.p[0]), tele:()=>openTele(), pigeons:()=>ROOF.pigeons.map(p=>p.state+' '+p.g.position.toArray().map(v=>v.toFixed(1)).join(',')), dbg:()=>({ act: act && act.phase, hov: hovered && hovered.userData, curFloor, introDone, focus: !!focus }), press:(id)=>pressFor(WORK.findIndex(w=>w.id===id)), openWork:(id)=>openWork(WORK.findIndex(w=>w.id===id), true), fly:(id)=>openWork(WORK.findIndex(w=>w.id===id)), openAlbum:(i)=>openAlbum(i) };
+window.__ms = { seg:(type,k)=>{ const g = SEG.find(x=>x.type===type && x.k===k); return g ? [g.a, g.b] : null; }, photo:(ai)=>openAlbum(ai, PHOTOS.find(p=>p.ai===ai)), photos:()=>PHOTOS.map(p=>p.ai+':'+p.k+':'+p.p[0]), tele:()=>openTele(), pigeons:()=>ROOF.pigeons.map(p=>p.state+' '+p.g.position.toArray().map(v=>v.toFixed(1)).join(',')), dbg:()=>({ act: act && act.phase, hov: hovered && hovered.userData, curFloor, introDone, focus: !!focus }), press:(id)=>pressFor(WORK.findIndex(w=>w.id===id)), openWork:(id)=>openWork(WORK.findIndex(w=>w.id===id), true), fly:(id)=>openWork(WORK.findIndex(w=>w.id===id)), openAlbum:(i)=>openAlbum(i) };
 if(location.protocol === "file:") $("#fileNote").style.display = "block";
 // a link like …#moncler opens that work (and closing it leaves you in front of it); …#by-the-sea opens that album
 let deepSnap = false;
