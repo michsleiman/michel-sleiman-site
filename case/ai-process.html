@@ -685,7 +685,7 @@ h1 b,h2 b{font-weight:500}
 .dark .ek,[class*="dark"] .ek{color:var(--muted-dark)!important}
 
 /* ---- next project ---- */
-.nx{background:#000;color:#f5f5f7;padding:clamp(120px,18vh,200px) 0 clamp(72px,12vh,140px)}
+.nx{background:#000;color:#f5f5f7;padding:clamp(64px,9vh,110px) 0 clamp(64px,10vh,120px)}
 .nx a{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:28px;border-top:1px solid #2c2c2e;color:#f5f5f7;text-decoration:none}
 .nx span{font:500 12px var(--text);letter-spacing:.16em;text-transform:uppercase;color:#6e6e73}
 .nx b{display:block;font:400 clamp(32px,3.6vw,48px)/1.1 var(--serif);letter-spacing:-.015em;margin-top:10px;transition:color .3s}
@@ -695,12 +695,17 @@ h1 b,h2 b{font-weight:500}
 .nx a:hover b{color:#d2d2d7}
 .nx svg{width:28px;height:28px;display:block}
 @media(max-width:760px){.nx em{font-size:14px}.nx svg{width:22px;height:22px}}
+/* beats instead of scrubbing: about half a screen of scroll per beat */
+#problem{height:245vh!important}#approach{height:440vh!important}#walk{height:580vh!important}#hub{height:245vh!important}#everyone{height:200vh!important}#circle{height:245vh!important}
+@media(max-width:900px){#everyone{height:245vh!important}}
+.gs-l .gh .dim,.gs-w .gh .dim,.hh .dim{color:#77777c}
+@media(max-width:900px){.ec li{font-size:13.5px}.ec li b{font-size:14.5px}}
 </style>
 </head>
 <body>
 
 <nav class="nav"><div class="wrap">
-<span class="brand">Design with AI</span>
+<span class="brand">Reinventing how designers design</span>
 <ul>
 <li><a href="#problem">Problem</a></li>
 <li><a href="#approach">How I designed it</a></li>
@@ -718,11 +723,11 @@ h1 b,h2 b{font-weight:500}
 <p class="p-tag rv">An internal initiative at <a class="tag-link" href="https://datmos.com/" target="_blank" rel="noopener">Datmos</a>.</p>
 <div class="p-hero rv"><img class="hero-ph" src="../img/ai-process-cover.jpg" width="1600" height="1050" alt=""></div>
 <div class="cs-sum rv">
-<p class="lead">A design process that builds on itself. I rebuilt how our design team works with AI, so every step now feeds the next. Designers stop starting from zero and spend their time on <b>the work that needs a designer.</b></p>
+<p class="lead">I rebuilt how our design team works with AI, so every step now feeds the next: I mapped the process, designed the skills and knowledge behind each stage, built the Design Hub and brought the team onto it. Designers stop starting from zero and spend their time on <b>the work that needs a designer.</b></p>
 <dl class="facts"><div><dt>Company</dt><dd>Datmos, internal</dd></div><div><dt>Role</dt><dd>Initiative lead</dd></div><div><dt>Scope</dt><dd>Intake to dev handoff</dd></div><div><dt>Tools</dt><dd>Claude, Figma</dd></div></dl>
 <div class="p-stats sumstats">
 <div><b>Same day</b><span>client recaps, down from 3–4 days</span></div>
-<div><b>30–50 h</b><span>back to design, per project</span></div>
+<div><b>30–50 h</b><span>back to design per project, estimated from the hours the skills now handle</span></div>
 <div><b id="count" data-to="56">56</b><span>building blocks across 8 stages</span></div>
 </div>
 </div>
@@ -764,7 +769,7 @@ h1 b,h2 b{font-weight:500}
 <div class="specs" id="specs">
 <div><b>8</b><span>connected stages</span></div>
 <div><b>56</b><span>building blocks</span></div>
-<div><b>Same day</b><span>client recaps, our target</span></div>
+<div><b>Same day</b><span>client recaps, down from 3–4 days</span></div>
 <div><b>1</b><span>designer, every call</span></div>
 </div>
 </div>
@@ -838,7 +843,7 @@ h1 b,h2 b{font-weight:500}
 <div class="hlc"><span class="hn">Setup</span><b>Working with Claude</b><small>Guide · 10 min</small></div>
 <div class="hlc"><span class="hn">Setup</span><b>Connecting Figma</b><small>Guide · 5 min</small></div>
 <div class="hlc"><span class="hn">Craft</span><b>Prompting tips</b><small>Patterns that work</small></div>
-<div class="hlc hsk"><span class="hn">Library</span><b>51 skills</b><small>Every stage, with inputs and outputs</small></div>
+<div class="hlc hsk"><span class="hn">Library</span><b>56 building blocks</b><small>Every skill and knowledge piece, stage by stage</small></div>
 <div class="hlc"><span class="hn">Rules</span><b>Client data rules</b><small>What stays out of AI</small></div>
 </div>
 </div>
@@ -868,7 +873,7 @@ h1 b,h2 b{font-weight:500}
 <div class="gheads">
 <div class="gh" data-a="0" data-b=".22"><span class="ek">Full circle</span><h2>Remember where we started?<br><span class="dim">Four gaps, on every project.</span></h2></div>
 <div class="gh" data-a=".22" data-b=".8"><span class="ek">Full circle</span><h2>One connected process<br><span class="dim">closes every one of them.</span></h2></div>
-<div class="gh" data-a=".8" data-b="1.01"><span class="ek">Design with AI</span><h2>A design process<br><span class="grad">that builds on itself.</span></h2></div>
+<div class="gh" data-a=".8" data-b="1.01"><span class="ek">Full circle</span><h2>Design, connected.<br><span class="grad">From first call to final build.</span></h2></div>
 </div>
 <div class="gps" data-mode="fix"></div>
 </div>
@@ -891,6 +896,18 @@ h1 b,h2 b{font-weight:500}
 
 <script>
 (function(){
+  /* Steps: a section is split into beats. Reaching a beat plays it through on its own (cards cascade, counters run, lines draw);
+     the next scroll moves to the next beat. Same content and story, a fraction of the scrolling. */
+  var STEPS={problem:[.15,.725,1],approach:[.036,.081,.198,.353,.505,.639,1],walk:[.048,.104,.151,.224,.344,.474,.58,.704,.834,1],hub:[.282,.614,1],   // each stop sits just before its heading starts to fade
+   
+    everyone:function(){return innerWidth<=900?[.27,.51,1]:[1]},circle:[.16,.74,1]};
+  var RMS=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function stepP(sec,redraw){var r=sec.getBoundingClientRect(),vh=innerHeight,span=sec.offsetHeight-vh,raw=Math.max(0,Math.min(1,-r.top/span)),S=STEPS[sec.id];
+    if(!S)return raw;if(typeof S==='function')S=S();
+    var st=sec._st||(sec._st={p:0,to:0,from:0,t0:0,d:1,raf:0}),n=S.length,tgt=r.top>vh*.35?0:S[Math.min(n-1,Math.floor(raw*n))];
+    if(tgt!==st.to){st.from=st.p;st.to=tgt;st.t0=performance.now();st.d=RMS?1:Math.max(1100,Math.min(4200,Math.abs(tgt-st.from)*4600));
+      if(!st.raf)(function f(){var u=Math.min(1,(performance.now()-st.t0)/st.d),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;st.p=st.from+(st.to-st.from)*e;st.raf=u<1?requestAnimationFrame(f):0;redraw();})();}
+    return st.p}
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function onView(el,fn,th){if(!el)return;if(!('IntersectionObserver' in window)){fn(el);return;}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fn(e.target);io.unobserve(e.target);}});},{threshold:th||0.2});io.observe(el);}
@@ -1015,7 +1032,7 @@ h1 b,h2 b{font-weight:500}
       requestAnimationFrame(loop);
     }
     var tk=false,nav=document.querySelector('.nav');
-    function upd(){tk=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-window.innerHeight;visible=r.top<window.innerHeight&&r.bottom>0;draw(cl(-r.top/span));}
+    function upd(){tk=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-window.innerHeight;visible=r.top<window.innerHeight&&r.bottom>0;draw(stepP(sec,upd));}
     window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
     window.addEventListener('resize',function(){buildLinks();upd();});
     buildLinks();upd();requestAnimationFrame(loop);
@@ -1071,7 +1088,7 @@ h1 b,h2 b{font-weight:500}
     function heads(sec,p){[].forEach.call(sec.querySelectorAll('.gh'),function(h,i,all){var a=+h.dataset.a,b=+h.dataset.b,l=b-a,last=i===all.length-1;var tin=i===0?1:seg(p,a,a+Math.min(.06,l*.3)),tout=last?0:seg(p,b-Math.min(.05,l*.25),b),o=tin*(1-tout);
       h.style.opacity=io(o);h.style.filter='blur('+((1-tin)*6+tout*6)+'px)';h.style.transform='translateY('+((1-oc(tin))*16-tout*10)+'px)'})}
     function setup(id,dark,fn){var sec=document.getElementById(id);if(!sec)return;var cards=build(sec.querySelector('.gps'),dark);
-      var tk=false;function upd(){tk=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-window.innerHeight;var p=cl(-r.top/span);heads(sec,p);fn(p,cards)}
+      var tk=false;function upd(){tk=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-window.innerHeight;var p=stepP(sec,upd);heads(sec,p);fn(p,cards)}
       window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});window.addEventListener('resize',upd);upd()}
     // problem: each gap appears and plays, one at a time
     setup('problem',false,function(p,C){var fin=io(seg(p,.74,.82));C.forEach(function(c,i){var a=.2+i*.135,rv=io(seg(p,a-.03,a+.04)),t=seg(p,a,a+.12),act=io(seg(p,a-.03,a+.03))*(1-io(seg(p,a+.12,a+.17)));
@@ -1099,10 +1116,10 @@ h1 b,h2 b{font-weight:500}
       };
       var dr=EC.map(function(c){var h=c.querySelector('.gp-ill'),s=el('svg',{viewBox:'0 0 260 140'},h);return D[h.dataset.ill](s)});
       var LI=EC.map(function(c){return [].slice.call(c.querySelectorAll('li'))});
-      var tk=false;function upd(){tk=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-window.innerHeight,p=cl(-r.top/span);heads(sec,p);
-        var mob=window.innerWidth<=900,fin=io(seg(p,.8,.87)),focus=0;
-        EC.forEach(function(c,i){var a=.1+i*.24,rv=io(seg(p,a-.05,a+.04)),t=seg(p,a,a+.17),act=io(seg(p,a-.04,a+.03))*(1-io(seg(p,a+.2,a+.25)));focus+=seg(p,a+.18,a+.26)*(i<2?1:0);
-          c.style.opacity=mob?(.5+.5*Math.max(act,rv)):(.42+.58*Math.max(act,rv*(.66+.34*fin)));c.style.transform='translateY('+((1-rv)*24-10*act)+'px) scale('+(1+.02*act)+')';
+      var tk=false;function upd(){tk=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-window.innerHeight,p=stepP(sec,upd);heads(sec,p);
+        var mob=window.innerWidth<=900,fin=io(seg(p,.8,.87)),focus=EC.reduce(function(f,c,i){var a=.1+i*.24;return f+seg(p,a+.18,a+.26)*(i<2?1:0)},0);
+        EC.forEach(function(c,i){var a=.1+i*.24,rv=io(seg(p,a-.05,a+.04)),t=seg(p,a,a+.17),act=io(seg(p,a-.04,a+.03))*(1-io(seg(p,a+.2,a+.25)));
+          c.style.opacity=mob?((.5+.5*Math.max(act,rv))*(1-.65*Math.min(1,Math.abs(i-focus)))):(.42+.58*Math.max(act,rv*(.66+.34*fin)));c.style.transform='translateY('+((1-rv)*24-10*act)+'px) scale('+(1+.02*act)+')';
           c.style.boxShadow='0 '+(20*act)+'px '+(60*act)+'px -36px rgba(0,0,0,'+(.3*act)+')';c.classList.toggle('on',act>.5);dr[i](t);
           [c.querySelector('h3')].concat(LI[i]).forEach(function(x,k){var v=io(seg(p,a-.03+k*.045,a+.04+k*.045));x.style.opacity=v;x.style.filter='blur('+((1-v)*5)+'px)';x.style.transform='translateY('+((1-v)*8)+'px)'})});
         if(mob){var w=EC[0].offsetWidth+14;row.style.transform='translateX('+(-focus*w)+'px)'}else row.style.transform='none';}
@@ -1141,7 +1158,7 @@ h1 b,h2 b{font-weight:500}
       nw.style.opacity=oc(k);nw.style.maxHeight=(oc(k)*52)+'px';nw.style.padding=(7*oc(k))+'px 6px';nw.style.background='rgba(253,238,240,'+(.9*(1-seg(p,.55,.66)))+')';
       var ty=seg(p,.5,.62),txt=ty>0?R2.slice(0,Math.round(R2.length*ty)):R1;rt.innerHTML=txt+(ty>0&&ty<1?'<span class="cur"></span>':'');
     }
-    var tk=false;function upd(){tk=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-window.innerHeight;draw(cl(-r.top/span));}
+    var tk=false;function upd(){tk=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-window.innerHeight;draw(stepP(sec,upd));}
     window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});window.addEventListener('resize',upd);upd();
   })();
   // results: before and now, pinned
@@ -1348,7 +1365,7 @@ h1 b,h2 b{font-weight:500}
       keyE.style.setProperty('--fbg',bg);keyE.style.setProperty('--kfade',(1-io(cl(raw/.55))).toFixed(3));
       if(lt>.5&&r.top<vh&&r.bottom>52)navE.classList.toggle('dk',false);}
     var tk=false;
-    function upd(){tk=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-window.innerHeight;draw(cl(-r.top/span));shade();}
+    function upd(){tk=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-window.innerHeight;draw(stepP(sec,upd));shade();}
     window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
     window.addEventListener('resize',function(){fit();upd();});fit();upd();
   })();

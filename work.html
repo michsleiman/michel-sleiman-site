@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add("embed")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michel Sleiman · Senior Product Designer</title>
+<meta name="description" content="Michel Sleiman, Senior Product Designer in Montréal. Product design, design systems and an AI-native design process for brands like Armani, Moncler and Sephora.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Michel Sleiman · Senior Product Designer">
+<meta property="og:description" content="Product Design, Strategy, Process. Trusted by global names like Armani, Moncler and Sephora.">
+<meta property="og:image" content="https://michel-sleiman-site.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#a1a1a6;--line:#d2d2d7;--bg:#f5f5f7;--serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1352px;margin:0 auto;padding:0 56px}
+.lab{font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.serif{font-family:var(--serif);font-weight:400}
+:focus-visible{outline:2px solid #0071e3;outline-offset:3px;border-radius:6px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.86);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+.bar .wrap{display:flex;align-items:center;gap:24px;height:80px}
+.bar .nm{font:600 13px/1 var(--sans);letter-spacing:-.01em;color:var(--ink)}   /* the same name as the 3D top bar */
+
+/* hero: light, editorial */
+.hero{padding:112px 0 0}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.hero h1{grid-column:1/span 7;margin:0;font:400 clamp(52px,5.9vw,84px)/1.02 var(--serif);letter-spacing:-.015em}
+.hero h1 em{color:var(--ink2)}
+.side{grid-column:9/span 4;padding-top:14px}
+.side .lab{font-size:11px}
+.side p{margin:18px 0 32px;font-size:17px;line-height:1.6;color:#48484d}
+.links{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px}
+.lk1{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 20px;border-radius:980px;border:1px solid var(--ink);font-size:14px;font-weight:500;transition:background .2s,color .2s}
+.lk1:hover{background:var(--ink);color:#fff}
+.lk2{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;border-bottom:1px solid #c7c7cc;padding-bottom:3px;transition:border-color .2s}
+.lk2:hover{border-color:var(--ink)}
+
+/* brands: one quiet band, the logos travel past the label */
+.brands{margin-top:120px;display:flex;align-items:center;gap:48px;height:112px;border-top:1px solid #e5e5ea;border-bottom:1px solid #e5e5ea;padding-left:max(56px,calc((100vw - 1352px)/2 + 56px))}
+.brands .lab{flex:none;font-size:11px;line-height:1.6;letter-spacing:.16em}
+.brands .dv{flex:none;width:1px;height:40px;background:var(--line)}
+.marq{flex:1;overflow:hidden;align-self:stretch;display:flex;align-items:center}
+.track{display:flex;align-items:center;width:max-content;animation:marq 60s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track div{display:flex;align-items:center;justify-content:center;padding:0 32px;flex:none}
+.track img{opacity:.82;width:auto;max-width:none}
+@keyframes marq{to{transform:translate3d(-50%,0,0)}}
+
+/* work */
+.floor{margin-top:72px}
+.fh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.fh div{display:flex;align-items:baseline;gap:16px}.fh small{font:500 13px var(--mono);color:var(--ink2)}
+.fh h2{margin:0;font:400 46px/1 var(--serif)}.fh span{font-size:15px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;margin-top:28px}
+.card{display:flex;flex-direction:column;gap:14px}
+.card .im{overflow:hidden;border-radius:16px;background:#e5e5ea;aspect-ratio:1600/1050}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.03)}
+.card h3{margin:6px 0 0;font:400 32px/1.05 var(--serif)}
+.card p{margin:6px 0 0;font-size:16px;line-height:1.45;color:#55555b}
+.card .go{margin-top:10px;font-size:14px;font-weight:600;display:inline-flex;gap:6px}
+.card .go i{font-style:normal;transition:transform .3s}.card:hover .go i{transform:translateX(4px)}
+
+/* about */
+.about{padding:112px 0 128px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 72px;align-items:start}
+.about .ph{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.about h2{margin:14px 0 0;font:400 64px/1 var(--serif)}
+.about .tag{margin:14px 0 0;font-size:21px;line-height:1.4;color:var(--ink2);max-width:30em}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.split b{display:block;font-size:15px;font-weight:600}.split span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:#55555b}
+.now{margin-top:28px;padding:22px 24px;background:#fff;border:1px solid #e5e5ea;border-radius:16px}
+.now .lab{display:flex;align-items:center;gap:10px;font-size:11px}.now .lab i{width:7px;height:7px;border-radius:50%;background:#0071e3}
+.now b{display:block;margin-top:10px;font-size:18px;font-weight:600}.now p{margin:6px 0 0;font-size:15px;line-height:1.55;color:#55555b}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:15px 24px;font-weight:600;font-size:15px;transition:transform .2s}
+.pill:hover{transform:translateY(-1px)}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.pill.dk{background:var(--ink);color:#fff}.pill.ol{border:1px solid var(--line);background:#fff;color:var(--ink)}
+
+
+@media(min-width:761px) and (max-width:1060px){.hero h1{grid-column:1/-1}.side{grid-column:1/span 8;padding-top:40px}}
+@media(max-width:760px){
+  .wrap{padding:0 20px}
+  .bar .wrap{height:80px;gap:12px;padding:0 20px}
+  .hero{padding:48px 0 0}.hero .wrap{grid-template-columns:1fr;row-gap:28px}.hero h1,.side{grid-column:1/-1}.side{padding-top:0}
+  .hero h1{font-size:46px}.side p{font-size:16px;margin:14px 0 24px}
+  .brands{margin-top:56px;height:auto;flex-direction:column;align-items:stretch;gap:14px;padding:20px 0}.brands .lab{padding-left:20px}.brands .lab br,.brands .dv{display:none}.marq{height:52px}.track{animation-duration:45s}.track div{padding:0 22px}
+  .floor{margin-top:48px}.fh h2{font-size:34px}.cards{grid-template-columns:1fr;gap:32px;margin-top:20px}.card h3{font-size:27px}.card p{font-size:15px}
+  .about{padding:64px 0 72px}.about .wrap{grid-template-columns:1fr}.about .ph{aspect-ratio:4/3;object-position:center 25%;border-radius:14px}
+  .about h2{font-size:40px}.about .tag{font-size:17px}.split{grid-template-columns:1fr;gap:14px}
+  .now{padding:18px}.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.acts .pill{justify-content:center;padding:15px 12px}
+}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto}.brands{height:auto;padding-top:24px;padding-bottom:24px}.track div[aria-hidden]{display:none}html{scroll-behavior:auto}.card img,.lk1,.lk2,.pill,.card .go i{transition:none}}
+/* view switch: identical in the 3D tour and the Quick view */
+#viewSw{position:fixed;top:20px;right:24px;z-index:120;display:flex;gap:0;margin:0;padding:3px;border-radius:980px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(255,255,255,.7);box-shadow:0 2px 14px rgba(0,0,0,.06);font:500 14px/1 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+#viewSw a{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:980px;color:#6e6e73;font:inherit;text-decoration:none;white-space:nowrap;transition:color .25s,background .25s,box-shadow .25s}
+#viewSw a[aria-current]{background:#fff;color:#1d1d1f;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+#viewSw a:not([aria-current]):hover{color:#1d1d1f}
+#viewSw a:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+#viewSw svg{width:14px;height:14px;flex:none}
+@media(max-width:760px){#viewSw{right:12px}#viewSw a{padding:0 11px;font-size:13px}#viewSw svg{display:none}}
+html.embed #viewSw{visibility:hidden}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<a class="nm" href="#top">Michel Sleiman</a>
+<div id="viewSw" role="group" aria-label="Choose a view">
+<a href="./" data-view="3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5 14 5v6L8 14.5 2 11V5z M2 5l6 3.5L14 5 M8 8.5v6"/></svg>3D tour</a>
+<a href="#top" aria-current="page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 3.5h11M2.5 8h11M2.5 12.5h7"/></svg>Quick view</a>
+</div>
+</div></header>
+
+<main>
+<section class="hero" id="top"><div class="wrap">
+<h1>Product Design,<br><em>Strategy</em> &amp; Process</h1>
+<div class="side">
+<div class="lab">Montréal · Now at Datmos</div>
+<p>An experienced product designer with 30+ projects for top-tier brands. Designing products people love, and systems teams trust.</p>
+<div class="links"><a class="lk1" href="#work">See the work<span aria-hidden="true">↓</span></a><a class="lk2" href="/#contact">Get in touch<span aria-hidden="true">→</span></a></div>
+</div>
+</div></section>
+
+<section class="brands" aria-label="Brands I’ve designed for"><div class="lab">Brands I’ve <br>designed for</div><span class="dv" aria-hidden="true"></span>
+<div class="marq"><div class="track" id="logos"></div></div>
+</section>
+
+<section id="work"><div class="wrap" id="floors"></div></section>
+
+<section class="about" id="about"><div class="wrap">
+<img class="ph" src="img/michel-portrait-social.jpg" width="1240" height="1550" alt="Michel Sleiman" loading="lazy" decoding="async">
+<div>
+<div class="lab">Who I am</div>
+<h2>Michel Sleiman</h2>
+<p class="tag">Designing calm, considered products, and rethinking how design itself gets made.</p>
+<div class="now"><div class="lab"><i></i>Now</div><b>Senior Product Designer at Datmos, Montréal</b><p>Leading end-to-end product design for enterprise platforms, and rebuilding how our design team works with AI, from the first client call to the final build.</p></div>
+<div class="acts"><a class="pill dk" href="/#about">Get to know me<span aria-hidden="true">→</span></a><a class="pill ol" href="/#contact">Get in touch<span aria-hidden="true">→</span></a></div>
+</div>
+</div></section>
+
+</main>
+
+<script>
+{
+  var LOGOS=[["Air France","airfrance.webp",997/94],["Armani/Casa","armani_casa.webp",260/37],["Beko","Beko.webp",993/570],["Clarins","clarins.webp",986/192],["Cotril","cotril.webp",450/87],["Davines","davines.webp",258/75],["Finish","finish.webp",627/320],["Garnier","garnier.webp",261/31],["IED","IED.webp",1319/464],["Istituto Marangoni","istituto_marangoni.webp",261/55],["Miamo","miamo.webp",1000/320],["Michelin","michelin.webp",1837/809],["NABA","naba.webp",261/81],["Sephora","sephora.webp",261/41]];
+  var FLOORS=[
+    {n:"03",name:"AI Lab",sub:"Spectra & the AI design transformation",items:[
+      {href:"case/ai-process.html",img:"ai-process-cover.jpg",kind:"Process",title:"Reinventing how designers design",line:"An agency design process, rebuilt around AI. An internal initiative at Datmos."},
+      {href:"case/spectra.html",img:"spectra-cover.jpg",kind:"AI tool",title:"Spectra",line:"A color engine designed for how humans see color, not how math describes it."}]},
+    {n:"02",name:"Studio",sub:"Product & experience design",items:[
+      {href:"/#armani",img:"cover_armani.jpg",kind:"Experience",title:"Armani/Casa",line:"Bringing Armani’s exhibition from Milan to the world."},
+      {href:"/#moncler",img:"cover_moncler.jpg",kind:"Product page",title:"Moncler",line:"From friction to confidence. Redefining Moncler’s product page."},
+      {href:"/#shaa",img:"cover_shaa.jpg",kind:"Product",title:"SHAA Live",line:"Transforming live streams into interactive shoppable experiences."},
+      {href:"/#marangoni",img:"cover_marangoni.jpg",kind:"Experience",title:"Istituto Marangoni",line:"Turning exploration into insight. A virtual journey for aspiring creatives."}]},
+    {n:"01",name:"Systems",sub:"Design systems",items:[
+      {href:"/#realtor",img:"realtor-cover.jpg",kind:"Design system",title:"Realtor.ca",line:"Redesigning how millions of Canadians find their next home."}]}];
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  var small=matchMedia("(max-width:760px)").matches,A=small?1300:2300,WM=small?100:140,HM=small?30:40;
+  var one=function(dup){return LOGOS.map(function(l){var a=l[2],w=Math.sqrt(A*a),h=w/a;if(w>WM){w=WM;h=w/a}if(h>HM){h=HM;w=h*a}
+    return '<div><img src="img/logo-trim/'+l[1]+'" alt="'+esc(l[0])+'" width="'+Math.round(w)+'" height="'+Math.round(h)+'" decoding="async"></div>'}).join("").replace(/<div>/g,dup?'<div aria-hidden="true">':'<div>').replace(dup?/alt="[^"]*"/g:/^$/,'alt=""')};
+  document.getElementById("logos").innerHTML=one(false)+one(true);
+  document.getElementById("floors").innerHTML=FLOORS.map(function(f){return '<div class="floor"><div class="fh"><div><small>'+f.n+'</small><h2>'+esc(f.name)+'</h2></div><span>'+esc(f.sub)+'</span></div><div class="cards">'+
+    f.items.map(function(p){return '<a class="card" href="'+p.href+'"><div class="im"><img src="img/'+p.img+'" alt="'+esc(p.title)+'" loading="lazy" decoding="async" width="1600" height="1050"></div><div><div class="lab">'+esc(p.kind)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.line)+'</p><span class="go">View project<i>→</i></span></div></a>'}).join("")+'</div></div>'}).join("");
+  // remember the visitor's choice of view
+  function pref(v){try{localStorage.setItem("ms-view",v)}catch(e){}}
+  document.querySelectorAll('[data-view="3d"]').forEach(function(a){a.addEventListener("click",function(){pref("3d")})});
+  // inside the 3D page: projects open in the building, and the building stays loaded
+  if(document.documentElement.classList.contains("embed")){
+    document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href"),m;
+      if((m=h.match(/^\/#(.+)$/))||(m=h.match(/^case\/([\w-]+)\.html$/))){e.preventDefault();var msg={qv:"go",id:m[1]};
+        if(m[1]==="about"){var R=function(el){var r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}},ph=document.querySelector(".about .ph"),nm=document.querySelector(".about h2"),tg=document.querySelector(".about .tag");
+          msg.morph={ph:R(ph),nm:R(nm),tg:R(tg),src:ph.currentSrc||ph.src,rad:parseFloat(getComputedStyle(ph).borderTopLeftRadius)||0,nmFs:parseFloat(getComputedStyle(nm).fontSize),tgFs:parseFloat(getComputedStyle(tg).fontSize),tgW:tg.getBoundingClientRect().width};[ph,nm,tg].forEach(function(el){el.style.visibility="hidden"});setTimeout(function(){[ph,nm,tg].forEach(function(el){el.style.visibility=""})},1600)}
+        parent.postMessage(msg,"*")}
+      else if(/^mailto:/.test(h))a.target="_top";});
+  }
+}
+</script>
+</body>
+</html>

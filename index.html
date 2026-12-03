@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* Quick view: a remembered choice, reduced motion and in-app browsers open on the one-page view (the building still loads behind it) */
+(function(){var h=location.hash.slice(1),v;try{v=localStorage.getItem("ms-view")}catch(e){}
+if(h==="quick"||(!h&&v!=="3d"&&(v==="quick"||matchMedia("(prefers-reduced-motion: reduce)").matches||/FBAN|FBAV|Instagram|LinkedInApp/i.test(navigator.userAgent))))document.documentElement.classList.add("qv0")})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michel Sleiman — Product Designer</title>
 <meta name="description" content="Designing products people love, and systems teams trust. Product design and strategy by Michel Sleiman, Montréal.">
@@ -106,7 +109,7 @@ body.titled .ui.fade{opacity:1}
 #homeBtn .navm{display:inline-flex}
 #homeBtn #menuList{left:-14px;top:calc(100% + 18px)}
 .navm.open #menuBtn .chev{transform:rotate(180deg)}
-#menuList{position:absolute;top:calc(100% + 8px);left:0;width:340px;max-width:calc(100vw - 48px);padding:6px;border-radius:20px;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 50px rgba(0,0,0,.12);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1)}
+#menuList{position:absolute;top:calc(100% + 8px);left:0;width:340px;max-width:calc(100vw - 48px);padding:6px;border-radius:20px;background:rgba(252,252,253,.97);backdrop-filter:saturate(180%) blur(30px);-webkit-backdrop-filter:saturate(180%) blur(30px);border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 50px rgba(0,0,0,.12);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1)}
 .navm.open #menuList{opacity:1;transform:none;pointer-events:auto}
 #menuList button{display:grid;grid-template-columns:34px 1fr;align-items:baseline;gap:2px 0;width:100%;padding:11px 12px;border:0;border-radius:14px;background:none;color:var(--ink);text-align:left;cursor:pointer;font-family:var(--sans);transition:background .2s}
 #menuList button:hover,#menuList button:focus-visible{background:rgba(0,0,0,.05);outline:none}
@@ -120,6 +123,25 @@ body.titled .ui.fade{opacity:1}
 #hudTL .sep{width:1px;height:14px;background:var(--line)}
 #hudTL .fl{color:var(--ink2)}
 #hudTR{right:24px;top:20px;display:flex;gap:8px}
+#hudTR{display:none!important}   /* the Work / Photography counter is retired */
+#workBtn,#aboutBtn,#hireBtn{display:none!important}   /* Work, About and Contact live in the Quick view and in the building */
+/* view switch: identical in the 3D tour and the Quick view */
+#viewSw{position:fixed;top:20px;right:24px;z-index:120;display:flex;gap:0;margin:0;padding:3px;border-radius:980px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(255,255,255,.7);box-shadow:0 2px 14px rgba(0,0,0,.06);font:500 14px/1 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+#viewSw a{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:980px;color:#6e6e73;font:inherit;text-decoration:none;white-space:nowrap;transition:color .25s,background .25s,box-shadow .25s}
+#viewSw a[aria-current]{background:#fff;color:#1d1d1f;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+#viewSw a:not([aria-current]):hover{color:#1d1d1f}
+#viewSw a:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+#viewSw svg{width:14px;height:14px;flex:none}
+@media(max-width:760px){#viewSw{right:12px}#viewSw a{padding:0 11px;font-size:13px}#viewSw svg{display:none}}
+#viewSw{z-index:106}
+html.qv0 #viewSw,body.qv #viewSw{opacity:1}
+body:not(.qv):has(#panel.open) #viewSw{opacity:0!important;visibility:hidden}
+#qv{position:fixed;inset:0;z-index:105;background:#f5f5f7;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+#panel.morph,#panel.morph.open{transition:none!important}
+#qv iframe{display:block;width:100%;height:100%;border:0;background:#f5f5f7}
+html.qv0 #qv,body.qv #qv{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
+html.qv0 #qv,#qv.now{transition:none!important}
+body.qv{overflow:hidden}
 #hudTR .count{cursor:default;gap:14px;color:var(--ink2)}
 #hudTR b{color:var(--ink);font-weight:600}
 #hudTR .count{gap:20px}#hudTR .grp{display:inline-flex;align-items:baseline;white-space:nowrap}#hudTR .grp b{margin-left:7px}#hudTR .grp i{font-style:normal;margin:0 2px;color:var(--ink3)}
@@ -553,7 +575,7 @@ body.dusk #prog button span,body.lobbyk #prog button span{color:#fff;text-shadow
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* all work */
-#panel.idx #pPrev,#panel.idx #pNext{display:none}
+#panel.idx #pPrev,#panel.idx #pNext,#panel.solo #pPrev,#panel.solo #pNext{display:none}   /* arrows belong to the case studies only */
 #menuList .allw{border-top:1px solid var(--line);border-radius:0 0 14px 14px;margin-top:4px}
 .ix .p-tag{max-width:34ch}
 .ix-floor{margin-top:72px}
@@ -812,6 +834,8 @@ body.outside #hudBR,body.outside #prog{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
+<div id="qv"><iframe title="Quick view" tabindex="-1"></iframe></div>
+<script>if(document.documentElement.classList.contains("qv0")){document.querySelector("#qv iframe").src="work.html?embed";document.body.classList.add("qv")}</script>
 <div id="scroller"></div>
 <canvas id="gl"></canvas>
 
@@ -854,6 +878,7 @@ body.outside #hudBR,body.outside #prog{opacity:0;pointer-events:none}
   <p><a href="mailto:hello@michsleiman.com">hello@michsleiman.com</a> · <a href="https://www.linkedin.com/in/sleimanmichel/">LinkedIn</a> · <a href="https://www.instagram.com/michsleiman/">Instagram</a></p>
 </main>
 <nav class="ui fade" id="hudTL" aria-label="Main"><div class="pill" id="homeBtn"><button class="nm" id="nameBtn" type="button" aria-label="Back to the rooftop">Michel Sleiman</button><span class="sep"></span><div class="navm" id="navm"><button class="flbtn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuList" aria-label="Choose a floor"><span class="flwrap"><span class="fl" id="hudFl">Who I am</span></span><svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="menuList" role="menu"></div></div></div><button class="pill" id="workBtn">Work</button><button class="pill" id="aboutBtn">About</button><a class="pill" id="hireBtn" href="#contact">Get in touch</a></nav>
+<div class="ui fade" id="viewSw" role="group" aria-label="Choose a view"><a href="#" aria-current="page" data-view="3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5 14 5v6L8 14.5 2 11V5z M2 5l6 3.5L14 5 M8 8.5v6"/></svg>3D tour</a><a href="work.html" data-view="quick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 3.5h11M2.5 8h11M2.5 12.5h7"/></svg>Quick view</a></div>
 <div class="ui fade" id="hudTR"><div class="pill count"><span class="grp">Work <b id="cW">0</b><i>/</i><span id="tW"></span></span><span class="grp ph">Photography <b id="cP">0</b><i>/</i><span id="tP"></span></span></div></div>
 
 <div class="ui fade" id="hudBR"><button class="pill" id="sndBtn" type="button" aria-pressed="false"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Sound off</span></button></div>
@@ -1275,17 +1300,25 @@ for(let k=1;k<=LAST;k++){ CUR = FG[k]; for(const z of [-1.5, 2.2]){ const m = ne
     const ext = k===0 ? ROOFEXT : 0, w = k<LAST ? W - S + ext : W + 4, x = k<LAST ? -side(k)*S/2 - side(k)*ext/2 : 0;
     many(M.alu, [[x, fy(k) - .03, zF + .02, w + .02, .06, .06]], false);
   }
-  // outer walls: a brise-soleil of vertical fins and floor eyebrows, which reads at any distance and throws real shadows
+  // outer walls: a plain, even tile cladding: pale tiles on a fine grid that lines up with the floors, nothing more
   CUR = FG[LAST];
-  const wy0 = fy(LAST) - .7, wy1 = fy(0) - .03, wh = wy1 - wy0, fins = [], bands = [], caps = [], seams = [];
+  const wy0 = fy(LAST) - .7, wy1 = fy(0) - .03, wh = wy1 - wy0, caps = [], seams = [], WD = D + 1.4;
+  const PX = 96, pc = document.createElement("canvas"); pc.width = Math.round(WD*PX); pc.height = Math.round(wh*PX); const px = pc.getContext("2d");
+  px.fillStyle = "#eeebe5"; px.fillRect(0, 0, pc.width, pc.height);
+  const TW = WD/10*PX, TH = H/6*PX;   // ten tiles across, six per storey
+  for(let y=pc.height; y>0; y-=TH) for(let x=0; x<pc.width; x+=TW){ const v = (Math.random() - .5)*.03; px.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(90,80,70,${-v})`; px.fillRect(x, y - TH, TW, TH); }
+  px.fillStyle = "rgba(90,80,70,.28)";
+  for(let x=TW; x<pc.width; x+=TW) px.fillRect(Math.round(x) - 1, 0, 2, pc.height);
+  for(let y=pc.height - TH; y>0; y-=TH) px.fillRect(0, Math.round(y) - 1, pc.width, 2);
+  const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace; pt.anisotropy = 8;
+  const tileM = new THREE.MeshStandardMaterial({ map: pt, roughness: .6, envMapIntensity: .5 });
   for(const sx of [-1,1]){
     const ox = sx*(W/2 + 1.4);
-    for(let z = -6.5; z <= 6.21; z += .8) fins.push([ox + sx*.2, wy0 + wh/2 + .1, z, .4, wh - .2, .09]);
-    for(let k=0;k<=LAST;k++) bands.push([ox + sx*.3, fy(k) - .35, -.2, .6, .14, D + 1.5]);
-    caps.push([sx*(W/2 + .7) + sx*.15, wy1 - .04, -.2, 1.75, .06, D + 1.55]);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(WD, wh), tileM); face.rotation.y = sx*Math.PI/2; face.position.set(ox + sx*.012, wy0 + wh/2, -.2); face.receiveShadow = true; add(face);
+    caps.push([sx*(W/2 + .7) + sx*.05, wy1 - .04, -.2, 1.55, .06, D + 1.45]);
     for(let k=0;k<=LAST;k++) seams.push([sx*(W/2 + .7), fy(k) - .7, zF + .01, 1.4, .035, .02]);
   }
-  many(M.white, fins); many(M.white, bands); many(M.alu, caps, false);
+  many(M.alu, caps, false);
   CUR = root;
 }
 
@@ -2709,7 +2742,7 @@ function openAlbum(ai, ph){
       flyTo(new THREE.Vector3(c.x, c.y, c.z + 4.4), c, ()=>showAlbum(ai)); } else showAlbum(ai);
 }
 function showPanel(title, html, accent, ctx){
-  panelCtx = ctx; $("#pTtl").textContent = title; $("#panel").classList.toggle("idx", !!(ctx && ctx.type === "index")); $("#panel").classList.toggle("framed", html.includes('class="p-frame"')); frameReady = false; $("#pNav").innerHTML = ""; $("#panel .bar").style.background = ""; $("#panel").classList.remove("bar-dark");
+  panelCtx = ctx; $("#pTtl").textContent = title; $("#panel").classList.toggle("idx", !!(ctx && ctx.type === "index")); const solo = !!(ctx && ctx.type === "work" && WORK[ctx.i] && (WORK[ctx.i].id === "about" || WORK[ctx.i].contact)); $("#panel").classList.toggle("solo", solo); $("#panel").classList.toggle("framed", html.includes('class="p-frame"')); frameReady = false; $("#pNav").innerHTML = ""; $("#panel .bar").style.background = ""; $("#panel").classList.remove("bar-dark");
   $("#panel").style.setProperty("--pa", accent); $("#pIn").innerHTML = html; $("#panel").scrollTop = 0;
   if(!panelOpen){ sfx("click", .6); $("#panel").classList.add("open"); panelOpen = true; panelAt = performance.now(); document.body.style.overflow = "hidden"; sfx("chime"); }
   const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {root:$("#panel"), threshold:.08});
@@ -2750,13 +2783,13 @@ function closeFlip(){
     if(u < 1) requestAnimationFrame(step); else ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" }).onfinish = ()=>ov.remove(); };
   requestAnimationFrame(step);
 }
-function closePanel(){ if(deepSnap){ deepSnap = false; cur = scrollY; snapCam = true; } document.getElementById("flip")?.remove(); document.getElementById("flipBack")?.remove(); closeFlip(); setHash(""); $("#panel").classList.remove("open"); $("#veil").classList.remove("on"); panelOpen = false; document.body.style.overflow = ""; focus = null; releasing = 1.2; lastMove = performance.now(); sfx("air"); }
+function closePanel(){ if(qvReturn){ qvReturn = false; openQV(true); return; } if(deepSnap){ deepSnap = false; cur = scrollY; snapCam = true; } document.getElementById("flip")?.remove(); document.getElementById("flipBack")?.remove(); closeFlip(); setHash(""); $("#panel").classList.remove("open"); $("#veil").classList.remove("on"); panelOpen = false; document.body.style.overflow = ""; focus = null; releasing = 1.2; lastMove = performance.now(); sfx("air"); }
 $("#pClose").onclick = closePanel;
 $("#pPrev").onclick = ()=>stepPanel(-1); $("#pNext").onclick = ()=>stepPanel(1);
 function stepPanel(d){ if(panelCtx && panelCtx.type === "index") return;
   if(!panelCtx) return;
   if(panelCtx.type==="album"){ const n=(panelCtx.ai+d+ALBUMS.length)%ALBUMS.length; seenP.add(ALBUMS[n].id); save(); counts(); showAlbum(n); }
-  else { const list = WORK.map((w,i)=>i); const n = (panelCtx.i + d + list.length) % list.length; const s = STATIONS[n]; seenW.add(s.w.id); save(); s.el.classList.add("seen"); counts(); showWork(s.w); }
+  else { const cases = WORK.map((w,i)=>i).filter(i=>WORK[i].id !== "about" && !WORK[i].contact); let n = panelCtx.i; do { n = (n + d + WORK.length) % WORK.length; } while(!cases.includes(n)); /* the arrows step through the case studies only */ const s = STATIONS[n]; seenW.add(s.w.id); save(); s.el.classList.add("seen"); counts(); showWork(s.w); }
 }
 const ACC = ["#bf4800","#6e56cf","#bf4800","#0071e3","#1a7f5a"];
 const fig = (f, cls="") => `<figure class="rv ${cls}"><img src="${imgSrc(f[0])}" onerror="this.onerror=null;this.src='tex/${f[0]}'" width="${f[1]}" height="${f[2]}" loading="lazy" alt=""></figure>`;
@@ -2957,7 +2990,8 @@ function showAbout(i){
     <div class="sec"><h3 class="rv">Tools</h3><div class="chips rv">${TOOLS.map(l=>`<span>${l}</span>`).join("")}</div></div>
     <div class="sec"><h3 class="rv">Brands</h3><div class="logos rv">${DATA.logos.map(l=>`<div><img src="${imgSrc(l[0])}" onerror="this.onerror=null;this.src='tex/${l[0]}'" alt=""></div>`).join("")}</div></div>
     <div class="sec rv"><p class="p-quote">Hi there, let's grab a coffee! <span class="lines"><span>hello@michsleiman.com</span><span>Montreal, Canada</span></span></p>
-    <a class="p-link" href="mailto:hello@michsleiman.com">Reach out</a> <a class="p-link ghost" data-go="ai-process" href="#">Start the tour ›</a></div>`, "#bf4800", {type:"work", i});
+    <a class="p-link" href="Michel_Sleiman_CV.pdf" download="Michel_Sleiman_CV.pdf">Download CV</a> <a class="p-link ghost" data-contact href="#contact">Reach out ›</a></div>`, "#bf4800", {type:"work", i});
+  $("#pIn").querySelector("[data-contact]").onclick = e=>{ e.preventDefault(); const ci = WORK.findIndex(w=>w.contact); openWork(ci, true); setHash("contact"); $("#panel").scrollTop = 0; };   // straight to the contact page, still in the same journey
 }
 function showContact(i){
   showPanel("Contact", `
@@ -2987,6 +3021,52 @@ counts();
 $("#menuList").innerHTML = FLOORS.map((F,k)=>`<button role="menuitem" data-k="${k}"><span class="n">${F.n}</span><span class="t">${F.name}</span><span class="s">${k===2||k===1||k===3?WORK.filter(w=>w.floor===k).map(w=>w.label).join(", "):F.sub}</span></button>`).join("");
 $("#menuList").querySelectorAll("button").forEach(b=>b.onclick=()=>{ closeMenu(); if(b.dataset.all){ openIndex(); return; } if(panelOpen) closePanel(); goFloor(+b.dataset.k); });
 $("#workBtn").onclick = ()=>openIndex();
+/* ---- Quick view: one page over the building; the building is kept, never reloaded ---- */
+const QV = $("#qv"), QF = QV.querySelector("iframe");
+let qvOpen = document.body.classList.contains("qv"), qvReturn = false;
+const qvLoad = ()=>{ if(!QF.getAttribute("src")) QF.src = "work.html?embed"; };
+const qvPref = v=>{ try{ localStorage.setItem("ms-view", v); }catch(_){} };
+function qvSync(){ document.querySelectorAll("#viewSw a").forEach(a=>{ if((a.dataset.view === "quick") === qvOpen) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); }
+function openQV(instant){ qvLoad(); QV.classList.toggle("now", !!instant); qvOpen = true; document.body.classList.add("qv"); qvSync();
+  if(panelOpen){ qvReturn = false; closePanel(); } setHash("quick"); setTimeout(()=>{ QV.classList.remove("now"); try{ QF.contentWindow.focus(); }catch(_){} }, 60); }
+function closeQV(){ qvOpen = false; qvReturn = false; document.documentElement.classList.remove("qv0"); document.body.classList.remove("qv"); qvSync(); if(location.hash === "#quick") setHash(""); lastMove = performance.now(); }
+document.querySelectorAll("[data-view]").forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); const v = a.dataset.view; qvPref(v); if(v === "quick"){ if(!qvOpen) openQV(); } else if(qvOpen) closeQV(); }));
+qvSync();
+// a project or "Get to know me" picked in the Quick view opens its page over it; closing that page comes straight back to the Quick view
+addEventListener("message", e=>{ const d = e.data || {}; if(e.source !== QF.contentWindow || d.qv !== "go") return;
+  const wi = WORK.findIndex(w=>w.id === String(d.id)); if(wi < 0) return;
+  (function go(){ if(!started) return setTimeout(go, 120);   // the building finishes loading first, behind the Quick view
+  if(d.morph && WORK[wi].id === "about" && !reduce){ qvReturn = true; if(!introDone) introT = INTRO; morphAbout(wi, d.morph); return; }
+  qvReturn = true; if(!introDone) introT = INTRO; deepIn(()=>openWork(wi, true)); setHash(WORK[wi].id);
+  setTimeout(()=>{ if(panelOpen && qvReturn){ qvOpen = false; document.documentElement.classList.remove("qv0"); document.body.classList.remove("qv"); } }, 80); })(); });   // the page is already up underneath, so the Quick view simply fades into it
+// "Get to know me": the photo, name and tagline travel from the Quick view into the full Who I am page
+function morphAbout(wi, M){
+  const P = $("#panel"); P.classList.add("morph"); openWork(wi, true); setHash("about");
+  const top = $("#pIn .about-top"); if(!top){ P.classList.remove("morph"); qvHide(); return; }
+  const tPh = top.querySelector(".ph"), tNm = top.querySelector(".p-title"), tTg = top.querySelector(".p-tag");
+  [tPh, tNm, tTg].forEach(el=>{ el.style.transition = "none"; el.classList.add("in"); el.style.visibility = "hidden"; });
+  const r = el=>el.getBoundingClientRect(), A = r(tPh), B = r(tNm), C = r(tTg), D = 900, E = "cubic-bezier(.65,0,.2,1)";
+  const fly = (el, css)=>{ Object.assign(el.style, { position:"fixed", zIndex:108, margin:0, pointerEvents:"none", transformOrigin:"0 0", ...css }); document.body.appendChild(el); return el; };
+  // photo: one frame that reshapes into the new one
+  const ph = fly(document.createElement("div"), { left:A.left+"px", top:A.top+"px", width:A.width+"px", height:A.height+"px", overflow:"hidden", borderRadius:getComputedStyle(tPh).borderTopLeftRadius, background:"#e5e5ea" });
+  const im = document.createElement("img"); im.src = M.src; Object.assign(im.style, { width:"100%", height:"100%", objectFit:"cover", display:"block" }); ph.appendChild(im);
+  ph.animate([{ left:M.ph.x+"px", top:M.ph.y+"px", width:M.ph.w+"px", height:M.ph.h+"px", borderRadius:M.rad+"px" }, { left:A.left+"px", top:A.top+"px", width:A.width+"px", height:A.height+"px", borderRadius:getComputedStyle(tPh).borderTopLeftRadius }], { duration:D, easing:E, fill:"both" });
+  // name: the real title, scaled from where it sat
+  const nm = fly(tNm.cloneNode(true), { left:B.left+"px", top:B.top+"px", width:B.width+"px", visibility:"visible", opacity:1, transform:"none", whiteSpace:"nowrap" });
+  const k = M.nmFs / parseFloat(getComputedStyle(tNm).fontSize);
+  nm.animate([{ transform:`translate(${M.nm.x-B.left}px,${M.nm.y-B.top}px) scale(${k})` }, { transform:"none" }], { duration:D, easing:E, fill:"both" });
+  // tagline: glides across and hands over to the page's own line
+  const tg = fly(tTg.cloneNode(true), { left:C.left+"px", top:C.top+"px", width:C.width+"px", visibility:"visible", opacity:1, transform:"none" });
+  const kt = M.tgFs / parseFloat(getComputedStyle(tTg).fontSize);
+  tg.style.width = (M.tgW / kt)+"px";
+  tg.animate([{ transform:`translate(${M.tg.x-C.left}px,${M.tg.y-C.top}px) scale(${kt})` }, { transform:"none" }], { duration:D, easing:E, fill:"both" });
+  // the Quick view steps back as everything travels
+  QV.animate([{ opacity:1 }, { opacity:0 }], { duration:D*.6, easing:"ease", fill:"forwards" }).onfinish = ()=>{ qvHide(); QV.getAnimations().forEach(a=>a.cancel()); };
+  setTimeout(()=>{ [tPh, tNm, tTg].forEach(el=>{ el.style.visibility = ""; el.style.transition = ""; }); ph.remove(); nm.remove(); tg.remove(); P.classList.remove("morph"); }, D + 30);
+}
+function qvHide(){ if(panelOpen && qvReturn){ qvOpen = false; document.documentElement.classList.remove("qv0"); document.body.classList.remove("qv"); } }
+// warm the Quick view in the background, so the switch is instant
+setTimeout(function pre(){ if(!started) return setTimeout(pre, 600); setTimeout(qvLoad, 2500); }, 600);
 // all the work on one page: for anyone who'd rather not take the stairs
 function openIndex(){
   const groups = [1,2,3].map(k=>({ F: FLOORS[k], items: WORK.map((w,i)=>({w,i})).filter(o=>o.w.floor===k && !o.w.about && !o.w.contact) }));
@@ -3007,7 +3087,7 @@ $("#fAbout").onclick = e=>{ e.preventDefault(); openWork(0, true); };
 addEventListener("keydown", e=>{
   if(e.key==="Escape"){ if(tele) return closeTele(); if($("#lightbox").classList.contains("on")) return $("#lightbox").classList.remove("on"); if(panelOpen) closePanel(); closeMenu(); }
   if((e.key==="Enter"||e.key===" ") && !panelOpen && !focus && !act && activeSt>=0){ e.preventDefault(); if(!pressFor(activeSt)) openWork(activeSt); }
-  if(panelOpen){ if(e.key==="ArrowRight") stepPanel(1); if(e.key==="ArrowLeft") stepPanel(-1); }
+  if(panelOpen && !$("#panel").classList.contains("solo")){ if(e.key==="ArrowRight") stepPanel(1); if(e.key==="ArrowLeft") stepPanel(-1); }
 });
 
 /* ============================ loop ============================ */
@@ -3049,7 +3129,7 @@ function cycle(st, dt, active){
 const hintEl = $("#hint");
 const SHU = { n: 0, p: new THREE.Vector3() };
 function frame(now){
-  if(panelOpen && (!focus || focus.done) && now - panelAt > 900){ last = now; requestAnimationFrame(frame); return; }   // the page covers the scene: skip rendering
+  if((panelOpen && (!focus || focus.done) && now - panelAt > 900) || (qvOpen && started)){ last = now; requestAnimationFrame(frame); return; }   // the page covers the scene: skip rendering
   const _pf0 = PROF ? performance.now() : 0;
   if(STALL){ const gap = now - last, I = renderer.info, pg = I.programs ? I.programs.length : 0, tx = I.memory.textures, gm = I.memory.geometries;
     if(gap > 90 && !document.hidden) STALL.push({ t: Math.round(now), gap: Math.round(gap), intro: introDone ? 1 : +(introT/INTRO).toFixed(2), seg: posAt(cur).seg.type + posAt(cur).seg.k, newProg: pg - STALL.pg, newTex: tx - STALL.tx, newGeo: gm - STALL.gm });
@@ -3349,6 +3429,7 @@ function deepIn(open){ const P = $("#panel"); deepHold = true; P.classList.add("
   setTimeout(()=>P.classList.remove("deep"), 1700); }
 function routeHash(){
   const id = decodeURIComponent(location.hash.slice(1)); if(!id) return;
+  if(id === "quick"){ if(!qvOpen || !QF.getAttribute("src")) openQV(true); return; }
   const w = WORK.find(w=>w.id===id), ai = ALBUMS.findIndex(a=>a.id===id); if(!w && ai < 0) return;
   (function wait(){ if(!started) return setTimeout(wait, 120);   // straight in: the piece opens as the loader lifts
     if(!introDone) introT = INTRO;   // the building is already standing behind it
