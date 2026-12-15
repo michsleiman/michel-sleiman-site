@@ -23,7 +23,7 @@ var ISS=[
  [7,'m','No way to save it for later','A slim button in small caps, and no wishlist anywhere near it. Undecided shoppers have nowhere to park the jacket.','Flexibility and efficiency of use',1149,452],
  [11,'l','Help is buried','Reserve in boutique and Contact us are two small text links, with no live chat and no stock per boutique.','Help and documentation',800,486],
  [1,'h','A first screen that does little','The buy box fills a narrow strip at the top of the right column. Below it sits empty white space, while delivery, fit and details hide in tabs further down.','Aesthetic and minimalist design',946,760],
- [10,'m','Thin, small type','Most copy is 10 to 12px in a light weight. The long description is hard to read on a screen.','Accessibility · WCAG 1.4.3',330,1160],
+ [10,'m','Thin, small type','Most copy is 10 to 12px in a light weight. The long description is hard to read on a screen.','Accessibility, WCAG 1.4.3',330,1160],
  [8,'m','A zig-zag reading order','The description sits under the first image on the left while the next image is on the right. The eye bounces between columns.','Consistency and standards',540,1250],
  [4,'h','Fit hidden from the size choice','Size and fit is a closed tab, a full screen below the size picker. The model’s size and the fit notes are out of sight while you choose.','Recognition rather than recall',167,1475],
  [3,'h','No delivery or returns by the button','Shipping and returns is a closed tab at the foot of the left column. Delivery time, returns and packaging never appear near Add to bag.','Error prevention',200,1549],
@@ -126,7 +126,7 @@ function render(){
   [].forEach.call(sws.children,function(b,i){b.classList.toggle('on',i===S.col);b.setAttribute('aria-pressed',i===S.col)});
   $('colN').textContent=c[0];$('bbI').src=IMG(S.col);$('gl').classList.toggle('alt',S.col!==0);
   var still=$('still'),src=IMG(S.col);if(still.getAttribute('src')!==src){still.style.opacity=0;setTimeout(function(){still.src=src;still.alt='Maya jacket in '+c[0].toLowerCase();still.style.opacity=1},180)}
-  $('bbM').textContent='£950 · '+c[0]+' · '+(S.size<0?'Choose your size':'Size '+lab(S.size));$('szL').textContent=S.size<0?'':lab(S.size);$('addBtn').textContent=S.size<0?'Select size':'Add to bag';
+  $('bbM').textContent='£950, '+c[0]+', '+(S.size<0?'Choose your size':'Size '+lab(S.size));$('szL').textContent=S.size<0?'':lab(S.size);$('addBtn').textContent=S.size<0?'Select size':'Add to bag';
   document.querySelectorAll('#unit button').forEach(function(b){b.classList.toggle('on',b.dataset.u===S.unit)});
   sizes.innerHTML='';SZ.forEach(function(s,i){var b=document.createElement('button');var st=c[2][i];b.className=(st?'':'out')+(i===S.size?' on':'');b.innerHTML=lab(i)+(st===1?'<small>Last one</small>':'');b.setAttribute('aria-label','Size '+lab(i)+(st?st===1?', last one':'':', sold out'));b.addEventListener('click',function(){if(pick(i))setTimeout(closePops,220)});sizes.appendChild(b)});
   $('gtab').innerHTML=SZ.map(function(s,i){return'<tr'+(i===S.size?' class="on"':'')+'><td>'+s+'</td><td>'+IT[i]+'</td><td>'+US[i]+'</td><td>'+CHEST[i]+'</td><td>'+WAIST[i]+'</td></tr>'}).join('');
