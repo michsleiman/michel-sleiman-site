@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/(img|tex|models|assets)/(.*)",
+      "source": "/(img|tex|models|assets|baked)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

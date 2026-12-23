@@ -1,6 +1,6 @@
 {
   "figure": {
-    "model": "models/vinyl-figure-split2.glb",
+    "model": "models/michel.glb",
     "rig": {
       "height": 1.8,
       "hipY": 0.236,

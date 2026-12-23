@@ -30,12 +30,26 @@ if(location.hash==="#quick")history.replaceState(null,"",location.pathname+locat
 } }
 </script>
 <link rel="modulepreload" href="./vendor/three/build/three.module.min.js">
-<link rel="modulepreload" href="./vendor/N8AO.js">
+<link rel="modulepreload" href="./remaster.js">
+<link rel="preload" as="fetch" crossorigin href="./baked/city.bin">
+<link rel="preload" as="fetch" crossorigin href="./models/michel.glb">
+<link rel="preload" as="fetch" crossorigin href="./baked/b0.bin">
+<link rel="preload" as="fetch" crossorigin href="./baked/b1.bin">
+<link rel="preload" as="fetch" crossorigin href="./baked/b2.bin">
+<link rel="preload" as="fetch" crossorigin href="./baked/b3.bin">
+<link rel="preload" as="fetch" crossorigin href="./baked/b4.bin">
+<link rel="preload" as="fetch" crossorigin href="./baked/c_0.webp">
+<link rel="preload" as="fetch" crossorigin href="./baked/c_1.webp">
+<link rel="preload" as="fetch" crossorigin href="./baked/m_0.webp">
+<link rel="preload" as="fetch" crossorigin href="./baked/m_1.webp">
+<link rel="preload" as="fetch" crossorigin href="./baked/b0_0.webp">
+<link rel="preload" as="fetch" crossorigin href="./baked/b0_1.webp">
+<link rel="preload" as="fetch" crossorigin href="./baked/b1_0.webp">
+<link rel="preload" as="fetch" crossorigin href="./baked/b1_1.webp">
 <link rel="modulepreload" href="./vendor/three/examples/jsm/loaders/GLTFLoader.js">
-<link rel="modulepreload" href="./vendor/three/examples/jsm/postprocessing/EffectComposer.js">
 <link rel="modulepreload" href="./figure.js?v=r9">
 <style>
-:root{--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#a1a1a6;--bg:#f5f5f7;--line:rgba(0,0,0,.08);--glass:rgba(255,255,255,.62);--blue:#0071e3;
+:root{--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#a1a1a6;--bg:#f5f5f7;--line:rgba(0,0,0,.08);--glass:rgba(250,250,251,.86);--blue:#0071e3;
   --serif:"Instrument Serif",Georgia,serif;--body:"Instrument Serif",Georgia,serif;
   --sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -58,6 +72,8 @@ canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
 #loader .ld-f::before,#loader .ld-f b{content:"";position:absolute;left:0;bottom:0;height:1px;background:#d2d2d7;right:0}
 #loader .ld-f b{right:auto;width:0;background:var(--ink);transition:width .35s ease}
 #loader .ld-f b::after{content:"";position:absolute;right:-3px;top:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+#loader .ld-r:last-child>span:not(.ld-m){flex:1}#loader #ldP{text-align:right}#loader .ld-m{font:400 13px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink2)}#loader .ld-m a{color:inherit;text-decoration:underline;text-decoration-color:#a1a1a6;text-underline-offset:3px}
+@media(max-width:560px){#loader .ld-r:last-child{flex-wrap:wrap;row-gap:18px}#loader .ld-m{order:-1;flex:0 0 100%;text-align:center}}
 #loader #ldP{font-variant-numeric:tabular-nums;color:var(--ink)}
 
 #intro{left:6vw;bottom:12vh;max-width:min(640px,86vw);transition:opacity .9s, transform 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -70,14 +86,14 @@ canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
 #intro h1 span{display:block;overflow:hidden;padding:.02em 0 .1em;white-space:nowrap}
 #intro h1 span i{display:flex;align-items:flex-start;gap:clamp(12px,1.2vw,18px);font-style:normal;transform:translateY(112%);transition:transform 1.35s cubic-bezier(.2,.8,.2,1)}
 #intro h1 sup{flex:none;width:1.9em;margin-top:.55em;font:500 11px/1 var(--sans);letter-spacing:.1em;color:var(--ink3);opacity:0;transition:opacity 1s}
-#intro h1 em{font-style:italic;color:var(--ink2)}
+#intro h1 em{font-style:normal;color:inherit}
 #intro h1 .dot{font-weight:400;color:var(--blue)}
 #intro h1 u{text-decoration:none}
 #intro .trust{margin-top:28px;padding-top:18px;margin-left:0;position:relative}
 #intro .trust::before{content:"";position:absolute;left:0;top:0;width:min(380px,70vw);height:1px;background:linear-gradient(90deg,rgba(29,29,31,.35),rgba(29,29,31,0));transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .55s}
-#intro .tk{font:500 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink3);opacity:0;transition:opacity 1s .7s}
+#intro .tk{font:500 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);opacity:0;transition:opacity 1s .7s}
 #intro .names{list-style:none;display:flex;align-items:center;margin-top:10px}
-#intro .names li{font:italic 400 clamp(19px,1.55vw,24px)/1 var(--body);color:var(--ink);letter-spacing:.01em;opacity:0;transform:translateY(8px);transition:opacity .9s,transform .9s}
+#intro .names li{font:400 clamp(19px,1.55vw,24px)/1 var(--body);color:var(--ink);letter-spacing:.01em;opacity:0;transform:translateY(8px);transition:opacity .9s,transform .9s}
 #intro .names{gap:clamp(20px,2vw,30px)}.names li.more{font-style:normal;font-weight:400;font-family:var(--sans);font-size:.72em;color:var(--ink2);letter-spacing:0}
 #intro .names li:nth-child(1){transition-delay:.85s}#intro .names li:nth-child(2){transition-delay:.97s}#intro .names li:nth-child(3){transition-delay:1.09s}.names li:nth-child(4){transition-delay:1.21s}
 body.titled #intro .eyebrow,body.titled #intro .names li{opacity:1;transform:none}
@@ -89,7 +105,7 @@ body.titled #intro h1 span:nth-child(3) i{transition-delay:.22s}
 body.titled #intro h1 span:nth-child(1) sup{transition-delay:.5s}body.titled #intro h1 span:nth-child(2) sup{transition-delay:.6s}body.titled #intro h1 span:nth-child(3) sup{transition-delay:.7s}
 #intro.gone{opacity:0;transform:translateY(-16px)}
 
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(255,255,255,.7);box-shadow:0 2px 14px rgba(0,0,0,.06);color:var(--ink);padding:9px 16px;border-radius:980px;font:500 13px var(--sans);letter-spacing:-.01em;cursor:pointer;transition:background .3s, transform .3s;text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid rgba(255,255,255,.7);box-shadow:0 2px 14px rgba(0,0,0,.06);color:var(--ink);padding:9px 16px;border-radius:980px;font:500 13px var(--sans);letter-spacing:-.01em;cursor:pointer;transition:background .3s, transform .3s;text-decoration:none}
 .pill:hover{background:rgba(255,255,255,.88)}
 #hudTR .count:hover{background:var(--glass)}#hudTR .count{cursor:default;pointer-events:none}
 .pill.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -108,7 +124,7 @@ body.titled .ui.fade{opacity:1}
 #homeBtn .navm{display:inline-flex}
 #homeBtn #menuList{left:-14px;top:calc(100% + 18px)}
 .navm.open #menuBtn .chev{transform:rotate(180deg)}
-#menuList{position:absolute;top:calc(100% + 8px);left:0;width:340px;max-width:calc(100vw - 48px);padding:6px;border-radius:20px;background:rgba(252,252,253,.97);backdrop-filter:saturate(180%) blur(30px);-webkit-backdrop-filter:saturate(180%) blur(30px);border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 50px rgba(0,0,0,.12);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1)}
+#menuList{position:absolute;top:calc(100% + 8px);left:0;width:340px;max-width:calc(100vw - 48px);padding:6px;border-radius:20px;background:rgba(252,252,253,.97);border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 50px rgba(0,0,0,.12);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1)}
 .navm.open #menuList{opacity:1;transform:none;pointer-events:auto}
 #menuList button{display:grid;grid-template-columns:34px 1fr;align-items:baseline;gap:2px 0;width:100%;padding:11px 12px;border:0;border-radius:14px;background:none;color:var(--ink);text-align:left;cursor:pointer;font-family:var(--sans);transition:background .2s}
 #menuList button:hover,#menuList button:focus-visible{background:rgba(0,0,0,.05);outline:none}
@@ -125,7 +141,7 @@ body.titled .ui.fade{opacity:1}
 #hudTR{display:none!important}   /* the Work / Photography counter is retired */
 #workBtn,#aboutBtn,#hireBtn{display:none!important}   /* Work, About and Contact live in the Quick view and in the building */
 /* view switch: identical in the 3D tour and the Quick view */
-#viewSw{position:fixed;top:20px;right:24px;z-index:120;display:flex;gap:0;margin:0;padding:3px;border-radius:980px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(255,255,255,.7);box-shadow:0 2px 14px rgba(0,0,0,.06);font:500 14px/1 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+#viewSw{position:fixed;top:20px;right:24px;z-index:120;display:flex;gap:0;margin:0;padding:3px;border-radius:980px;background:rgba(250,250,251,.88);border:1px solid rgba(255,255,255,.7);box-shadow:0 2px 14px rgba(0,0,0,.06);font:500 14px/1 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
 #viewSw a{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:980px;color:#6e6e73;font:inherit;text-decoration:none;white-space:nowrap;transition:color .25s,background .25s,box-shadow .25s}
 #viewSw a[aria-current]{background:#fff;color:#1d1d1f;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 #viewSw a:not([aria-current]):hover{color:#1d1d1f}
@@ -154,7 +170,7 @@ body.sound .dots i:nth-child(2){animation-delay:.2s}body.sound .dots i:nth-child
 #prog{position:fixed;z-index:20;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
 #prog button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(0,0,0,.16);cursor:pointer;transition:transform .3s, background .3s;position:relative}
 #prog button.on{background:var(--ink);transform:scale(1.3)}
-#prog button span{position:absolute;right:14px;top:50%;transform:translateY(-50%);white-space:nowrap;font:500 12px var(--sans);color:var(--ink2);opacity:0;transition:.25s;pointer-events:none;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#prog button span{position:absolute;right:14px;top:50%;transform:translateY(-50%);white-space:nowrap;font:500 12px var(--sans);color:var(--ink2);opacity:0;transition:.25s;pointer-events:none;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.78);}
 #prog:hover button span{opacity:1}
 #hint{left:50%;bottom:28px;transform:translateX(-50%);font:500 13px var(--sans);color:var(--ink2);text-align:center;transition:opacity .8s}
 #hint .m{display:block;margin:10px auto 0;width:22px;height:34px;border-radius:12px;border:1.5px solid var(--ink3);position:relative}
@@ -173,29 +189,30 @@ body.sound .dots i:nth-child(2){animation-delay:.2s}body.sound .dots i:nth-child
 #card.on{opacity:1;transform:none}
 #card .k{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
 #card h2{font:400 clamp(48px,6vw,92px)/1 var(--serif);letter-spacing:-.01em;margin-top:10px}
-#card .s{margin-top:10px;font:italic 400 22px var(--body);color:var(--ink2)}
+#card .s{margin-top:10px;font:400 22px var(--body);color:var(--ink2)}
 
 .lbl{display:none!important;position:fixed;z-index:12;transform:translate(-50%,-140%);text-align:center;white-space:nowrap;opacity:0;transition:opacity .5s}
 .lbl .k{font:500 12px var(--sans);color:var(--ink2)}
 .lbl .t{font:600 22px/1.15 var(--sans);letter-spacing:-.03em;margin-top:2px}
-.lbl .d{font:500 15px/1.35 var(--sans);color:var(--ink);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:10px 14px;border-radius:14px;max-width:32ch;white-space:normal;margin:0 auto;opacity:0;transition:opacity .5s}
+.lbl .d{font:500 15px/1.35 var(--sans);color:var(--ink);background:var(--glass);padding:10px 14px;border-radius:14px;max-width:32ch;white-space:normal;margin:0 auto;opacity:0;transition:opacity .5s}
 .lbl.near .d{opacity:1}
 .lbl .cta{display:inline-flex;gap:6px;margin-top:10px;font:500 13px var(--sans);padding:7px 14px;border-radius:980px;background:var(--ink);color:#fff;opacity:0;transform:translateY(6px);transition:.4s}
 .lbl.near .cta{opacity:1;transform:none}
 .lbl.seen .k::after{content:"  ✓";color:var(--ink)}
-#bubble{position:fixed;z-index:13;transform:translate(-50%,calc(-100% - 40px)) scale(.92);transform-origin:40% 100%;transition:opacity .45s,transform .5s cubic-bezier(.2,1.4,.4,1);font:500 14px var(--sans);color:var(--ink);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:8px 14px;border-radius:16px;white-space:nowrap;opacity:0;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+#bubble{position:fixed;z-index:13;transform:translate(-50%,calc(-100% - 40px)) scale(.92);transform-origin:40% 100%;transition:opacity .45s,transform .5s cubic-bezier(.2,1.4,.4,1);font:500 14px var(--sans);color:var(--ink);background:var(--glass);padding:8px 14px;border-radius:16px;white-space:nowrap;opacity:0;box-shadow:0 4px 18px rgba(0,0,0,.08)}
 #bubble.talk{white-space:normal;width:max-content;max-width:min(340px,78vw);text-align:left;line-height:1.42}
-#voiceBar{position:fixed;z-index:13;left:-999px;top:0;display:flex;align-items:center;gap:9px;transform:translate(-50%,14px) scale(.94);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1);background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 18px rgba(0,0,0,.08);padding:6px 6px 6px 13px;border-radius:980px;font:500 12.5px var(--sans);color:var(--ink);white-space:nowrap}
+#voiceBar{position:fixed;z-index:13;left:-999px;top:0;display:flex;align-items:center;gap:9px;transform:translate(-50%,14px) scale(.94);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1);background:var(--glass);border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 18px rgba(0,0,0,.08);padding:6px 6px 6px 13px;border-radius:980px;font:500 12.5px var(--sans);color:var(--ink);white-space:nowrap}
 #voiceBar.on{opacity:1;transform:translate(-50%,14px) scale(1);pointer-events:auto}
 #voiceBar .dot{width:7px;height:7px;border-radius:50%;background:#30d158;transition:transform .08s linear;transform:scale(calc(1 + var(--lv,0)*1.8))}
 #voiceBar.wait .dot{background:var(--ink);animation:askP 1s ease-in-out infinite}
 #voiceBar .tm{font-variant-numeric:tabular-nums;color:#86868b}
 #voiceBar.wait .tm{display:none}
 #voiceBar .x{font:500 12px var(--sans);color:var(--ink);background:rgba(0,0,0,.06);border:0;border-radius:980px;padding:5px 11px;cursor:pointer;transition:background .2s}
+#voiceBar .vn{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font:500 12px/1 var(--sans);color:#55555b;background:var(--glass);padding:7px 12px;border-radius:980px}#voiceBar .vn a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 #voiceBar .x:hover{background:rgba(0,0,0,.12)}
 @keyframes askP{50%{opacity:.25;transform:scale(.7)}}
 #bubble.on{opacity:1;transform:translate(-50%,calc(-100% - 40px)) scale(1)}
-#bubble::before,#bubble::after{content:"";position:absolute;border-radius:50%;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 3px 12px rgba(0,0,0,.12);opacity:0;transform:scale(.3);transition:opacity .3s,transform .4s cubic-bezier(.2,1.5,.4,1)}
+#bubble::before,#bubble::after{content:"";position:absolute;border-radius:50%;background:var(--glass);box-shadow:0 3px 12px rgba(0,0,0,.12);opacity:0;transform:scale(.3);transition:opacity .3s,transform .4s cubic-bezier(.2,1.5,.4,1)}
 #bubble::before{width:14px;height:14px;left:calc(50% - 24px);bottom:-21px}
 #bubble::after{width:8px;height:8px;left:calc(50% - 36px);bottom:-37px}
 #bubble.on::after{opacity:1;transform:none;transition-delay:0s}
@@ -810,7 +827,7 @@ body.sound #sndBtn{color:var(--ink)}
 .logos div{aspect-ratio:3/2;background:#f5f5f7;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:18px}
 .logos img{max-width:100%;max-height:100%;filter:grayscale(1);opacity:.75}
 #footer{position:fixed;left:24px;right:24px;bottom:22px;z-index:25;display:grid;grid-template-columns:1.3fr 1fr 1.4fr 1.3fr;gap:36px;padding:22px 30px;border-radius:22px;
-  background:rgba(18,18,22,.3);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(255,255,255,.12);color:#f5f2ec;
+  background:linear-gradient(rgba(20,17,24,.66),rgba(16,14,20,.8));border:1px solid rgba(255,255,255,.12);color:#f5f2ec;
   opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity 1.2s ease, transform 1.4s cubic-bezier(.2,.8,.2,1)}
 #footer.on{opacity:1;transform:none;pointer-events:auto}
 #footer .fcol{opacity:0;transform:translateY(14px);transition:opacity .9s ease, transform 1s cubic-bezier(.2,.8,.2,1)}
@@ -818,7 +835,7 @@ body.sound #sndBtn{color:var(--ink)}
 #footer.on .fcol:nth-child(1){transition-delay:.25s}#footer.on .fcol:nth-child(2){transition-delay:.38s}#footer.on .fcol:nth-child(3){transition-delay:.51s}#footer.on .fcol:nth-child(4){transition-delay:.64s}
 #footer .fk{font:500 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(245,242,236,.6);margin-bottom:12px}
 #footer .brand .fk{font:400 24px var(--serif);letter-spacing:0;text-transform:none;color:#fff}
-#footer p{font:italic 400 17px/1.4 var(--body);color:rgba(245,242,236,.85)}
+#footer p{font:400 17px/1.4 var(--body);color:rgba(245,242,236,.85)}
 #footer small{display:block;margin-top:14px;font:500 11px var(--sans);color:rgba(245,242,236,.5)}
 #footer a,#footer span{display:block;font:400 14px/1.9 var(--sans);color:#f5f2ec;text-decoration:none}
 #footer a:hover{text-decoration:underline}
@@ -843,7 +860,7 @@ body.outside #hudBR,body.outside #prog{opacity:0;pointer-events:none}
   <div class="ld-r"><span>Design Portfolio</span><span>Montréal, Canada</span></div>
   <div class="ld-c"><div class="ld-n">Michel Sleiman</div><div class="ld-s">Senior Product Designer</div>
     <div class="ld-f" aria-hidden="true"><span>R</span><span>03</span><span>02</span><span>01</span><span>G</span><b id="ldB"></b></div></div>
-  <div class="ld-r"><span>Building the floors</span><span id="ldP">000</span></div>
+  <div class="ld-r"><span>Building the floors</span><span class="ld-m">Map data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span><span id="ldP">000</span></div>
 </div>
 
 <div class="ui" id="intro">
@@ -886,7 +903,7 @@ body.outside #hudBR,body.outside #prog{opacity:0;pointer-events:none}
 <div class="ui" id="hint">Scroll to explore<span class="m"></span></div>
 <div class="ui" id="card"><div class="k" id="cardK"></div><h2 id="cardT"></h2><div class="s" id="cardS"></div></div>
 <div id="labels"></div>
-<div id="bubble"></div><div id="tip"></div><div id="voiceBar" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="al">Connecting…</span><span class="tm"></span><button class="x" type="button">End</button></div> <div id="scope"><div class="view"></div><div class="ring"></div><span>Mount Royal, through Michel's telescope. Click to step back</span></div>
+<div id="bubble"></div><div id="tip"></div><div id="voiceBar" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="al">Connecting…</span><span class="tm"></span><button class="x" type="button">End</button><span class="vn">AI voice, processed by Vapi. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></span></div> <div id="scope"><div class="view"></div><div class="ring"></div><span>Mount Royal, through Michel's telescope. Click to step back</span></div>
 <div id="veil"></div>
 <div id="panel"><div class="bar"><span class="ttl" id="pTtl"></span><nav class="pnav" id="pNav" aria-label="Sections"></nav><span class="acts"><button class="pill" id="pPrev" type="button" aria-label="Previous project">‹</button><button class="pill" id="pNext" type="button" aria-label="Next project">›</button><button class="pill" id="pClose">Close</button></span></div><div class="inner" id="pIn"></div></div>
 <footer id="footer" aria-label="Footer">
@@ -899,11 +916,7 @@ body.outside #hudBR,body.outside #prog{opacity:0;pointer-events:none}
 
 <script type="module">
 import * as THREE from "three";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { N8AOPass } from "./vendor/N8AO.js";
-import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
+import { Remaster, Lens, Mirror, softSun, bridge, U as RU } from "./remaster.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { FontLoader } from "three/addons/loaders/FontLoader.js";
@@ -911,6 +924,8 @@ import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { loadHero } from "./figure.js?v=r9";
 
+/* the same "random" every visit, so the baked light always matches the geometry it was baked for */
+{ let a = 20261222; Math.random = ()=>{ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0)/4294967296; }; }
 /* ============================ CONTENT ============================ */
 const DATA = {"albums": [{"id": "by-the-sea", "title": "By the Sea", "photos": [["by_the_sea_1.jpg", 800, 998], ["by_the_sea_2.jpg", 800, 998], ["by_the_sea_3.jpg", 800, 1000], ["by_the_sea_4.jpg", 800, 997], ["by_the_sea_5.jpg", 800, 997], ["by_the_sea_6.jpg", 800, 997], ["by_the_sea_7.jpg", 800, 1000], ["by_the_sea_8.jpg", 800, 1000], ["by_the_sea_9.jpg", 800, 1000], ["by_the_sea_10.jpg", 800, 1000]]}, {"id": "in-between", "title": "In Between", "photos": [["in_between_1.jpg", 800, 1000], ["in_between_2.jpg", 800, 998], ["in_between_3.jpg", 800, 1000], ["in_between_4.jpg", 800, 1000], ["in_between_5.jpg", 800, 1000]]}, {"id": "aya", "title": "Aya", "photos": [["aya_1.jpg", 800, 1000], ["aya_2.jpg", 800, 1000], ["aya_3.jpg", 800, 1000], ["aya_4.jpg", 800, 1000], ["aya_5.jpg", 800, 1000], ["aya_6.jpg", 800, 1000], ["aya_7.jpg", 800, 1000], ["aya_8.jpg", 800, 1000], ["aya_9.jpg", 800, 1000], ["aya_10.jpg", 800, 1000]]}, {"id": "projecting-emotions", "title": "Projecting Emotions", "photos": [["projecting_1.jpg", 800, 1000], ["projecting_2.jpg", 800, 1000], ["projecting_3.jpg", 800, 1000], ["projecting_4.jpg", 800, 1000], ["projecting_5.jpg", 800, 1000], ["projecting_6.jpg", 800, 1000], ["projecting_7.jpg", 800, 1000], ["projecting_8.jpg", 800, 1000], ["projecting_9.jpg", 800, 1000], ["projecting_10.jpg", 800, 1000]]}, {"id": "light-dancing", "title": "Light Dancing", "photos": [["light_1.jpg", 800, 1000], ["light_2.jpg", 800, 1000], ["light_9.jpg", 800, 1000], ["light_10.jpg", 800, 1000], ["light_5.jpg", 800, 1000], ["light_7.jpg", 800, 1000], ["light_8.jpg", 800, 1000], ["light_6.jpg", 800, 999], ["light_4.jpg", 800, 1000], ["light_3.jpg", 800, 1000]]}, {"id": "people", "title": "People", "photos": [["people_8.jpg", 800, 998], ["people_7.jpg", 800, 998], ["people_5.jpg", 800, 1000], ["people_4.jpg", 800, 1000], ["people_6.jpg", 800, 1000], ["people_27.jpg", 800, 1000], ["people_25.jpg", 800, 1000], ["people_26.jpg", 800, 1000], ["people_23.jpg", 800, 1035], ["people_30.jpg", 774, 1000], ["people_3.jpg", 800, 1422], ["people_2.jpg", 800, 1422], ["people_11.jpg", 800, 1000], ["people_12.jpg", 800, 1000], ["people_16.jpg", 800, 1000], ["people_15.jpg", 800, 1000], ["people_10.jpg", 800, 1009], ["people_31.jpg", 794, 1000], ["people_19.jpg", 800, 1200], ["people_20.jpg", 800, 1200], ["people_1.jpg", 800, 998], ["people_21.jpg", 800, 1000], ["people_17.jpg", 800, 1000], ["people_18.jpg", 800, 1000]]}, {"id": "landscapes", "title": "Landscapes", "photos": [["landscapes_1.jpg", 800, 998], ["landscapes_3.jpg", 800, 1000], ["landscapes_2.jpg", 800, 1000], ["landscapes_6.jpg", 800, 998], ["landscapes_4.jpg", 800, 1000], ["landscapes_5.jpg", 800, 1000], ["landscapes_8.jpg", 800, 998], ["landscapes_7.jpg", 800, 997], ["landscapes_14.jpg", 800, 1000], ["landscapes_11.jpg", 800, 1000], ["landscapes_10.jpg", 800, 1000], ["landscapes_13.jpg", 800, 1000], ["landscapes_9.jpg", 800, 1000], ["landscapes_16.jpg", 800, 1000], ["landscapes_17.jpg", 800, 1000], ["landscapes_15.jpg", 800, 1000], ["landscapes_18.jpg", 800, 1000], ["landscapes_12.jpg", 800, 1000]]}, {"id": "naviglio-grande", "title": "Naviglio Grande", "photos": [["naviglio_grande_5.jpg", 800, 1000], ["naviglio_grande_1.jpg", 800, 1000], ["naviglio_grande_2.jpg", 800, 1000], ["naviglio_grande_3.jpg", 800, 1000], ["naviglio_grande_4.jpg", 800, 1000], ["naviglio_grande_6.jpg", 800, 1001], ["naviglio_grande_7.jpg", 800, 1000], ["naviglio_grande_8.jpg", 800, 1000], ["naviglio_grande_9.jpg", 800, 1000], ["naviglio_grande_10.jpg", 800, 1000]]}, {"id": "black-white", "title": "Black & White", "photos": [["black_white_5.jpg", 800, 1000], ["black_white_1.jpg", 800, 600], ["black_white_2.jpg", 800, 600], ["black_white_3.jpg", 800, 1000], ["black_white_4.jpg", 800, 1000], ["black_white_6.jpg", 800, 1000], ["black_white_7.jpg", 800, 1000], ["black_white_8.jpg", 800, 1000], ["black_white_9.jpg", 800, 1000], ["black_white_10.jpg", 800, 1000], ["black_white_11.jpg", 800, 1000], ["black_white_13.jpg", 800, 1000]]}, {"id": "where-did-you-go", "title": "Where Did You Go", "photos": [["wdyg_3.jpg", 800, 1000], ["wdyg_1.jpg", 800, 1000], ["wdyg_2.jpg", 800, 1000], ["wdyg_4.jpg", 800, 1000], ["wdyg_5.jpg", 800, 1000], ["wdyg_6.jpg", 800, 1000], ["wdyg_7.jpg", 800, 1000], ["wdyg_8.jpg", 800, 1000], ["IMG_1654-1.jpg", 444, 555]]}], "projects": {"about": {"cover": ["michel-portrait-social.jpg", 1240, 1550]}, "spectra": {"cover": ["spectra-cover.jpg", 1600, 1050], "gallery": [["spectra-screen-full-scaled.webp", 2000, 1109], ["spectra-logo.webp", 800, 217]]}, "armani": {"cover": ["cover_armani.jpg", 1600, 1050], "gallery": [["three_Screens.webp", 2000, 654], ["armani_map_old.jpg", 1240, 990], ["armani_map_new.jpg", 1240, 990], ["map_details-1.jpg", 1240, 936], ["armani_room_1.jpg", 1240, 698], ["armani_room_2.jpg", 1240, 698], ["armani_room_3.jpg", 1240, 698], ["armani_room_4.jpg", 1240, 698], ["armani_room_5.jpg", 1240, 698], ["armani_room_6.jpg", 1240, 698], ["armani_start_screen.webp", 1294, 857], ["armani_video_screen.webp", 1294, 857], ["armani_map_screen.webp", 1294, 857], ["armani_room_screen.webp", 1294, 857], ["armani_panel_screen.webp", 1294, 857]]}, "moncler": {"cover": ["cover_moncler.jpg?v=3", 1600, 1050], "gallery": [["before_after.webp", 1240, 1549], ["fullscreen_page.webp", 1000, 1156], ["side_padding.webp", 1442, 824], ["top_down_padding.webp", 1442, 823], ["all_sides_padding.webp", 1442, 824], ["moncler_euqual_padding.webp", 2000, 1186], ["before_info_adjust.webp", 1524, 904], ["after_info_adjust.webp", 1524, 904], ["long_Section.webp", 1100, 1535], ["header_black_2.webp", 1460, 1784], ["product_image_before.webp", 641, 1213], ["product_image_after.webp", 640, 1146]]}, "shaa": {"cover": ["cover_shaa.jpg", 1600, 1050], "gallery": [["shaa_two_screens.jpg", 1600, 1860], ["split_Screen_mobile.jpg", 852, 1645], ["survey_poll_shaa.jpg", 852, 1645], ["live_translation_shaa.jpg", 852, 1645], ["login_two.jpg", 1240, 620], ["full_stream_two.jpg", 1240, 620], ["split_stream_two.jpg", 1240, 620]]}, "marangoni": {"cover": ["cover_marangoni.jpg", 1600, 1050], "gallery": [["screens_marangoni.webp", 2000, 622], ["tree_updated.webp", 1500, 2000], ["marangoni_languages.webp", 2000, 532], ["start_desktop.webp", 1601, 988], ["video_intro_desktop.webp", 1100, 679], ["menu_desktop.webp", 1100, 679], ["future_1_desktop.webp", 1238, 763], ["future_2_desktop.webp", 1100, 679], ["future_3_desktop.webp", 1238, 763], ["future_4_desktop.webp", 1238, 763]]}, "realtor": {"cover": ["realtor-cover.jpg", 1600, 1050], "gallery": [["components-header-scaled.webp", 2000, 941], ["step-1-seeking-answers.webp", 1240, 665], ["step-2-out-and-in.webp", 1240, 665], ["step-3-baby-steps.webp", 1240, 665], ["step-4-design-approach.webp", 1240, 665], ["step-5-buyin.webp", 1240, 665], ["step-6-building-scaled.webp", 2000, 1073], ["color-tokens-1-scaled.webp", 2000, 802], ["dimensions-2-scaled.webp", 2000, 802], ["grid-layout-scaled.webp", 2000, 802], ["Typography-1-scaled.webp", 2000, 802], ["Border-strokes-scaled.webp", 2000, 802], ["effects-scaled.webp", 2000, 802], ["componenets-light-v2.webp", 2000, 1274], ["componenets-dark-v2.webp", 2000, 1274], ["old-map-1.webp", 1440, 888], ["new-map-1.webp", 1440, 888]], "components": [["Banner.webp", 1142, 598], ["Breadcrumbs.webp", 1142, 598], ["Carousel.webp", 1142, 598], ["Clusters-and-pins.webp", 1142, 598], ["Dialog.webp", 1142, 598], ["Dropdown.webp", 1142, 598], ["Empty-state.webp", 1142, 598], ["Link.webp", 1142, 598], ["Navigation-header.webp", 1142, 598], ["Pagination.webp", 1142, 598], ["Password.webp", 1142, 598], ["Placeholder.webp", 1142, 598], ["Popover.webp", 1142, 598], ["Progress.webp", 1142, 598], ["Search.webp", 1142, 598], ["Segmented-control.webp", 1142, 598], ["Select-field.webp", 1142, 598], ["Selection-controls.webp", 1142, 598], ["Sheet.webp", 1142, 598], ["Slider.webp", 1142, 598], ["Snackbar.webp", 1142, 598], ["System-banner.webp", 1142, 598], ["Tags.webp", 1142, 598], ["Text-area.webp", 1142, 598], ["Toast.webp", 1142, 598], ["Tooltip.webp", 1142, 598], ["Tree-view.webp", 1142, 598], ["badges.webp", 1142, 598], ["button-groups.webp", 1142, 598], ["buttons-2.webp", 1142, 598]]}}, "logos": [["airfrance.webp", 1000, 563], ["armani_casa.webp", 261, 141], ["Beko.webp", 1000, 576], ["clarins.webp", 1000, 208], ["cotril.webp", 450, 87], ["davines.webp", 261, 141], ["finish.webp", 702, 320], ["garnier.webp", 261, 141], ["IED.webp", 1600, 662], ["istituto_marangoni.webp", 261, 141], ["miamo.webp", 1000, 320], ["michelin.webp", 1837, 951], ["naba.webp", 261, 141], ["sephora.webp", 261, 141]]};
 const STAIRHD = [], BENCHES = [];   // benches Michel can sit on: {k, x, z, top}
@@ -984,7 +999,8 @@ const small = innerWidth < 760 || matchMedia("(pointer:coarse)").matches;
 const seenW = new Set(), seenP = new Set();
 try{ JSON.parse(localStorage.getItem("ms-studio")||"[]").forEach(k=>k.startsWith("p:")?seenP.add(k.slice(2)):seenW.add(k)); }catch(e){}
 const save = ()=>{ try{ localStorage.setItem("ms-studio", JSON.stringify([...seenW,...[...seenP].map(x=>"p:"+x)])) }catch(e){} };
-const imgSrc = f => `img/${f}`;
+const LIGHT = new Set(["michel-portrait-social", "cover_moncler", "realtor-cover", "cover_shaa", "ai-process-cover", "cover_armani", "spectra-cover", "cover_marangoni"]);   // the same pictures, about a quarter of the weight
+const imgSrc = f => { const m = /^(.+)\.jpe?g(\?.*)?$/.exec(f); return m && LIGHT.has(m[1]) ? `img/${m[1]}.webp` : `img/${f}`; };
 
 /* ============================ renderer ============================ */
 const canvas = $("#gl");
@@ -995,7 +1011,8 @@ const stageH = ()=> small ? Math.max(innerHeight, lvhProbe.offsetHeight || 0) : 
 let STW = innerWidth, STH = stageH(), PATH_H = STH;
 const renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:"high-performance"});   // edges are smoothed in the composer's multisampled target; MSAA on the canvas itself only cost bandwidth
 const bigScreen = innerWidth*innerHeight > 1.3e6;   // e.g. a full-screen laptop window: fewer extra pixels, same crispness to the eye
-let DPR = Math.min(devicePixelRatio, small ? 1.25 : bigScreen ? 1.3 : 1.5);
+softSun();
+let DPR = Math.min(devicePixelRatio, small ? 1.5 : Math.sqrt(5.6e6/(innerWidth*innerHeight)), 2);
 // device tier from the GPU name: 2 = discrete / Apple silicon, 1 = integrated laptop or phone GPU, 0 = software rendering
 const GPU = (()=>{ try{ const gl = renderer.getContext(), e = gl.getExtension("WEBGL_debug_renderer_info"); return String(e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); }catch(_){ return ""; } })();
 const TIER = (q=>q!==null && q!=="" ? +q : null)(new URLSearchParams(location.search).get("q")) ?? (
@@ -1018,7 +1035,7 @@ THREE.ShaderChunk.fog_fragment = THREE.ShaderChunk.fog_fragment.replace(
   "vec3 hazeC = mix( fogColor * vec3( .86, .93, 1.05 ), fogColor, fogFactor * fogFactor ); gl_FragColor.rgb = mix( gl_FragColor.rgb, hazeC, fogFactor );");
 const scene = new THREE.Scene();
 const HORIZON = new THREE.Color(0xf3eee6);
-scene.fog = new THREE.Fog(HORIZON, 160, 860);
+scene.fog = new THREE.Fog(HORIZON, 240, 4300);
 const pmrem = new THREE.PMREMGenerator(renderer);
 let SKYMAT = null, skyEnvRT = null; const skyEnvScene = new THREE.Scene();
 const SKYENVS = [], SKYSTEPS = 10;
@@ -1030,12 +1047,14 @@ function skyEnv(k = 0){   // the sky as a reflection map, one per step of the da
   [M.glass, CITY.water && CITY.water.material].forEach(m=>{ if(m && m.envMap !== skyEnvRT.texture){ m.envMap = skyEnvRT.texture; if(!m._hadEnv){ m.needsUpdate = true; m._hadEnv = true; } } });
 }
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-const camera = new THREE.PerspectiveCamera(28, STW/STH, 0.5, 1200);
+const camera = new THREE.PerspectiveCamera(28, STW/STH, 0.5, 4600);
 
-let loadTotal = 0, loadDone = 0;
+let loadTotal = 0, loadDone = 0; const RM = new Remaster();
 const track = ()=>{ loadTotal++; let d=false; return ()=>{ if(!d){ d=true; loadDone++; } }; };
+const rmReady = RM.load(track).then(()=>RM.sky(SKYMAT));
 const texLoader = new THREE.TextureLoader(); texLoader.setCrossOrigin("");
 const texCache = {};
+const lateTex = Object.assign(()=>{ lateTex.on = true; const q = lateTex.q; (function next(){ const f = q.shift(); if(f){ f(); setTimeout(next, 60); } })(); }, { q:[], on:false });
 function T(f, critical=true){
   if(!f) return null;
   if(texCache[f]) return texCache[f];
@@ -1044,7 +1063,7 @@ function T(f, critical=true){
   const ready = ()=>{ t.image = img; t.needsUpdate = true; done(); };
   img.onload = ()=>{ if(img.decode) img.decode().then(ready, ready); else ready(); }; const webp = /\.jpe?g(\?|$)/i.test(f) ? `tex/${f.replace(/\.jpe?g(?=\?|$)/i, ".webp")}` : null;   // about 40% lighter
   img.onerror = webp ? ()=>{ img.onerror = ()=>done(); img.src = `tex/${f}`; } : ()=>done();
-  img.src = webp || `tex/${f}`;
+  const go = ()=>{ img.src = webp || `tex/${f}`; }; if(critical || lateTex.on) go(); else lateTex.q.push(go);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
   return texCache[f] = t;
 }
@@ -1061,7 +1080,7 @@ const skyU = { top:{value:new THREE.Color(0x8fb6dc)}, mid:{value:new THREE.Color
         float s = max(dot(normalize(vP), normalize(sunDir)), 0.);
         c += sunCol*(pow(s,90.)*.9 + pow(s,10.)*(.12 + warm*.35) + pow(s,3.)*warm*.18*(1.-smoothstep(0.,.35,h)));
         gl_FragColor = vec4(c,1.); }` });
-  scene.add(new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), m)); SKYMAT = m;
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(4000, 48, 24), m)); SKYMAT = m;
 }
 
 /* ---------- materials ---------- */
@@ -1216,7 +1235,7 @@ function planter(x, y, z, w=2.4, d=1.2, tree=false){
     m.compose(new THREE.Vector3(x + (Math.random()-.5)*(w-.2), y + .68, z + (Math.random()-.5)*(d-.2)), q, new THREE.Vector3(1, sc, 1)); im.setMatrixAt(i, m); }
   add(im); if(tree) addTree(x, y + .7, z, 1);
 }
-function addTree(x, y, z, s=1){
+function addTree(x, y, z, s=1){ TREES.push({ x, y, z, s, par: CUR, a: TREES.length*2.4 });
   const t = new THREE.Mesh(new THREE.CylinderGeometry(.06*s,.1*s,2.4*s,8), M.bark); t.position.set(x, y + 1.2*s, z); t.castShadow = true; add(t);
   for(let i=0;i<9;i++){ const r = (.55 + Math.random()*.45)*s; const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 3), i%2?M.leaf:M.leaf2);
     b.position.set(x + (Math.random()-.5)*1.4*s, y + (2.3 + Math.random()*1.2)*s, z + (Math.random()-.5)*1.2*s); b.scale.y = .8; b.castShadow = b.receiveShadow = true; add(b); }
@@ -1385,6 +1404,7 @@ function facade(mat, { bay = 2.4, fl = 3.6, tint = .8, lit = .5, base = 4, old =
   return mat;
 }
 
+const OLDCITY = [], TREES = [];
 const CITY = { night:[], cross:null, beacon:null, bridgeLights:null, wheelLights:null, streaks:[], water:null, bio:null };
 {
   const add2 = m => { m.castShadow = false; m.receiveShadow = false; scene.add(m); return m; };
@@ -1395,28 +1415,30 @@ const CITY = { night:[], cross:null, beacon:null, bridgeLights:null, wheelLights
   const site = new THREE.Mesh(new THREE.PlaneGeometry(900, 260), M.sand); site.rotation.x = -Math.PI/2; site.position.set(0, GY, 110); site.receiveShadow = true; scene.add(site);
   const quay = new THREE.Mesh(new THREE.BoxGeometry(900, 1.2, 3), stone); quay.position.set(0, GY - .6, -21.5); add2(quay);
   // the Cité du Havre spit that carries Habitat 67
-  const spit = new THREE.Mesh(new THREE.BoxGeometry(110, 1.2, 40), M.sand); spit.position.set(-56, GY - .6, -41); spit.receiveShadow = true; add2(spit);
-  const water = CITY.water = new THREE.Mesh(new THREE.PlaneGeometry(1400, 172),   // the river only, quay to quay: nothing hidden under the ground planes to z-fight
+  const spit = new THREE.Mesh(new THREE.BoxGeometry(110, 1.2, 40), M.sand); spit.position.set(-56, GY - .6, -41); spit.visible = false;
+  const water = CITY.water = new THREE.Mesh(new THREE.PlaneGeometry(2600, 700),   // the river only, quay to quay: nothing hidden under the ground planes to z-fight
     new THREE.MeshStandardMaterial({color:0x7f9cb0, roughness:.12, metalness:.08, envMapIntensity:.55}));
-  water.rotation.x = -Math.PI/2; water.position.set(0, WY, -106.5); add2(water);
+  water.rotation.x = -Math.PI/2; water.position.set(0, WY, -370.5); add2(water);
   // ripples calculated per pixel from the water's real position: crisp up close, calming to a smooth surface in the distance
   water.material.roughness = .1;
   water.material.onBeforeCompile = sh=>{
-    sh.uniforms.uWT = WATERT;
+    sh.uniforms.uWT = WATERT; CITY.waterU = CITY.waterU || { tR:{value:null}, uRM:{value:new THREE.Matrix4()}, uHas:{value:0}, wT:skyU.top, wM:skyU.mid, wH:skyU.hor }; Object.assign(sh.uniforms, { uHas:CITY.waterU.uHas, wT:CITY.waterU.wT, wM:CITY.waterU.wM, wH:CITY.waterU.wH }); sh.uniforms.tR = CITY.waterU.tR; sh.uniforms.uRM = CITY.waterU.uRM;
     sh.vertexShader = "varying vec3 vWPos;\n" + sh.vertexShader.replace("#include <project_vertex>", "#include <project_vertex>\n vWPos = (modelMatrix*vec4(transformed,1.)).xyz;");
-    sh.fragmentShader = "varying vec3 vWPos; uniform float uWT;\nfloat gFW;\nvec2 wv(vec2 p, vec2 d, float L, float sp, float a){ float k = 6.2831853/L; return d*(a*k*cos(dot(d,p)*k + uWT*sp*k))*(1. - smoothstep(L*.12, L*.45, gFW)); }\n" +
-      sh.fragmentShader.replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n reflectedLight.directSpecular *= vec3(.32, .5, .95); reflectedLight.indirectSpecular *= vec3(.5, .68, 1.0)*mix(.55, 1., smoothstep(.0, .25, abs(normalize(cameraPosition - vWPos).y)));").replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+    sh.fragmentShader = "varying vec3 vWPos; uniform float uWT; uniform sampler2D tR; uniform mat4 uRM; uniform float uHas; uniform vec3 wT, wM, wH; vec2 gRip = vec2(0.);\nfloat gFW;\nvec2 wv(vec2 p, vec2 d, float L, float sp, float a){ float k = 6.2831853/L; return d*(a*k*cos(dot(d,p)*k + uWT*sp*k))*(1. - smoothstep(L*.12, L*.45, gFW)); }\n" +
+      sh.fragmentShader.replace("#include <opaque_fragment>", `{ vec3 vv = normalize(cameraPosition - vWPos); float dd = length(cameraPosition - vWPos); vec4 rp = uRM*vec4(vWPos, 1.); vec2 q = rp.xy/rp.w; float nv = clamp(vv.y, 0., 1.); vec2 small = vec2(sin(vWPos.x*1.7 + uWT*1.3 + vWPos.z*.6), sin(vWPos.z*2.3 - uWT*1.1))*.0016; vec2 of = vec2(gRip.x*.05, gRip.y*.16)*smoothstep(0., .06, nv) + small;
+          float lod = mix(.7, 2.1, smoothstep(30., 160., dd)); vec3 rf = textureLod(tR, clamp(q + of, .002, .998), lod).rgb*.5 + textureLod(tR, clamp(q + of*1.7 + vec2(0., .012), .002, .998), lod + .8).rgb*.3 + textureLod(tR, clamp(q + of*.6 - vec2(0., .010), .002, .998), lod + .8).rgb*.2;
+          if(uHas < .5){ float up = clamp(nv + gRip.y*.4 + gRip.x*.2, 0., 1.); rf = mix(mix(wH, wM, smoothstep(0., .22, up)), wT, smoothstep(.2, .85, up))*.82; } float F = .05 + .95*pow(1. - nv, 4.2); F = clamp(F*.92 + .06, 0., .94); outgoingLight = mix(diffuseColor.rgb*.42*(rf*.4 + .12), rf*vec3(.90, .97, 1.04), F); }
+          #include <opaque_fragment>`).replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
       { vec3 vv = normalize(cameraPosition - vWPos); gFW = length(fwidth(vWPos.xz));   // waves smaller than a few pixels are filtered out, so the surface never shimmers seen edge-on
         float amp = (1. - smoothstep(12., 150., length(vWPos - cameraPosition)))*mix(.55, 1., smoothstep(.02, .2, vv.y));
         if(amp > .001){ vec2 p = vWPos.xz;
           float wpat = .55 + .45*sin(p.x*.043 + p.y*.021 + uWT*.07)*sin(p.x*-.017 + p.y*.039 - uWT*.05);
           vec2 g = wv(p, vec2(.6,.8), 13., 1.1, .06) + wv(p, vec2(-.8,.6), 8.3, .9, .04) + wv(p, vec2(.28,-.96), 5.1, .75, .026)
                  + wv(p, vec2(-.97,-.24), 3.3, .6, .016) + wv(p, vec2(.85,.53), 2.1, .5, .009) + wv(p, vec2(-.2,.98), 1.4, .45, .005);
-          g *= amp*wpat*1.5; vec3 nW = normalize(vec3(-g.x, 1., -g.y)); normal = normalize((viewMatrix*vec4(nW, 0.)).xyz); } }`);
+          g *= amp*wpat*1.5; gRip = g; vec3 nW = normalize(vec3(-g.x, 1., -g.y)); normal = normalize((viewMatrix*vec4(nW, 0.)).xyz); } }`);
   };
   const cityG = new THREE.Mesh(new THREE.PlaneGeometry(1400, 800), new THREE.MeshStandardMaterial({color:0xe7e1d6, roughness:1})); cityG.rotation.x = -Math.PI/2; cityG.position.set(0, GY - .2, -590); add2(cityG);
-  add2(new THREE.Mesh(new THREE.BoxGeometry(1400, 1.4, 3), stone)).position.set(0, GY - .7, -191);
-  const isle = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48), new THREE.MeshStandardMaterial({color:0xcfd2c2, roughness:1})); isle.scale.set(80, 1.2, 40); isle.position.set(215, WY + .2, -100); add2(isle);
+  const isle = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48), new THREE.MeshStandardMaterial({color:0xcfd2c2, roughness:1})); isle.scale.set(80, 1.2, 40); isle.position.set(330, WY + .2, -60); add2(isle);
   // window texture that only shows at night
   const wt = (()=>{ const c=document.createElement("canvas"); c.width=64; c.height=128; const x=c.getContext("2d"); x.fillStyle="#000"; x.fillRect(0,0,64,128);
     for(let yy=4; yy<128; yy+=8) for(let xx=3; xx<64; xx+=6){ if(Math.random()<.42){ x.fillStyle=`rgba(255,${190+Math.random()*50|0},${120+Math.random()*70|0},${.55+Math.random()*.45})`; x.fillRect(xx,yy,3,4);} }
@@ -1426,6 +1448,7 @@ const CITY = { night:[], cross:null, beacon:null, bridgeLights:null, wheelLights
   const unit = new THREE.BoxGeometry(1,1,1); unit.translate(0,.5,0);
   function inst(geo, mat, list){ const im = new THREE.InstancedMesh(geo, mat, list.length); const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
     list.forEach((b,i)=>{ e.set(0, b.ry||0, 0); q.setFromEuler(e); m.compose(new THREE.Vector3(b.x, b.y ?? GY, b.z), q, new THREE.Vector3(b.w, b.h, b.d)); im.setMatrixAt(i, m); }); return add2(im); }
+  const OLD0 = scene.children.length;   // from here to OLD1: the stand-in masses, replaced by the rendered city
   // Old Montréal: low stone blocks along the port
   const old = []; for(let i=0;i<70;i++){ const x = -190 + Math.random()*300, z = -198 - Math.random()*40; if(Math.abs(x+14) < 10 && z > -215) continue; if(Math.abs(x-74) < 7) continue; old.push({x, z, w:6+Math.random()*9, h:4+Math.random()*6, d:6+Math.random()*8}); }
   facade(model2, { bay: 1.9, fl: 3.3, tint: .7, lit: .7, base: .6, old: true }); model2.emissive = new THREE.Color(0xffffff); model2.emissiveIntensity = 0; CITY.night.push([model2, 1.3]);
@@ -1495,6 +1518,7 @@ const CITY = { night:[], cross:null, beacon:null, bridgeLights:null, wheelLights
   // Old Port clock tower
   { const x = 112, z = -188; const t = add2(new THREE.Mesh(unit, model)); t.scale.set(3.4, 18, 3.4); t.position.set(x, GY, z);
     const c = add2(new THREE.Mesh(new THREE.ConeGeometry(2.4, 3.4, 4), model)); c.rotation.y = Math.PI/4; c.position.set(x, GY + 19.7, z); }
+  OLDCITY.push(...scene.children.slice(OLD0).filter(o=>o !== CITY.beacon && o.material !== CITY.cross), cityG);
   // La Grande Roue de Montréal: a white double rim on tension spokes, a hub carried by A-frame legs,
   // 42 enclosed cabins that stay level as the wheel turns, a boarding pavilion at its foot, and lights after dark
   { const x = 22, z = -190, r = 12.5, hubY = GY + r + 6,   /* the lowest cabin clears the pavilion roof */ depth = .9, NG = 42;
@@ -1550,92 +1574,16 @@ const CITY = { night:[], cross:null, beacon:null, bridgeLights:null, wheelLights
     W.rot.add(new THREE.Points(lg, W.lightM));
     wheelUpdate(0, 0, 0);
   }
-  // Habitat 67: precast modules stacked in alternating directions, each level stepped back so roofs become terraces,
-  // grouped in three stepped clusters with lift cores and raised pedestrian streets between them
-  { const ML = 4.6, MW = 2.1, MH = 1.75;            // module: long side, short side, height
-    const mods = [], cores = [], streets = [];
-    const clusters = [{x:-34, z:-37, L:12}, {x:-58, z:-43, L:10}, {x:-82, z:-37, L:12}];
-    clusters.forEach((c, ci)=>{
-      for(let l=0; l<c.L; l++){
-        const along = l % 2 === 0;                  // even levels: modules run along the river; odd: across it
-        const hw = Math.max(ML*.6, (c.L - l) * 1.05 + 1.2);      // cluster narrows as it rises
-        const back = l * .55;                        // each level steps back, leaving a terrace on the module below
-        const step = along ? ML + .15 : MW + .55;
-        const rows = along ? [-MW*.75, MW*.75] : [0];
-        rows.forEach((rz, ri)=>{
-          for(let x = -hw; x <= hw + .01; x += step){
-            const k = Math.round((x + hw)/step);
-            if((k + l + ri + ci) % 5 === 4) continue;          // regular voids, the gaps that let light through
-            const off = (l % 4 === 1 || l % 4 === 2) ? step*.5 : 0;   // half-module shift every other pair of levels
-            const px = c.x + x + off, pz = c.z + back + rz + (along ? 0 : (k % 2 ? 1.2 : -1.2));
-            mods.push({x:px, y:GY + l*MH, z:pz, w: along ? ML : MW, h: MH*.96, d: along ? MW : ML});
-          }
-        });
-      }
-      for(const dx of [-2.6, 2.6]) cores.push({x:c.x + dx, y:GY, z:c.z + 2.4, w:1.5, h:c.L*MH + 1.2, d:1.5});
-    });
-    // elevated pedestrian streets linking the clusters
-    for(const lv of [4, 8]) streets.push({x:-58, y:GY + lv*MH - .35, z:-37 + lv*.55 + 2.4, w:52, h:.35, d:1.6});
-    const hm = inst(unit, M.conc, mods); hm.castShadow = true; hm.receiveShadow = true;
-    inst(unit, M.conc, cores).castShadow = true;
-    inst(unit, model, streets);
-    // a soft glow in the windows after dark
-    const glow = new THREE.MeshStandardMaterial({color:0x9aa5ab, emissive:0xffc58a, emissiveIntensity:0, roughness:.25, metalness:.3});
-    const wins = mods.filter((_,i)=>i % 3 === 0).map(m=>({x:m.x, y:m.y + .45, z:m.z + (m.d/2 + .02), w: m.w*.55, h:.55, d:.04}));
-    inst(unit, glow, wins); CITY.night.push([glow, 1.4]);
-  }
   // Biosphère: geodesic sphere on Île Sainte-Hélène
   { const geo = new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(13, 3));
     const lm = new THREE.LineBasicMaterial({color:0xcfd4d8, transparent:true, opacity:.9});
-    const b = add2(new THREE.LineSegments(geo, lm)); b.position.set(215, WY + 9, -104); CITY.bio = lm;
+    const b = add2(new THREE.LineSegments(geo, lm)); b.position.set(330, WY + 9, -64); CITY.bio = lm;
     const core = add2(new THREE.Mesh(new THREE.SphereGeometry(12.6, 32, 16), new THREE.MeshStandardMaterial({color:0xe9eef0, transparent:true, opacity:.18, roughness:.3, depthWrite:false}))); core.position.copy(b.position); }
   // Olympic tower on the far horizon
   { const t = add2(new THREE.Mesh(new THREE.BoxGeometry(7, 58, 7), model)); t.position.set(380, GY + 20, -470); t.rotation.z = .72;
     const s = add2(new THREE.Mesh(new THREE.SphereGeometry(1, 32, 12, 0, Math.PI*2, 0, Math.PI/2), model)); s.scale.set(34, 10, 26); s.position.set(360, GY, -470); }
-  // Jacques Cartier Bridge: from the Old Port shore across the water to the island the building sits on
-  { const steel = new THREE.MeshStandardMaterial({color:0xd9dbd6, roughness:.55, metalness:.2});
-    const X = 74, deckY = GY + 10, z0 = -230, z1 = -8;           // runs along z, perpendicular to the shore
-    const deck = add2(new THREE.Mesh(new THREE.BoxGeometry(6, 1.2, z1 - z0), steel)); deck.position.set(X, deckY, (z0+z1)/2);
-    // approach ramps down to the island and into the city
-    const approach = (zs, dir, L)=>{   // a long viaduct easing down from the deck to street level, like the Jacques Cartier's approaches
-      const h = deckY - GY, ang = Math.atan2(h, L), len = Math.hypot(h, L);
-      const r = add2(new THREE.Mesh(new THREE.BoxGeometry(6, 1.0, len), steel)); r.position.set(X, GY + h/2 + .4, zs + dir*L/2); r.rotation.x = dir*ang;
-      for(let i = 1; i < 6; i++){ const t = i/6, zz = zs + dir*L*t, yy = GY + h*(1 - t); const pc = add2(new THREE.Mesh(new THREE.BoxGeometry(4.2, yy - GY, 1.6), stone)); pc.position.set(X, GY + (yy - GY)/2, zz); }
-      const st = add2(new THREE.Mesh(new THREE.BoxGeometry(6, .3, 24), stone)); st.position.set(X, GY + .15, zs + dir*(L + 12)); };   // the road carries on into the city
-    approach(z1, 1, 46); approach(z0, -1, 60);
-    for(let z = z0 + 10; z <= z1 - 4; z += 18){ const onLand = z > -22 || z < -190; const base = onLand ? GY : WY;
-      const p = add2(new THREE.Mesh(new THREE.BoxGeometry(5, deckY - base, 2.2), stone)); p.position.set(X, base + (deckY - base)/2, z); }
-    // cantilever truss over the shipping channel
-    const span0 = -175, span1 = -40, N = 28;
-    const topY = z => deckY + 2 + 18*Math.pow(Math.sin(Math.PI*(z - span0)/(span1 - span0)), .8) - 7*Math.exp(-Math.pow((z - (span0+span1)/2)/16, 2));
-    const segs = [];
-    for(const xx of [X-2.6, X+2.6]){
-      for(let i=0;i<N;i++){ const za = lerp(span0, span1, i/N), zb = lerp(span0, span1, (i+1)/N);
-        segs.push([xx, topY(za), za, xx, topY(zb), zb]); segs.push([xx, deckY+.6, za, xx, deckY+.6, zb]);
-        segs.push([xx, deckY+.6, za, xx, topY(za), za]); segs.push([xx, deckY+.6, za, xx, topY(zb), zb]); } }
-    for(let i=0;i<=N;i+=2){ const zz = lerp(span0, span1, i/N); segs.push([X-2.6, topY(zz), zz, X+2.6, topY(zz), zz]); }
-    const bar = new THREE.BoxGeometry(1,1,1), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), ax = new THREE.Vector3(1,0,0);
-    const im = new THREE.InstancedMesh(bar, steel, segs.length);
-    segs.forEach((sg,i)=>{ const a = new THREE.Vector3(sg[0],sg[1],sg[2]), b = new THREE.Vector3(sg[3],sg[4],sg[5]); const d = b.clone().sub(a), L = d.length();
-      q.setFromUnitVectors(ax, d.normalize()); m4.compose(a.clone().add(b).multiplyScalar(.5), q, new THREE.Vector3(L, .45, .45)); im.setMatrixAt(i, m4); });
-    add2(im);
-    // the light show: points along both top chords and the deck, coloured in one shader
-    const lp = []; for(const xx of [X-2.6, X+2.6]) for(let i=0;i<=130;i++){ const z = lerp(span0, span1, i/130); lp.push(xx, topY(z), z); }
-    for(let i=0;i<=100;i++){ const z = lerp(z0, z1, i/100); lp.push(X + 3.2, deckY + 1.2, z); }
-    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(lp, 3));
-    const sm = new THREE.ShaderMaterial({ transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, fog:false,
-      uniforms:{ uT:{value:0}, uN:{value:0}, uPR:{value:DPR} },
-      vertexShader:`uniform float uT; uniform float uPR; varying vec3 vC;
-        vec3 hsv(float h){ return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1., 0., 1.); }
-        void main(){ float h = fract(position.z*.004 - uT*.05); float w = .55 + .45*sin(position.z*.08 - uT*1.6);
-          vC = mix(vec3(1.,.85,.6), hsv(h), .75) * w; vec4 mv = modelViewMatrix*vec4(position,1.); gl_Position = projectionMatrix*mv; gl_PointSize = 700.*uPR/ -mv.z; }`,
-      fragmentShader:`uniform float uN; varying vec3 vC; void main(){ float d = length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor = vec4(vC*1.6, (1.-d*2.)*uN); }` });
-    CITY.bridgeLights = add2(new THREE.Points(g, sm));
-    // reflections on the water beside the span
-    const stTex = (()=>{ const c=document.createElement("canvas"); c.width=32; c.height=256; const x=c.getContext("2d"); const gr=x.createLinearGradient(0,0,0,256); gr.addColorStop(0,"rgba(255,255,255,.8)"); gr.addColorStop(1,"rgba(255,255,255,0)"); x.fillStyle=gr; x.fillRect(0,0,32,256); return new THREE.CanvasTexture(c); })();
-    for(let i=0;i<14;i++){ const z = lerp(span0+6, span1-6, i/13); const mm = new THREE.MeshBasicMaterial({map:stTex, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false, fog:false});
-      const p = add2(new THREE.Mesh(new THREE.PlaneGeometry(2.2, 22), mm)); p.rotation.x = -Math.PI/2; p.rotation.z = Math.PI/2; p.position.set(X - 12, WY + .05, z); CITY.streaks.push([mm, z]); }
-  }
+  // Jacques Cartier Bridge, after the real one: its cantilever truss, four finials and stone piers (remaster.js)
+  { const b = bridge(GY, WY, DPR); scene.add(b.group); CITY.bridge = b.group; CITY.bridgeLights = b.lights; }
   // ---- the site: a paved plaza around the building, lawns beyond, hedges, benches, a lit promenade on the quay ----
   { const flat = (w, d, mat, x, z, y = GY + .015)=>{ const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI/2; m.position.set(x, y, z); m.receiveShadow = true; scene.add(m); return m; };
     flat(112, 47, new THREE.MeshStandardMaterial({map:ctex(settC, 112/3.6, 47/3.6), roughness:.9, envMapIntensity:.4}), 0, 3.3);   // plaza: granite setts in running bond
@@ -1678,7 +1626,7 @@ const CITY = { night:[], cross:null, beacon:null, bridgeLights:null, wheelLights
           float a = cols*rip*pow(1. - d, 1.6)*uN;
           vec3 c = mix(vec3(1., .7, .42), vec3(1., .9, .75), n1(vW.x*.05 + 3.));
           gl_FragColor = vec4(c*a*1.5, a); }` });
-    const r = new THREE.Mesh(new THREE.PlaneGeometry(440, 165), rm); r.rotation.x = -Math.PI/2; r.position.set(-30, WY + .04, -110); r.renderOrder = 2; scene.add(r); CITY.refl = rm; }
+    const r = new THREE.Mesh(new THREE.PlaneGeometry(440, 165), rm); r.rotation.x = -Math.PI/2; r.position.set(-30, WY + .04, -110); r.renderOrder = 2; scene.add(r); CITY.refl = rm; CITY.reflM = r; }
   // a few trees flanking the building on the site, none blocking the view
   CUR = root;
   for(let i=0;i<18;i++){ const sx = Math.random()<.5 ? -1 : 1; const x = sx*(W/2 + 6 + Math.random()*40), z = -15 + Math.random()*26; addTree(x, GY, z, 1.3 + Math.random()*1.2); }
@@ -1715,7 +1663,7 @@ sun.castShadow = true; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 
 Object.assign(sun.shadow.camera, {left:-26, right:26, top:19, bottom:-19, near:1, far:130});
 scene.add(sun, sun.target);
 const INTERIOR = [];
-for(let k=1;k<=LAST;k++){ for(const x of [-W/4, W/4]){ const b = new THREE.PointLight(0xfff4e6, 7, 17, 2); b.position.set(x, fy(k) + 4.2, 0); scene.add(b); INTERIOR.push(b); } }
+for(let k=1;k<=LAST;k++){ for(const x of [-W/4, W/4]){ const b = new THREE.PointLight(0xfff4e6, 7, 17, 2); b.position.set(x, fy(k) + 4.2, 0); INTERIOR.push(b); } }   // their light now lives in the baked pictures
 // keyframes of the day: midday on the roof, golden hour mid-building, sunset in the lobby
 const TOD = [
   {t:0,   el:.62, az:.42, sun:[1,.96,.9],  si:5.2, hs:0xeef2f7, hg:0xc9b9a3, hi:.9,  top:0x8fb6dc, mid:0xd3e3ef, hor:0xf3eee6, fog:0xf3eee6, inC:[1,.95,.88], inI:6,  slot:1.5, env:1, exp:.84},
@@ -1745,8 +1693,8 @@ function timeOfDay(p){
   { const k = Math.round(clamp(p)*SKYSTEPS); if(k !== timeOfDay.lastSky){ timeOfDay.lastSky = k; skyEnv(k); } }
   const envK = L(A.env,B.env);
   if(Math.abs(envK - (timeOfDay.lastEnv ?? -1)) > .005){ timeOfDay.lastEnv = envK; ENVMATS.forEach(([m,b])=>{ m.envMapIntensity = b*envK; }); }
-  timeOfDay.p = p; cityNight(smooth(.74, .96, p), performance.now()/1000);
-  { const w = smooth(.62, .95, p); document.body.classList.toggle("dusk", p > .8); if(Math.abs(w - (timeOfDay.w ?? -1)) > .01){ timeOfDay.w = w; const r = document.documentElement.style; r.setProperty("--glass", `rgba(255,${Math.round(255 - 20*w)},${Math.round(255 - 44*w)},.62)`); r.setProperty("--tipbg", `rgb(${Math.round(29 + 30*w)},${Math.round(29 + 10*w)},${Math.round(31 - 2*w)})`); } }
+  timeOfDay.p = p; RM.time(p); if(RM.sunI) RM.sunI.value = sun.intensity; cityNight(smooth(.74, .96, p), performance.now()/1000);
+  { const w = smooth(.62, .95, p); document.body.classList.toggle("dusk", p > .8); if(Math.abs(w - (timeOfDay.w ?? -1)) > .01){ timeOfDay.w = w; const r = document.documentElement.style; r.setProperty("--glass", `rgba(255,${Math.round(255 - 20*w)},${Math.round(255 - 44*w)},${(.86 - .04*w).toFixed(2)})`); r.setProperty("--tipbg", `rgb(${Math.round(29 + 30*w)},${Math.round(29 + 10*w)},${Math.round(31 - 2*w)})`); } }
   M.sand.color.setHex(0xe3dbcf).lerp(_c1.setHex(0xd59a72), smooth(.45, .8, p)).lerp(_c2.setHex(0x2c2628), smooth(.82, 1, p));
   skyU.warm.value = smooth(.3, 1, p); grade.uniforms.uWarm.value = smooth(.4, 1, p);
 }
@@ -1762,10 +1710,10 @@ function cardTex(kind, title, foot, {w=1200,h=760,bg="#f5f5f7",big=170,accent="#
   const B = Math.round(big*.72); x.fillStyle = "#1d1d1f"; x.font = `400 ${B}px "Instrument Serif", Georgia, serif`;
   const words = title.split(" "); let line="", out=[]; for(const wd of words){ const t=line?line+" "+wd:wd; if(x.measureText(t).width > w*.84 && line){ out.push(line); line=wd; } else line=t; } out.push(line);
   const y0 = h*.56 - (out.length-1)*B*.55; out.forEach((l,i)=>x.fillText(l, w*.08, y0 + i*B*1.1));
-  x.fillStyle = "#6e6e73"; x.font = `italic 400 ${Math.round(h*.045)}px "Instrument Serif", serif`; x.fillText(foot||"", w*.08, h*.88);
+  x.fillStyle = "#6e6e73"; x.font = `400 ${Math.round(h*.045)}px "Instrument Serif", serif`; x.fillText(foot||"", w*.08, h*.88);
   }, tt);
 }
-function whenFont(draw, t){ draw(); if(document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 100px "Instrument Serif"'), document.fonts.load('600 92px "Instrument Sans"'), document.fonts.load('400 72px "Instrument Sans"'), document.fonts.load('400 100px "Instrument Sans"'), document.fonts.load('400 100px "Instrument Sans"'), document.fonts.load('500 44px "Instrument Sans"'), document.fonts.load('400 100px "Instrument Serif"'), document.fonts.load('500 100px "Instrument Serif"'), document.fonts.load('italic 400 60px "Instrument Serif"'), document.fonts.load('italic 500 60px "Instrument Serif"')]).then(()=>{ draw(); t.needsUpdate = true; }).catch(()=>{}); return t; }
+function whenFont(draw, t){ draw(); if(document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 100px "Instrument Serif"'), document.fonts.load('600 92px "Instrument Sans"'), document.fonts.load('400 72px "Instrument Sans"'), document.fonts.load('400 100px "Instrument Sans"'), document.fonts.load('400 100px "Instrument Sans"'), document.fonts.load('500 44px "Instrument Sans"'), document.fonts.load('400 100px "Instrument Serif"'), document.fonts.load('500 100px "Instrument Serif"')]).then(()=>{ draw(); t.needsUpdate = true; }).catch(()=>{}); return t; }
 function paraTex(text){
   // the line under each piece: Inter, balanced lines (no lonely last word), a calm measure and generous leading
   const w = 3072, h = 600, c = document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d");   // 1.5x: the strokes stay solid when the card is seen small
@@ -2269,7 +2217,7 @@ const SIGN = { steady: null, flick: null, f: 1, hold: 0 };
 function buildName(font){
   const GYs = fy(LAST) - .72, cx = 45, zf = -222, mh = 18;   // a grain-mill block to the right of the wheel
   const mill = new THREE.Mesh(new THREE.BoxGeometry(1,1,1).translate(0,.5,0), facade(new THREE.MeshStandardMaterial({color:0xe4ded3, roughness:.85, emissive:0xffffff, emissiveIntensity:0}), { bay: 2.2, fl: 3.4, tint: .7, lit: .72, base: .6 }));
-  mill.scale.set(20, mh, 14); mill.position.set(cx, GYs, zf - 7); scene.add(mill); CITY.night.push([mill.material, 1.2]);
+  mill.scale.set(20, mh, 14); mill.position.set(cx, GYs, zf - 7); mill.visible = false;
   const res = font.data.resolution, text = "MICHEL SLEIMAN";
   let size = 2.0; { let a0 = 0; [...text].forEach(ch=>{ a0 += ch === " " ? size*.5 : font.data.glyphs[ch].ha*size/res + size*.06; }); size *= Math.min(1, 16.5/a0); }   // the letters and their frame stay inside the mill's 20 m roof
   SIGN.steady = new THREE.MeshStandardMaterial({color:0xc8551f, roughness:.45, emissive:0xff7a2e, emissiveIntensity:0});
@@ -2368,9 +2316,10 @@ function stepPrints(dt, sp, seg){
   P.im.geometry.attributes.aFade.needsUpdate = true;
 }
 // a puff of feathers when a pigeon takes off
-const FEATH = []; const featherM = new THREE.MeshStandardMaterial({ color: 0xe9e6e1, roughness: .9, side: THREE.DoubleSide, transparent: true });
+const FEATH = []; const featherM = new THREE.MeshStandardMaterial({ color: 0xe9e6e1, roughness: .9, side: THREE.DoubleSide, transparent: true, forceSinglePass: true }), featherG = new THREE.PlaneGeometry(.045, .11);
+{ const k = new THREE.Mesh(featherG, featherM); k.position.y = -900; root.add(k); }   // never seen: keeps the feather shader built from load, so the first burst can't stall the walk
 function featherBurst(p){
-  for(let i=0;i<7;i++){ const m = new THREE.Mesh(new THREE.PlaneGeometry(.045, .11), featherM.clone()); m.position.copy(p).add(_ps.set((Math.random()-.5)*.2, .2 + Math.random()*.15, (Math.random()-.5)*.2));
+  for(let i=0;i<7;i++){ const m = new THREE.Mesh(featherG, featherM.clone()); m.position.copy(p).add(_ps.set((Math.random()-.5)*.2, .2 + Math.random()*.15, (Math.random()-.5)*.2));
     m.rotation.set(Math.random()*6, Math.random()*6, Math.random()*6); root.add(m);
     FEATH.push({ m, v: new THREE.Vector3((Math.random()-.5)*.9, .5 + Math.random()*.5, (Math.random()-.5)*.9), sp: (Math.random()-.5)*6, t: 0, ph: Math.random()*6 }); }
 }
@@ -2378,7 +2327,7 @@ function featherUpdate(dt){
   for(let i=FEATH.length-1;i>=0;i--){ const F = FEATH[i]; F.t += dt; F.v.y = Math.max(-.35, F.v.y - dt*1.4); F.v.x *= 1 - dt*1.2; F.v.z *= 1 - dt*1.2;
     F.m.position.addScaledVector(F.v, dt); F.m.position.x += Math.sin(F.t*3 + F.ph)*dt*.25; F.m.rotation.x += F.sp*dt; F.m.rotation.z += F.sp*.6*dt;
     F.m.material.opacity = 1 - smooth(1.8, 2.8, F.t);
-    if(F.t > 2.8){ root.remove(F.m); F.m.geometry.dispose(); F.m.material.dispose(); FEATH.splice(i, 1); } }
+    if(F.t > 2.8){ root.remove(F.m); F.m.material.dispose(); FEATH.splice(i, 1); } }
 }
 
 /* ============================ the poof: Michel vanishes in sparkles and reappears on the new floor ============================ */
@@ -2506,43 +2455,28 @@ function goPress(id){ goStation(id); const wi = WORK.findIndex(x=>x.id===id); le
   (function arrive(){ if(++n > 150) return; if(trip || act || panelOpen || Math.abs(cur - scrollY) > 1.5) return setTimeout(arrive, 120);
     setTimeout(()=>{ if(!panelOpen && !act && !pressFor(wi)) openWork(wi); }, 500); })(); }
 
-/* ============================ post ============================ */
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(STW*DPR, STH*DPR, { type:THREE.HalfFloatType, samples: small ? 2 : 4 }));
-// ambient occlusion: N8AO reconstructs normals from depth, so the scene is drawn once (GTAO drew it twice)
-let gtao;
-{
-  const n8 = new N8AOPass(scene, camera, STW, STH);
-  Object.assign(n8.configuration, { aoRadius: 1.6, distanceFalloff: 1.0, intensity: 2.2, color: new THREE.Color(0x2a2622), halfRes: true, depthAwareUpsampling: true, gammaCorrection: false, screenSpaceRadius: false });
-  n8.setQualityMode("Medium");
-  n8.beautyRenderTarget.samples = small ? 2 : 4;   // MSAA where the scene is actually drawn
-  [composer.renderTarget1, composer.renderTarget2].forEach(r=>{ r.samples = 0; r.dispose(); });   // the rest of the chain is full-screen passes: no MSAA needed
-  composer.addPass(n8);
-  // AO off = draw the scene once into the multisampled target and copy it on: none of the AO passes run
-  const cq = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms:{ t:{value:null} }, depthTest:false, depthWrite:false,
-    vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
-    fragmentShader:`uniform sampler2D t; varying vec2 vUv; void main(){ gl_FragColor = texture2D(t, vUv); }` }));
-  const n8render = n8.render.bind(n8); let aoOn = true;
-  n8.render = (r, w, rd, dt, m)=>{ if(aoOn) return n8render(r, w, rd, dt, m);
-    r.setRenderTarget(n8.beautyRenderTarget); r.render(scene, camera);
-    cq.material.uniforms.t.value = n8.beautyRenderTarget.texture; r.setRenderTarget(n8.renderToScreen ? null : w); cq.render(r); };
-  gtao = { get enabled(){ return aoOn; }, set enabled(v){ aoOn = !!v; }, setSize(w, h){ n8.setSize(w, h); }, pass: n8 };
-}
-composer.addPass(new OutputPass());
-const grade = new ShaderPass({
-  uniforms:{ tDiffuse:{value:null}, uT:{value:0}, uFlash:{value:0}, uWarm:{value:0} },
-  vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader:`uniform sampler2D tDiffuse; uniform float uT; uniform float uFlash; uniform float uWarm; varying vec2 vUv;
-    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
-    void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb; float r = length(vUv-.5);
-      c = mix(c, c*vec3(1.015+uWarm*.04,1.0,.975-uWarm*.05), .8);
-      { float l = dot(c, vec3(.2126, .7152, .0722)), sat = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
-        c = mix(vec3(l), c, 1.16 + .22*(1. - smoothstep(.0, .35, sat)));      // more colour, most where things were greyest
-        c = mix(c, c*c*(3. - 2.*c), .14); c = max(c, 0.); }                    // a little contrast so nothing feels washed out
-      c *= mix(1., smoothstep(1.05, .35, r), .32);
-      c += (h(vUv*vec2(1920.,1080.)) - .5) * .008;   // a still, fine dither: no crawling grain over text
-      c = mix(c, vec3(1.), uFlash); gl_FragColor = vec4(c,1.); }`
-});
-composer.addPass(grade);
+/* ============================ the lens ============================ */
+const lens = new Lens(renderer, scene, camera, { msaa: 4 });
+renderer.autoClear = false;
+const grade = { uniforms: { uT: lens.f.uT, uFlash: lens.f.uFlash, uWarm: lens.f.uWarm } };
+const gtao = { enabled: false, setSize(){} };
+const mirF = new Mirror(renderer), mirW = new Mirror(renderer);
+const composer = { renderTarget1: { samples: 4 }, setSize(){ this.fit(); }, setPixelRatio(){ this.fit(); },
+  fit(){ lens.setSize(STW, STH, DPR); mirF.size(STW*DPR*.36, STH*DPR*.36); mirW.size(STW*DPR*.34, STH*DPR*.34); },
+  render(){ if(this.before) this.before(); lens.render(); } };
+mirF.hide = FG.map((_, k)=>[]);
+composer.fit();
+composer.before = ()=>{ const k = curFloor; if(RM.env && k >= 0 && scene.environment !== RM.env[k]) scene.environment = RM.env[k]; const sh = renderer.shadowMap; RU.fig.value.copy(heroAt); RU.time.value = time;
+  if(hero.mat && hero.mat.lightMap){ const t = document.body.classList.contains("outside") ? .12 : k <= 0 ? .35 : 1.2; hero.mat.lightMapIntensity += (t - hero.mat.lightMapIntensity)*.06; }
+  if(!RM.done || TIER < 1) return;
+  if(!mirF.hide[0].length) FG.forEach((_, k)=>{ mirF.hide[k] = [CITY.water, CITY.bridge, RM.far, RM.near, ...FG.filter((g,i)=>i !== k)]; });
+  if(sh.needsUpdate || !sun.shadow.map){ /* the sun's shadows are drawn once, by the main view */ }
+  for(let i=0;i<=LAST;i++){ const R = RM.rooms[i]; R.u.bRefl.value = null; R.mats.oak && (R.mats.oak.userData.u.bRK.value = 0); R.mats.terr && (R.mats.terr.userData.u.bRK.value = 0); }
+  const out = document.body.classList.contains("outside");
+  if(CITY.reflM.visible){ CITY.reflM.visible = false; CITY.streaks.forEach(q=>q[2].visible = false); }   // the river now mirrors the real city, lights and all
+  if(CITY.waterU && !(k > 0 && !out && (mirW.tick = (mirW.tick || 0) + 1) % 2)){ CITY.waterU.tR.value = null; if(mirW.render(scene, camera, fy(LAST) - .72 - .5, [CITY.water, RM.far, ...(out ? [] : FG)])){ CITY.waterU.tR.value = mirW.rt.texture; CITY.waterU.uHas.value = 1; CITY.waterU.uRM.value.copy(mirW.M); } }
+  // the two mirrors take turns: the river on one frame, the floor on the next (each keeps the view it was drawn from)
+  if(k >= 1 && !out){ const R = RM.rooms[k]; if(mirF.room === k && mirW.tick % 2 === 0 && mirW.tick > 2){ R.u.bRefl.value = mirF.rt.texture; const m = R.mats.oak; if(m) m.userData.u.bRK.value = .55; } else if(mirF.render(scene, camera, fy(k) + .003, mirF.hide[k])){ mirF.room = k; R.u.bRefl.value = mirF.rt.texture; R.u.bRM.value.copy(mirF.M); const m = R.mats.oak; if(m) m.userData.u.bRK.value = .55; } } };
 
 /* ============================ audio ============================ */
 const audio = { on:false };
@@ -3114,11 +3048,12 @@ let camLook = new THREE.Vector3(), snapCam = true, releasing = 0, curFloor = -1,
 const lookS = new THREE.Vector2(); let zoomK = 0;
 const desired = new THREE.Vector3(), desiredLook = new THREE.Vector3(), proj = new THREE.Vector3(), tmp = new THREE.Vector3();
 const INTRO = reduce ? .01 : 4.6;
-// returning visitors get the building at twice the speed; any scroll, tap or key fast-forwards the rest of it
-const RETURNING = (()=>{ try{ return !!localStorage.getItem("ms-seen"); }catch(e){ return false; } })();
-let introRate = RETURNING ? 2 : 1;
-{ const ff = ()=>{ if(!introDone) introRate = Math.max(introRate, 5); };
-  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t=>addEventListener(t, ff, { passive: true })); }
+// the loader and the building always play in full on a first visit; a returning visitor sees the loader, then lands
+// back where they left off (saved as a share of the walk, so it survives a different window size)
+const SPOT = (()=>{ try{ const v = parseFloat(localStorage.getItem("ms-spot")); return v >= 0 && v <= 1 ? v : null; }catch(e){ return null; } })();
+const introRate = 1;
+function saveSpot(){ if(introDone && !trip && TOTAL) try{ localStorage.setItem("ms-spot", String(clamp(scrollY/TOTAL))); }catch(e){} }
+addEventListener("pagehide", saveSpot); addEventListener("visibilitychange", ()=>{ if(document.hidden) saveSpot(); });
 // the last time anyone touched anything: a still scene is drawn less often (see the frame loop)
 let lastInput = performance.now();
 ["pointermove", "pointerdown", "wheel", "keydown", "touchstart", "scroll"].forEach(t=>addEventListener(t, ()=>{ lastInput = performance.now(); }, { passive: true }));
@@ -3158,23 +3093,32 @@ function cycle(st, dt, active){
 }
 const hintEl = $("#hint");
 const SHU = { n: 0, p: new THREE.Vector3() };
+// motion: a critically damped spring keeps speed continuous, so nothing ever starts or stops with a jolt.
+// It trails its target by the same time the old easing did, so the walk keeps its familiar weight.
+function spring(o, key, target, w, dt){ const S = o._s || (o._s = {}), q = S[key] || (S[key] = { v: 0, x: o[key] }); if(Math.abs(o[key] - q.x) > 1e-4) q.v = 0;   // moved by something else (a lift ride, a case study): start from rest there
+  const d = o[key] - target, e = Math.exp(-w*dt), t = (q.v + w*d)*dt; q.v = (q.v - w*t)*e; o[key] = q.x = target + (d + t)*e; return q.x; }
+const CURS = { x: 0 }, VS = { ms: 8.333, w: [], err: 0 };
+// frame times snap to the screen's own beat, so a frame that is reported a hair late does not show as a stutter
+function beat(gap){ const w = VS.w; w.push(gap*1000); if(w.length >= 90){ w.sort((a,b)=>a - b); const m = w[Math.floor(w.length*.2)]; if(m > 3.5 && m < 40) VS.ms = m; w.length = 0; }
+  const want = gap*1000 + VS.err, n = Math.max(1, Math.round(want/VS.ms)), snap = n*VS.ms; if(n > 5 || Math.abs(want - snap) > VS.ms*.35){ VS.err = 0; return gap; } VS.err = Math.max(-2, Math.min(2, want - snap)); return snap/1000; }
 function frame(now){
   if(glLost || (panelOpen && (!focus || focus.done) && now - panelAt > 900) || (qvOpen && started)){ last = now; requestAnimationFrame(frame); return; }   // the page covers the scene: skip rendering
   // pacing: full speed while anything moves; a still scene is drawn at most 60 times a second (half the work on 120 Hz
   // screens), and at 30 after ten quiet seconds. Less heat means no thermal slowdown later.
-  const busy = !introDone || trip || act || focus || rest || VOICE_ON || now - lastMove < 1500 || now - lastInput < 1500;
+  const cs = camera.position._s, settling = Math.abs(scrollY - cur) > .3 || (cs && Math.abs(cs.x.v) + Math.abs(cs.y.v) + Math.abs(cs.z.v) > .03);   // the picture is still travelling: never drop a frame
+  const busy = settling || !introDone || trip || act || focus || rest || VOICE_ON || now - lastMove < 1500 || now - lastInput < 1500;
   const quiet = !busy && now - lastInput > 10000 && now - lastMove > 10000;
-  if(!busy && now - last < (quiet ? 31 : 14.5)){ requestAnimationFrame(frame); return; }
+  if(!busy && now - last < 14.5){ requestAnimationFrame(frame); return; }
   const _pf0 = PROF ? performance.now() : 0;
   if(STALL){ const gap = now - last, I = renderer.info, pg = I.programs ? I.programs.length : 0, tx = I.memory.textures, gm = I.memory.geometries;
     if(gap > 90 && !document.hidden) STALL.push({ t: Math.round(now), gap: Math.round(gap), intro: introDone ? 1 : +(introT/INTRO).toFixed(2), seg: posAt(cur).seg.type + posAt(cur).seg.k, newProg: pg - STALL.pg, newTex: tx - STALL.tx, newGeo: gm - STALL.gm });
     STALL.pg = pg; STALL.tx = tx; STALL.gm = gm; }
-  const rawGap = (now - last)/1000, dt = Math.min(.05, rawGap) * FAST; last = now; time += dt;
-  if(!quiet) perf(dt, rawGap);   // frames held back on purpose say nothing about this machine
+  const rawGap = (now - last)/1000, dt = Math.min(.05, beat(rawGap)) * FAST; last = now; time += dt;
+  if(busy) perf(dt, rawGap);   // frames held back on purpose say nothing about this machine
   if(started) introT = Math.min(INTRO, introT + dt*introRate);
   const ip = introT / INTRO;
-  if(!introDone && ip >= 1){ introDone = true; document.body.classList.add("titled"); lastMove = now - 900; try{ localStorage.setItem("ms-seen", "1"); }catch(e){} }
-  cur = introDone ? damp(cur, scrollY, reduce ? 30 : 4, dt) : 0;
+  if(!introDone && ip >= 1){ introDone = true; document.body.classList.add("titled"); lastMove = now - 900; }
+  if(introDone){ CURS.x = cur; cur = spring(CURS, "x", scrollY, reduce ? 60 : 8.2, dt); if(Math.abs(cur - scrollY) < .02) cur = scrollY; } else cur = 0;
   const P = posAt(cur), s = P.seg, prog = cur/TOTAL;
   // ---- building assembles, floor by floor from the ground up ----
   FG.forEach((g,k)=>{ const d = (LAST - k)*.42, e = easeOut(clamp((introT - .3 - d)/1.5)); g.position.y = (1-e)*(26 + k*3); g.visible = e > 0.001; });
@@ -3293,7 +3237,7 @@ function frame(now){
   }
   if(tele){ tele.k = damp(tele.k, tele.on ? 1 : 0, 2.4, dt); fovT = lerp(fovT, fovT*.82, smooth(0, 1, tele.k));
     if(tele.on && !tele.leaving && !tele.inside && tele.k > .93){ tele.inside = true; $("#scope").classList.add("in"); } }
-  camera.fov = damp(camera.fov, fovT, tele ? 5 : 2.5, dt); camera.updateProjectionMatrix();
+  spring(camera, "fov", fovT, tele ? 10 : 5.2, dt); camera.updateProjectionMatrix();
   // opening crane: from high above the landscape down to the rooftop
   if(!introDone){
     const c = smooth(.0, 1, ip);
@@ -3334,8 +3278,8 @@ function frame(now){
   } else if(snapCam){ camera.position.copy(desired); camLook.copy(desiredLook); snapCam = false; }
   else {
     const l = !introDone ? 6 : (releasing > 0 ? 2 : 2.8); releasing = Math.max(0, releasing - dt);
-    camera.position.x = damp(camera.position.x, desired.x, l, dt); camera.position.y = damp(camera.position.y, desired.y, l, dt); camera.position.z = damp(camera.position.z, desired.z, l*.8, dt);
-    camLook.x = damp(camLook.x, desiredLook.x, l*1.2, dt); camLook.y = damp(camLook.y, desiredLook.y, l*1.2, dt); camLook.z = damp(camLook.z, desiredLook.z, l*1.2, dt);
+    const w = l*2.25, cp = camera.position; spring(cp, "x", desired.x, w, dt); spring(cp, "y", desired.y, w, dt); spring(cp, "z", desired.z, w*.8, dt);
+    spring(camLook, "x", desiredLook.x, w*1.2, dt); spring(camLook, "y", desiredLook.y, w*1.2, dt); spring(camLook, "z", desiredLook.z, w*1.2, dt);
   }
   if(tele){ tele.base = { p: camera.position.clone(), l: camLook.clone() }; const k = smooth(0, 1, tele.k), T = ROOF.tele; T.aim.lookAt(T.target); const ep = T.eye.getWorldPosition(new THREE.Vector3()), dir = T.target.clone().sub(ep).normalize();
     const cp = ep.clone().addScaledVector(dir, -.62); cp.y += .07;   // just behind the eyepiece, looking along the brass tube
@@ -3395,7 +3339,7 @@ function frame(now){
   PHOTOS.forEach(ph=>{ const hov = hovered === ph.mesh || (hovered && hovered.userData.type==="photo" && hovered.userData.ai===ph.ai);
     ph.mat.emissiveIntensity = damp(ph.mat.emissiveIntensity, hov ? .4 : .3, 4, dt);
     ph.g.position.z = damp(ph.g.position.z, ph.base + (hov ? .15 : 0), 6, dt); });
-  { const vb = $("#voiceBar"); if(vb.classList.contains("on")){ proj.set(heroAt.x, heroAt.y, heroAt.z).project(camera); const hw = vb.offsetWidth/2 + 12; vb.style.left = clamp((proj.x*.5+.5)*STW, hw, innerWidth - hw)+"px"; vb.style.top = Math.min((-proj.y*.5+.5)*STH, innerHeight - 70)+"px"; } }
+  { const vb = $("#voiceBar"); if(vb.classList.contains("on")){ proj.set(heroAt.x, heroAt.y, heroAt.z).project(camera); const hw = Math.max(vb.offsetWidth/2, 124) + 12; vb.style.left = clamp((proj.x*.5+.5)*STW, hw, innerWidth - hw)+"px"; vb.style.top = Math.min((-proj.y*.5+.5)*STH, innerHeight - 100)+"px"; } }
   const b = $("#bubble"); if(b.classList.contains("on")){ proj.set(heroAt.x, heroAt.y + 1.86, heroAt.z).project(camera); const bw = b.offsetWidth/2 + 14; b.style.left = clamp((proj.x*.5+.5)*STW, bw, innerWidth - bw)+"px"; b.style.top = ((-proj.y*.5+.5)*STH)+"px"; }
   { const h = (cur > 30 || !introDone) ? "0" : "1"; if(hintEl.style.opacity !== h) hintEl.style.opacity = h; }
   $("#intro").classList.toggle("gone", cur > PATH_H*.2);
@@ -3405,6 +3349,7 @@ function frame(now){
   // shadows: redrawn every frame while anything that frames them moves (walking, the sun); at rest, every other frame is plenty for the idle motion
   if(started){ const SM = renderer.shadowMap; SM.autoUpdate = false; SHU.n++;
     if(SHU.p.distanceToSquared(sun.position) > 1e-6 || SHU.n % 2 === 0 || !sun.shadow.map){ SM.needsUpdate = true; SHU.p.copy(sun.position); } }
+  if(started) RM.tick(!busy || (!moving && now - lastMove > 500));
   composer.render(dt);
   if(PROF){ renderer.getContext().finish(); const _pf2 = performance.now(); PROF.js += _pf1 - _pf0; PROF.gpu += _pf2 - _pf1; PROF.n++; if(PROF.log) PROF.log.push([Math.round(cur), +(_pf1 - _pf0).toFixed(1), +(_pf2 - _pf1).toFixed(1), renderer.info.programs.length, renderer.info.memory.textures]); PROF.calls += renderer.info.render.calls; PROF.tris += renderer.info.render.triangles; }
   if(focus && focus.track) focus.track();
@@ -3413,18 +3358,12 @@ function frame(now){
 // adaptive quality. Each level is a little cheaper than the one before; the device starts at a level that suits its GPU,
 // steps down within a second or two if frames are missed, and steps back up only after a long smooth stretch.
 const DPR0 = DPR, SH0 = sun.shadow.mapSize.x;
-const QL = [
-  { dpr: DPR0,                      ao: true,  sh: SH0 },
-  { dpr: Math.max(1, DPR0*.85),     ao: true,  sh: SH0 },
-  { dpr: Math.max(1, DPR0*.85),     ao: false, sh: SH0 },
-  { dpr: 1,                         ao: false, sh: SH0 },
-  { dpr: Math.min(1, DPR0)*.85,     ao: false, sh: 1024 },
-  { dpr: Math.min(1, DPR0)*.7,      ao: false, sh: 1024 },
-];
+const QL = [1, 1, .85, .7, .58, .48].map((k, i)=>({ dpr: Math.max(DPR0*k, i < 3 ? Math.min(1, DPR0) : i === 3 ? .9 : i === 4 ? .8 : .7), ao: false, sh: i < 4 ? SH0 : 1024 }));
 let qLevel = -1, qBest = 0;
 function setQuality(n){
   n = Math.max(0, Math.min(QL.length - 1, n)); if(n === qLevel) return; qLevel = n;
   const L = QL[n]; gtao.enabled = L.ao;
+  { const m = lens.main, k = n === 0 ? 4 : n < 3 ? 2 : 0; if(m.samples !== k){ m.samples = k; m.dispose(); } }   // edge smoothing costs more than sharpness on most chips: it steps down first
   if(Math.abs(renderer.getPixelRatio() - L.dpr) > .01){ DPR = L.dpr; renderer.setPixelRatio(DPR); composer.setPixelRatio(DPR); gtao.setSize(STW, STH);
     scene.traverse(o=>{ const u = o.material && o.material.uniforms; if(u && u.uPR) u.uPR.value = DPR; }); }
   if(sun.shadow.mapSize.x !== L.sh){ sun.shadow.mapSize.set(L.sh, L.sh); sun.shadow.map?.dispose(); sun.shadow.map = null; }
@@ -3436,6 +3375,7 @@ function drawMs(){ try{ const gl = renderer.getContext(), px = new Uint8Array(4)
   composer.render(0); sync(); const t = []; for(let i=0;i<3;i++){ const a = performance.now(); composer.render(0); sync(); t.push(performance.now() - a); } t.sort((a,b)=>a-b); return t[1]; }catch(e){ return 99; } }
 function perf(dt, raw){
   if(!started || FAST > 1 || QFIX) return;
+  if(QS.want != null){ if(performance.now() - lastMove > 900 && performance.now() - lastInput > 900){ const n = QS.want; QS.want = null; setQuality(n); QS.wait = 1; } return; }   // sharpness only ever changes while the picture is still
   const now = performance.now();
   if(document.hidden || raw > 1){ QS.win.length = 0; QS.t = 0; return; }   // background or throttled tabs say nothing about this machine
   QS.win.push(raw*1000); QS.t += raw;
@@ -3445,19 +3385,19 @@ function perf(dt, raw){
   QS.vs = Math.max(6.5, Math.min(QS.vs, w[Math.floor(w.length*.1)]));   // the display's frame interval: the quickest frames we've seen (never assumed slower than 50 Hz)
   const med = w[w.length >> 1];
   if(QS.cap && med < QS.cap*.8) QS.cap = 0;   // the cap lifted (plugged in, Low Power Mode off): judge against the screen again
-  const slowAt = Math.max(18.5, (QS.cap || QS.vs)*1.15);   // below ~55 fps, whatever the display
+  const slowAt = Math.max(10, (QS.cap || VS.ms)*1.45);   // below ~55 fps, whatever the display
   const slow = w.filter(x=>x > slowAt).length / w.length;
   if(slow > .2){
     // frames slower than the screen are often the browser holding the page at 30 fps (Low Power Mode, energy
     // saver), not this machine struggling: time one real frame before giving up any quality
     if(med > 20 && now - (QS.probed[qLevel] ?? -1e9) > 15000){ QS.probed[qLevel] = now; const d = drawMs();   // once per level: a level that really is too heavy still steps down
       if(d < med*.5){ QS.cap = med; QS.bad = 0;
-        if(QS.calLevel != null && qLevel > QS.calLevel){ qBest = Math.min(qBest, QS.calLevel); setQuality(QS.calLevel); QS.wait = 1; }   // undo any step down the cap caused
+        if(QS.calLevel != null && qLevel > QS.calLevel){ qBest = Math.min(qBest, QS.calLevel); QS.want = QS.calLevel; }   // undo any step down the cap caused
         return; } }
     QS.good = 0; if(++QS.bad >= (now - QS.upAt < 8000 ? 1 : 2) || slow > .5){ QS.bad = 0;
       if(now - QS.upAt < 8000) qBest = Math.max(qBest, qLevel + 1);   // a step up didn't hold: don't try that level again
-      if(qLevel < QL.length - 1){ setQuality(qLevel + 1); QS.wait = 1; } } }
-  else { QS.bad = 0; if(slow < .03 && ++QS.good >= 10 && qLevel > qBest){ QS.good = 0; setQuality(qLevel - 1); QS.upAt = now; QS.wait = 1; } }
+      if(qLevel < QL.length - 1){ QS.want = qLevel + 1; } } }
+  else { QS.bad = 0; if(slow < .03 && ++QS.good >= 10 && qLevel > qBest){ QS.good = 0; QS.want = qLevel - 1; QS.upAt = now; } }
 }
 const QFIX = new URLSearchParams(location.search).has("q");   // ?q=0|1|2 pins a tier for testing
 
@@ -3465,7 +3405,7 @@ function onResize(){
   const w = innerWidth, h = stageH(), turned = w !== STW;
   if(!turned && Math.abs(h - STH) < 1) return;   // a phone's bars coming and going: the stage keeps its size
   STW = w; STH = h;
-  renderer.setSize(STW, STH); composer.setSize(STW, STH); gtao.setSize(STW, STH);
+  DPR = Math.min(DPR, 2); renderer.setSize(STW, STH); composer.setSize(STW, STH);
   camera.aspect = STW/STH; camera.updateProjectionMatrix();
   if(small && !turned && Math.abs(h - PATH_H) < 160) return;   // older phones without lvh: redraw, but keep the walk where it is
   PATH_H = h;
@@ -3491,6 +3431,8 @@ function routeHash(){
     } else deepIn(()=>openAlbum(ai)); })();
 }
 addEventListener("hashchange", routeHash); routeHash();
+if(SPOT !== null && !location.hash) (function resume(){ if(!started) return setTimeout(resume, 60);   // as the loader lifts: back at the last spot, the building already standing
+  introT = INTRO; const y = SPOT*TOTAL; scrollTo(0, y); cur = y; snapCam = true; })();
 const ENVMATS = []; { const seen = new Set(); scene.traverse(o=>{ const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m=>{ if(m && m.isMeshStandardMaterial && !seen.has(m)){ seen.add(m); ENVMATS.push([m, m.envMapIntensity]); } }); }); }
 buildPath();
 history.scrollRestoration = "manual"; scrollTo(0,0);
@@ -3509,7 +3451,7 @@ function mergeStatic(){
       if(o.isMesh && Array.isArray(o.material) && o.castShadow && o.visible && !o.children.length && !Object.keys(o.userData).length && o.geometry.attributes.position){
         o.updateMatrix(); const c = new THREE.BufferGeometry(); c.setAttribute("position", o.geometry.attributes.position.clone()); if(o.geometry.index) c.setIndex(o.geometry.index.clone()); c.applyMatrix4(o.matrix);
         shadowOnly.push(c); MERGED.push(o); o.castShadow = false; return; }
-      if(!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || Array.isArray(o.material) || o.children.length || !o.visible || o.material.transparent || Object.keys(o.userData).length || o.morphTargetInfluences) return;
+      if(!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || Array.isArray(o.material) || o.children.length || !o.visible || o.material.transparent || Object.keys(o.userData).length || o.morphTargetInfluences || o.material.isShaderMaterial) return;
       const a = o.geometry.attributes; if(!a.position || !a.normal) return;
       if(!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.updateMatrixWorld(); _c.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld);
       if(band && o.geometry.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis() > band*2) return;   // big pieces (sky, ground) stay as they are
@@ -3528,10 +3470,28 @@ function mergeStatic(){
     });
   });
 }
+// a picture of each floor from its middle, at its own hour, for polished things to reflect
+function roomProbe(k){ const h0 = hero.object.visible, tp0 = timeOfDay.p ?? 0, gy = FG.map(g=>[g.position.y, g.visible]), SM = renderer.shadowMap, sp = sun.position.clone(), st = sun.target.position.clone(), au = SM.autoUpdate, wt = CITY.waterU && CITY.waterU.tR.value;
+  hero.object.visible = false; FG.forEach(g=>{ g.position.y = 0; g.visible = true; }); if(CITY.waterU) CITY.waterU.tR.value = null;
+  timeOfDay([.06,.24,.46,.68,.86][k]); sun.target.position.set(0, fy(k) + 1, -1); sun.position.copy(sun.target.position).addScaledVector(SUNDIR, 55); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); SM.autoUpdate = false; SM.needsUpdate = true;
+  if(CITY.waterU) CITY.waterU.uHas.value = 0; RM.probe(renderer, scene, k, [0, fy(k) + 1.9, 2.4]); if(CITY.waterU) CITY.waterU.uHas.value = wt ? 1 : 0;
+  FG.forEach((g,i)=>{ [g.position.y, g.visible] = gy[i]; }); hero.object.visible = h0; if(CITY.waterU) CITY.waterU.tR.value = wt; timeOfDay(tp0); sun.position.copy(sp); sun.target.position.copy(st); sun.target.updateMatrixWorld(); SM.autoUpdate = au; SM.needsUpdate = true; }
 async function warm(){
   warming = true;
   try{
+    await rmReady;
+    if(!RM.done){ RM.done = true;
+      const heroSet = new Set(); hero.object.traverse(o=>heroSet.add(o));
+      FG.forEach(g=>{ g._y = g.position.y; g.position.y = 0; g.updateMatrixWorld(true); });
+      { const sw = STATIONS.filter(st=>st.swing).map(st=>st.swing.g); RM.building(FG, o=>heroSet.has(o), scene, o=>{ for(let q=o;q;q=q.parent) if(sw.includes(q)) return true; return false; }); }   // the badge on its lanyard keeps swinging as one piece
+      const gone = new Set([M.leaf, M.leaf2, M.bark]), rm = []; [root, ...FG].forEach(g=>g.children.forEach(o=>{ if(o.isMesh && gone.has(o.material)) rm.push(o); })); rm.forEach(o=>o.parent.remove(o));
+      const pars = new Map(); TREES.forEach(t=>pars.set(t.par, [...(pars.get(t.par) || []), t])); pars.forEach((l, par)=>par.add(RM.trees(l.map(t=>({ ...t, s: t.s*1.55 })), skyU)));
+      if(RM.city){ OLDCITY.forEach(o=>o && scene.remove(o)); scene.children.filter(o=>o.material === CITY.cross).forEach(o=>scene.remove(o)); RM.buildCity(scene, skyU, CITY.cross); RM.cityTrees(scene, skyU); }
+      FG.forEach(g=>{ g.position.y = g._y; });
+      FG.forEach((g,k)=>RM.roomLight(g, k, o=>heroSet.has(o))); RM.roomLight(hero.object, 1); RM.pr = true; RM.ground(M.sand); RM.time(timeOfDay.p ?? 0); [...RM.floors.filter(Boolean).flatMap(F=>F.lm), ...(RM.city ? [...RM.city.lm, ...RM.city.ml] : [])].forEach(l=>l.t && renderer.initTexture(l.t)); }
     if(!MERGED.length && !location.search.includes("nomerge")) mergeStatic();
+    if(RM.pr){ RM.pr = false; roomProbe(0); roomProbe(1); for(const k of [2,3,4]){ RM.env[k] = RM.env[1]; Object.values(RM.rooms[k].mats).forEach(m=>m.envMap = RM.env[1]); }
+      if(hero.mat && hero.mat.map){ renderer.initTexture(hero.mat.map); const gl = renderer.getContext(); renderer.state.bindTexture(gl.TEXTURE_2D, renderer.properties.get(hero.mat.map).__webglTexture); gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_MAX_LOD, 1.4); renderer.state.unbindTexture(); } scene.environment = RM.env[0]; }
     { const p0 = timeOfDay.p ?? 0; for(let k=0;k<=SKYSTEPS;k++){ timeOfDay(k/SKYSTEPS); await new Promise(r=>setTimeout(r, 0)); } timeOfDay.lastSky = null; timeOfDay(p0); }   // first: every sky reflection the day will need (the shaders depend on it, so this must come before compiling) the day will need, ready before you scroll
     const hid = []; scene.traverse(o=>{ if(!o.visible){ hid.push(o); o.visible = true; } });   // hidden floors and props still need their shaders ready
     // compile against an off-screen float target, exactly like the post-processing chain renders (the screen uses different
@@ -3558,17 +3518,16 @@ async function calibrate(){
   calibrating = true; const T0 = performance.now(), gl = renderer.getContext(), tried = new Map();
   try{
     const px = new Uint8Array(4), sync = ()=>{ renderer.setRenderTarget(null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); };   // reading a pixel waits for the GPU to really finish (finish() alone often doesn't)
-    const timeLevel = ()=>{ const t = []; composer.render(0); sync();   // the first draw after a change pays for allocations: not counted
-      for(let i=0;i<6;i++){ const a = performance.now(); composer.render(0); sync(); t.push(performance.now() - a); if(performance.now() - T0 > 1100) break; }
-      t.sort((a,b)=>a-b); return t[Math.floor(t.length/2)]; };
+    const timeLevel = ()=>{ for(let i=0;i<4;i++) composer.render(0); sync(); let n = 0; const a = performance.now();   // the first draws after a change pay for allocations: not counted
+      while(n < 14 && performance.now() - a < 260){ composer.render(0); n++; if(n % 7 === 0) sync(); } sync(); return (performance.now() - a)/n; };   // timed over a run of frames, so a graphics chip that was dozing has time to wake up
     for(let step=0; step<4 && performance.now() - T0 < 1100; step++){
       const ms = timeLevel(); tried.set(qLevel, ms);
-      if(ms > 11 && qLevel < QL.length - 1) setQuality(qLevel + 1);
-      else if(ms < 5.5 && qLevel > 0 && !tried.has(qLevel - 1)) setQuality(qLevel - 1);
+      const lim = VS.ms < 11 ? 7.6 : 12; if(ms > lim && qLevel < QL.length - 1) setQuality(qLevel + 1);
+      else if(ms < lim*.5 && qLevel > 0 && !tried.has(qLevel - 1)) setQuality(qLevel - 1);
       else break;
       await new Promise(r=>setTimeout(r, 0));
     }
-    if(!tried.has(qLevel)){ const ms = timeLevel(); tried.set(qLevel, ms); if(ms > 11) setQuality(qLevel + 1); }   // ran out of time on an untested level: keep it only if it holds
+    if(!tried.has(qLevel)){ const ms = timeLevel(); tried.set(qLevel, ms); if(ms > (VS.ms < 11 ? 7.6 : 12)) setQuality(Math.min(qLevel + 1, QL.length - 1)); }   // ran out of time on an untested level: keep it only if it holds
     qBest = Math.max(0, qLevel - 1); QS.calLevel = qLevel;   // the live controller may still try one level better later
     if(window.__ms) __ms.cal = { ms: Object.fromEntries(tried), level: qLevel, took: Math.round(performance.now() - T0) };
   }catch(e){ console.warn("calibrate", e); }
@@ -3577,14 +3536,14 @@ async function calibrate(){
 const t0 = performance.now();
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>$("#loader").classList.add("f"));   // the name only appears once its typeface is in
 setTimeout(()=>$("#loader").classList.add("f"), 1500);
-(function tick(){
-  const pct = loadTotal ? loadDone/loadTotal : 1, shown = Math.min(pct, (performance.now()-t0)/(RETURNING ? 500 : 1400));
+(function tick(now){ if(now){ if(tick.l) beat((now - tick.l)/1000); tick.l = now; }
+  const pct = loadTotal ? loadDone/loadTotal : 1, shown = Math.min(pct, (performance.now()-t0)/1400);
   $("#ldB").style.width = (shown*100)+"%"; $("#ldP").textContent = String(Math.round(shown*100)).padStart(3, "0");
   document.querySelectorAll("#loader .ld-f span").forEach((e,k)=>e.classList.toggle("on", shown >= k/4 - .001));   // each floor lights as the line reaches it
-  if(shown >= 1 || performance.now()-t0 > 12000){
-    if(!warmed && performance.now()-t0 < 16000){ if(!warming) warm(); requestAnimationFrame(tick); return; }   // nothing compiles or uploads mid-scroll
+  if(shown >= 1 || performance.now()-t0 > 90000){
+    if(!warmed && performance.now()-t0 < 100000){ if(!warming) warm(); requestAnimationFrame(tick); return; }   // nothing compiles or uploads mid-scroll
     if(!calibrated){ if(!calibrating) calibrate(); requestAnimationFrame(tick); return; }   // time real frames behind the loader, so the first scroll is already at the right quality
-    $("#loader").classList.add("done"); started = true; return; }
+    $("#loader").classList.add("done"); started = true; setTimeout(()=>{ RM.rest(renderer, roomProbe); lateTex(); }, 300); return; }
   requestAnimationFrame(tick);
 })();
 
@@ -3634,9 +3593,20 @@ if(window.__ms){ __ms.prints = ()=>[...PRINTS.age].filter(a=>a<6).length; __ms.f
 if(window.__ms){ const snap = o=>[...o.position.toArray(), ...o.quaternion.toArray(), ...o.scale.toArray(), o.visible, o.parent ? 1 : 0].map(v=>typeof v==="number"?v.toFixed(4):v).join(); __ms.mcheck = (save)=>{ if(save){ MERGED.forEach(o=>o.userData.__s = snap(o)); return MERGED.length; } return MERGED.filter(o=>snap(o)!==o.userData.__s).map(o=>[o.material.name||o.material.type, o.geometry.type, o.position.toArray().map(v=>+v.toFixed(1))]); }; }
 if(window.__ms){ __ms.prof = async (ms=3000)=>{ PROF = { js:0, gpu:0, n:0, calls:0, tris:0 }; await new Promise(r=>setTimeout(r, ms)); const P = PROF; PROF = null; renderer.info.autoReset = true;
   return { frames: P.n, jsMs: +(P.js/P.n).toFixed(2), renderMs: +(P.gpu/P.n).toFixed(2), calls: Math.round(P.calls/P.n), tris: Math.round(P.tris/P.n), dpr: renderer.getPixelRatio(), size: [innerWidth, innerHeight], gtao: gtao.enabled, samples: composer.renderTarget1.samples, shadow: sun.shadow.mapSize.x, qLevel }; };
-  __ms.o = ()=>({ scene, renderer, composer, gtao, sun, CITY, ROOF, STATIONS, PHOTOS, SIGN, FG, root });
+  __ms.o = ()=>({ RM, lens, mirF, mirW, timeOfDay, scene, renderer, composer, gtao, sun, CITY, ROOF, STATIONS, PHOTOS, SIGN, FG, root });
   __ms.q = (n)=>{ if(n !== undefined) setQuality(n); return { GPU, TIER, qLevel, qBest, QS: { n: QS.win.length, t: +QS.t.toFixed(2), bad: QS.bad, good: QS.good, wait: QS.wait, cap: QS.cap, calLevel: QS.calLevel, vs: QS.vs }, dpr: renderer.getPixelRatio(), ao: gtao.enabled }; };
   __ms.set = (k, v)=>{ if(k==="gtao") gtao.enabled = v; if(k==="dpr"){ renderer.setPixelRatio(v); composer.setPixelRatio(v); gtao.setSize(STW, STH); } if(k==="samples"){ [composer.renderTarget1, composer.renderTarget2].forEach(r=>{ r.samples = v; r.dispose(); }); } if(k==="shadow"){ sun.shadow.mapSize.set(v, v); sun.shadow.map?.dispose(); sun.shadow.map = null; } if(k==="shadows") renderer.shadowMap.enabled = v; return k+"="+v; }; }
+if(window.__ms) __ms.dump = ()=>{   // every solid piece of the scene as it stands, for baking
+  const names = new Map(); for(const k in M) if(M[k] && M[k].isMaterial && !names.has(M[k])) names.set(M[k], k); names.set(ribbonM, "ribbon"); names.set(helixGlow, "helixglow"); names.set(slotMat, "slot"); names.set(steelM, "plaque"); names.set(frameMat, "frame"); names.set(bulbMat, "bulb");
+  const out = [], bufs = []; let off = 0; const put = a=>{ const o = off; bufs.push(a); off += a.byteLength; return o; };
+  FG.forEach(g=>{ g.position.y = 0; g.visible = true; }); scene.updateMatrixWorld(true); const skip = new Set(); hero.object.traverse(o=>skip.add(o)); let id = 0;
+  const floorOf = o=>{ while(o){ const i = FG.indexOf(o); if(i >= 0) return i; if(o === root) return "root"; o = o.parent; } return "scene"; };
+  scene.traverse(o=>{ if(!o.geometry) return; const my = id++; o.userData.__id = my; if(skip.has(o) || !o.isMesh || o.isSkinnedMesh) return; const ms = Array.isArray(o.material) ? o.material : [o.material], g = o.geometry, P = g.attributes.position; if(!P || !g.attributes.normal && !ms[0].isMeshBasicMaterial) return;
+    const n = o.isInstancedMesh ? o.count : 1, pos = new Float32Array(P.count*3), uv = new Float32Array(P.count*2), nor = new Float32Array(P.count*3); for(let i=0;i<P.count;i++){ pos.set([P.getX(i),P.getY(i),P.getZ(i)], i*3); if(g.attributes.uv) uv.set([g.attributes.uv.getX(i), g.attributes.uv.getY(i)], i*2); if(g.attributes.normal) nor.set([g.attributes.normal.getX(i), g.attributes.normal.getY(i), g.attributes.normal.getZ(i)], i*3); }
+    const ix = g.index ? new Uint32Array(g.index.array) : Uint32Array.from({length:P.count}, (_,i)=>i); let col = null; if(o.instanceColor) col = new Float32Array(o.instanceColor.array);
+    out.push({ id:my, floor:floorOf(o), inst:o.isInstancedMesh ? n : 0, v:P.count, i:ix.length, m:o.matrixWorld.toArray(), vis:o.visible, cast:o.castShadow, recv:o.receiveShadow, geo:g.type, ud:Object.keys(o.userData).filter(k=>k!=="__id").join(), groups:g.groups.map(q=>[q.start,q.count,q.materialIndex]), mats:ms.map(m=>({ n:names.get(m) || "", t:m.type, c:m.color ? m.color.toArray() : null, map:m.map && m.map.image ? (m.map.image.src || "canvas") : null, tr:!!m.transparent, e:m.emissive ? m.emissive.toArray() : null, ei:m.emissiveIntensity, r:m.roughness, me:m.metalness, side:m.side, u:m.uuid.slice(0,6) })),
+      P:put(pos), N:put(nor), U:put(uv), I:put(ix), M:o.isInstancedMesh ? put(new Float32Array(o.instanceMatrix.array.slice(0, n*16))) : -1, C:col ? put(col) : -1 }); });
+  const all = new Uint8Array(off); let q = 0; bufs.forEach(b=>{ all.set(new Uint8Array(b.buffer, b.byteOffset, b.byteLength), q); q += b.byteLength; }); return { out, all, stations:STATIONS.map(s=>[s.w.id,s.k,s.x,s.y,s.iw,s.ih,s.wh]) }; };
 if(window.__ms){ __ms.walk = async (to, ms)=>{ PROF = { js:0, gpu:0, n:0, calls:0, tris:0, log: [] }; const y0 = scrollY, t0 = performance.now();
   while(performance.now() - t0 < ms){ scrollTo(0, y0 + (to - y0)*(performance.now() - t0)/ms); await new Promise(r=>requestAnimationFrame(r)); }
   await new Promise(r=>setTimeout(r, 800)); const L = PROF.log; PROF = null; renderer.info.autoReset = true;

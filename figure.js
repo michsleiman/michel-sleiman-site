@@ -64,6 +64,7 @@ export class Figure {
   constructor(cfg = FIG_DEFAULTS){
     this.object = new THREE.Group();
     this.phase = 0; this.t = 0; this.wave = 0; this.walkS = 0; this.runS = 0; this.hy = 0; this.hx = 0;
+    try{ steadyColour(this.mat, [geo, ...(this.armGeos || [])]); }catch(e){ console.warn("figure colour", e); }
     this.build(cfg);
   }
   // (re)build every mesh from the config; cheap enough to call live from the lab
@@ -225,6 +226,12 @@ export class Figure {
 
 // ---------------------------------------------------------------------------------------------------------------------
 // The vinyl figure model (models/vinyl-figure.glb), rigged at load time with a small skeleton so it can walk and wave.
+// from a few steps away the figure's small colour islands would sparkle, so each point also knows its own colour
+function steadyColour(mat, geos){
+  const im = mat.map && mat.map.image; if(!im) return; const W = 512, c = document.createElement("canvas"); c.width = c.height = W; const x = c.getContext("2d", { willReadFrequently:true }); x.drawImage(im, 0, 0, W, W); const D = x.getImageData(0, 0, W, W).data, L = v=>{ v /= 255; return v < .04045 ? v/12.92 : Math.pow((v + .055)/1.055, 2.4); }, flip = mat.map.flipY;
+  geos.forEach(g=>{ const uv = g.attributes.uv.array, ix = g.index.array, n = uv.length/2, A = new Float32Array(n*3), K = new Float32Array(n); for(let i=0;i<ix.length;i+=3){ const a = ix[i], b = ix[i+1], d = ix[i+2], u = (uv[a*2] + uv[b*2] + uv[d*2])/3, v = (uv[a*2+1] + uv[b*2+1] + uv[d*2+1])/3, px = Math.min(W-1, Math.max(0, u*W|0)), py = Math.min(W-1, Math.max(0, (flip ? 1 - v : v)*W|0)), o = (py*W + px)*4; for(const q of [a,b,d]){ A[q*3] += L(D[o]); A[q*3+1] += L(D[o+1]); A[q*3+2] += L(D[o+2]); K[q]++; } } for(let i=0;i<n;i++){ const k = K[i] || 1; A[i*3] /= k; A[i*3+1] /= k; A[i*3+2] /= k; } g.setAttribute("vcol", new THREE.BufferAttribute(A, 3)); });
+  mat.onBeforeCompile = sh=>{ sh.vertexShader = "attribute vec3 vcol; varying vec3 vVC;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vVC = vcol;"); sh.fragmentShader = "varying vec3 vVC;\n" + sh.fragmentShader.replace("#include <map_fragment>", "{ vec2 fw = fwidth(vMapUv)*1024.; float far = smoothstep(.55, 1.5, max(fw.x, fw.y)); vec3 t = texture2D(map, vMapUv).rgb; diffuseColor.rgb *= mix(t, vVC, far); }"); }; mat.customProgramCacheKey = ()=>"michel";
+}
 export class VinylRig {
   constructor(gltf, cfg){
     this.isRig = true; this.object = new THREE.Group();
@@ -249,7 +256,8 @@ export class VinylRig {
     const c = all.getCenter(new THREE.Vector3()), k = (cfg.rig.height)/(all.max.y - all.min.y);
     Object.values(parts).forEach(g=>{ g.translate(-c.x, -all.min.y, -c.z); g.scale(k, k, k); g.computeBoundingSphere(); });
     this.geo = geo;
-    const m = src.material; this.mat = new THREE.MeshStandardMaterial({ map: m.map, roughness: cfg.rig.roughness, metalness: 0, side: THREE.DoubleSide });
+    const m = src.material; if(m.map){ m.map.anisotropy = 4; }   // tiny colour islands: index.html caps the mip level so they never bleed across the seams
+    this.mat = new THREE.MeshPhysicalMaterial({ map: m.map, roughness: cfg.rig.roughness, metalness: 0, clearcoat: .4, clearcoatRoughness: .32, side: THREE.DoubleSide });
     this.build(cfg);
   }
   // (re)place the joints and recompute every vertex's bone weights; cheap enough to run live from the lab
