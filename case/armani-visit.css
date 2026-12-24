@@ -1,0 +1,106 @@
+/* the exhibition: sizes are the original design's, in --u */
+.vs{--u:1px;--t:90;--b:102;--x:50%;--y:50%;position:relative;overflow:hidden;overflow:clip;background:#fefaf2;color:#000;font:400 calc(var(--u)*22)/1.2 "Gilda Display",Georgia,serif;letter-spacing:-.012em;text-align:left;-webkit-user-select:none;user-select:none}
+.vs *{box-sizing:border-box}
+.vs button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:0}
+.vs :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.vs img{display:block}
+.v-start,.v-film,.v-map,.v-room{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}.v-map{background:#fefaf2}
+.vs[data-s=start] .v-start,.vs[data-s=film] .v-film,.vs[data-s=map] .v-map{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
+/* the bars */
+.v-top{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*var(--t));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 calc(var(--u)*57);pointer-events:none;white-space:nowrap}
+.v-top .v-r{justify-self:end;pointer-events:auto;position:relative}.v-top .v-r::after{content:"";position:absolute;inset:-14px}.v-top .v-r::before{content:"";position:absolute;left:0;right:0;bottom:-.12em;height:1px;background:#000;transform:scaleX(0);transform-origin:0 0;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.v-top .v-r:hover::before,.v-top .v-r.hv::before{transform:none}
+.v-hint{display:flex;align-items:center;gap:.45em}
+.v-d0{width:.86em;height:.86em;border-radius:50%;border:1.5px solid #000;display:grid;place-items:center}.v-d0::after{content:"";width:58%;height:58%;border-radius:50%;background:#000}
+.v-p0{width:1em;height:1em}.v-p0 svg,.v-mk svg{display:block;width:100%;height:100%}
+.v-ft{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*var(--b));padding:0 calc(var(--u)*56) 0 calc(var(--u)*57);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.v-ft>div img{width:calc(var(--u)*155);height:auto}.v-ft small{display:block;font-size:max(8px,calc(var(--u)*11.5));letter-spacing:.01em;margin-top:calc(var(--u)*12);white-space:nowrap}
+.v-lg{width:calc(var(--u)*220);height:auto}
+.vs[data-s=start] .v-lg{opacity:0}.v-lg{transition:opacity .6s}
+/* the facade */
+.v-start{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.v-hd{display:grid;justify-items:center;gap:calc(var(--u)*10);margin-top:calc(var(--u)*-20)}.v-hd img{width:calc(var(--u)*288);height:auto}.v-hd span{font-size:calc(var(--u)*29);letter-spacing:.005em}
+.v-fc{width:calc(var(--u)*1190);margin:calc(var(--u)*26) 0 calc(var(--u)*30);cursor:pointer;transform-origin:49.4% 92%;transition:transform 1.5s cubic-bezier(.6,0,.3,1),opacity .8s ease .4s}
+.v-fc svg{display:block;width:100%;height:auto;overflow:visible}.v-fc path{fill:none;stroke:#3f3c34;stroke-width:.75;vector-effect:none}
+.vs:not([data-s=start]) .v-fc{transform:scale(7);opacity:0;will-change:transform}
+.v-hd,.v-in{transition:opacity .4s}.vs:not([data-s=start]) .v-hd,.vs:not([data-s=start]) .v-in{opacity:0}
+.vs .v-bt{min-width:calc(var(--u)*283);height:calc(var(--u)*43);min-height:30px;padding:0 1.2em;border:1px solid #000;font-size:calc(var(--u)*18.5);text-align:center;transition:background .25s,color .25s;white-space:nowrap}
+.vs .v-bt:hover,.vs .v-bt.hv{background:#000;color:#fefaf2}
+/* the film */
+.v-ph{position:absolute;left:0;right:0;top:calc(var(--u)*var(--t));bottom:calc(var(--u)*var(--b));overflow:hidden;overflow:clip;background:#1c1a17}
+.v-film .v-ph img{width:100%;height:100%;object-fit:cover;transform-origin:62% 46%}
+.vs[data-s=film] .v-film .v-ph img,.vs[data-s=map][data-w=film] .v-film .v-ph img{animation:vfilm 9s cubic-bezier(.3,.2,.5,1) both}@keyframes vfilm{from{transform:scale(1.02)}to{transform:scale(1.24)}}
+.v-ct{position:absolute;left:calc(var(--u)*26);right:calc(var(--u)*26);bottom:calc(var(--u)*(var(--b) + 21));display:flex;align-items:center;gap:calc(var(--u)*18)}.v-ct svg{width:calc(var(--u)*16);height:calc(var(--u)*18)}
+.v-ct i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden}.v-ct b{display:block;height:100%;background:#fff;transform-origin:0 0;transform:scaleX(0)}.vs[data-s=film] .v-ct b,.vs[data-s=map][data-w=film] .v-ct b{animation:vbar 25s linear both}@keyframes vbar{from{transform:scaleX(.01)}to{transform:none}}
+/* the plan */
+.v-ls{position:absolute;left:calc(var(--u)*57);top:50%;transform:translateY(-58%);display:grid;gap:calc(var(--u)*19);justify-items:start;font-size:calc(var(--u)*23)}
+.v-ls button{position:relative;padding:.15em 0}.v-ls button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#000;transform:scaleX(0);transform-origin:0 0;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.v-ls button:hover::after{transform:none}
+.v-pw{position:absolute;left:calc(var(--u)*250);right:0;top:calc(var(--u)*64);height:calc(var(--u)*966);display:grid;justify-content:center;pointer-events:none}
+.v-pl{position:relative;width:calc(var(--u)*1210);height:calc(var(--u)*966);transform:translateX(16%);opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .8s ease;pointer-events:none}.v-pl>img{width:100%;height:100%}
+.vs[data-s=map] .v-pl,.vs[data-s=room] .v-pl{transform:none;opacity:1}
+.v-dl{position:absolute;left:calc(var(--u)*56);bottom:calc(var(--u)*(var(--b) + 24));display:grid;gap:calc(var(--u)*15)}.vs .v-dl .v-bt{width:calc(var(--u)*313)}.v-dl p{position:absolute;left:0;bottom:100%;margin-bottom:8px;font:400 max(11px,calc(var(--u)*16))/1.35 Jost,var(--text);letter-spacing:0;color:#4d473b;width:calc(var(--u)*330)}
+.vs .v-dot,.vs .v-inf{position:absolute;pointer-events:auto;width:calc(var(--u)*19);height:calc(var(--u)*19);margin:calc(var(--u)*-9.5) 0 0 calc(var(--u)*-9.5);border-radius:50%}
+.vs .v-dot{background:#fffdf8;border:calc(var(--u)*1.8) solid #000}.v-dot::before{content:"";position:absolute;inset:18%;border-radius:50%;background:#000;transition:transform .3s}
+.v-dot::after,.v-inf::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.v-dot:hover::before{transform:scale(1.25)}
+.vs[data-s=map] .v-dot{animation:vping 2.8s ease-out infinite}@keyframes vping{0%{box-shadow:0 0 0 0 rgba(0,0,0,.28)}45%,100%{box-shadow:0 0 0 calc(var(--u)*15) rgba(0,0,0,0)}}
+.vs .v-inf{background:#fffdf8;border:1px solid #000;font:italic 400 calc(var(--u)*13)/1 Georgia,serif;text-align:center;transition:background .2s,color .2s}.vs .v-inf:hover,.vs .v-inf.on{background:#000;color:#fff}
+.v-dot span{position:absolute;left:50%;bottom:calc(100% + 12px);width:calc(var(--u)*250);margin-left:calc(var(--u)*-125);background:#fffdf8;padding:calc(var(--u)*7);box-shadow:0 14px 34px -14px rgba(40,30,10,.5);opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);transform-origin:50% 100%;transition:opacity .22s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .22s;pointer-events:none;z-index:4}
+.v-dot span img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.v-dot span b{display:block;font-weight:400;font-size:max(10px,calc(var(--u)*17));padding:.45em 0 .2em;text-align:center}
+.v-dot:hover,.v-dot:focus-visible{z-index:5}.vs[data-s=map] .v-dot:hover span,.vs[data-s=map] .v-dot:focus-visible span{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s}
+/* the first look at the plan: the film closes to a line, the camera lifts off the courtyard until the palazzo lies flat below,
+   the walls run out from the entrance, the garden grows from its middle, then the buttons arrive one after the other */
+.v-b,.v-g{position:absolute;left:0;top:0;width:100%;height:100%;visibility:hidden;pointer-events:none}.v-b img,.v-g img{width:100%;height:100%}
+.vs[data-s=map][data-w=film] .v-map{background:none;transition:none}
+.vs[data-s=map][data-w=film] .v-film{opacity:1;visibility:visible;transition:none;animation:vshut .75s both}@keyframes vshut{from,99%{visibility:visible}to{visibility:hidden}}
+.vs[data-s=map][data-w=film] .v-film .v-ph{animation:vline .7s cubic-bezier(.7,0,.2,1) both}@keyframes vline{from{clip-path:inset(0)}82%{clip-path:inset(49.8% 0)}to{clip-path:inset(49.8% 50%)}}
+.vs[data-s=map][data-w=film] .v-ct{opacity:0;transition:opacity .15s}
+.vs[data-s=map][data-w=film] .v-pl{transition:none;transform-origin:50% 62%;animation:vlift 2.1s cubic-bezier(.4,.2,.1,1) .4s both}@keyframes vlift{from{transform:perspective(calc(var(--u)*1900)) translateY(calc(var(--u)*150)) rotateX(68deg) rotateZ(-7deg) scale(1.28)}to{transform:perspective(calc(var(--u)*1900)) translateY(0) rotateX(0) rotateZ(0) scale(1)}}
+.vs[data-s=map][data-w=film] .v-pl>img{animation:vcut .01s linear 2.65s both}@keyframes vcut{from{opacity:0}to{opacity:1}}
+.vs[data-s=map][data-w=film] .v-b{animation:vwall 1.2s cubic-bezier(.5,0,.15,1) .5s both,vgone .01s linear 2.8s forwards;visibility:visible}@keyframes vwall{from{clip-path:inset(61.1% 60% 7% 38%);opacity:0}15%{opacity:1}to{clip-path:inset(61.1% 31% 0 0);opacity:1}}@keyframes vgone{to{visibility:hidden}}
+.vs[data-s=map][data-w=film] .v-g{visibility:visible;clip-path:inset(0 0 38.9% 0);animation:vgone .01s linear 2.8s forwards}
+.vs[data-s=map][data-w=film] .v-g img{-webkit-mask:radial-gradient(closest-side,#000 62%,transparent) 54% 58%/0% 0% no-repeat;mask:radial-gradient(closest-side,#000 62%,transparent) 54% 58%/0% 0% no-repeat;transform-origin:54% 58%;animation:vgrow 1.5s cubic-bezier(.3,.1,.25,1) 1.15s both}@keyframes vgrow{from{-webkit-mask-size:0% 0%;mask-size:0% 0%;-webkit-mask-position:54% 58%;mask-position:54% 58%;transform:scale(.94)}to{-webkit-mask-size:300% 300%;mask-size:300% 300%;-webkit-mask-position:52% 54%;mask-position:52% 54%;transform:none}}
+.vs[data-s=map][data-w=film] .v-dot{animation:vpop .6s cubic-bezier(.2,.9,.3,1.35) calc(1.55s + var(--i)*.11s) both,vping 2.8s ease-out calc(2s + var(--i)*.11s) infinite}@keyframes vpop{from{transform:scale(0);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+.vs[data-s=map][data-w=film] .v-inf{animation:vpop .5s cubic-bezier(.2,.9,.3,1.2) calc(2.2s + var(--i)*.07s) both}
+.vs[data-s=map][data-w=film] .v-ls button{animation:vrise .7s cubic-bezier(.2,.7,.2,1) calc(1.35s + var(--i)*.09s) both}.vs[data-s=map][data-w=film] .v-dl .v-bt{animation:vrise .7s cubic-bezier(.2,.7,.2,1) 1.8s both}.vs[data-s=map][data-w=film] .v-dl .v-bt+.v-bt{animation-delay:1.9s}.vs[data-s=map][data-w=film] .v-hint{animation:vfade .7s ease 2.1s both}
+@keyframes vrise{from{opacity:0;transform:translateY(calc(var(--u)*18))}to{opacity:1;transform:none}}@keyframes vfade{from{opacity:0}to{opacity:1}}
+/* a room */
+.v-room{transition:opacity .3s ease,visibility 0s .3s}
+.vs[data-s=room] .v-room{opacity:1;visibility:visible;transition:opacity .6s ease .16s,visibility 0s}
+.vs[data-s=room] .v-film,.vs[data-s=start] .v-film{transition:none}.vs[data-s=room] .v-map{transition:opacity .24s ease,visibility 0s .24s}.vs[data-s=map][data-w=room] .v-map{transition:opacity .5s ease .14s,visibility 0s}
+.v-pw{transform-origin:calc(var(--x) - var(--u)*250) calc(var(--y) - var(--u)*64);transition:transform .7s cubic-bezier(.3,.1,.2,1)}.m .v-pw{transform-origin:var(--x) calc(var(--y) - var(--u)*94)}.vs[data-s=room] .v-pw{transform:scale(1.07)}
+.v-pn{position:absolute;left:0;top:0}.v-pn img{position:absolute;inset:0;width:100%;height:100%}.v-pn img{transform:scale(1.05);transition:transform 1.4s cubic-bezier(.16,.8,.24,1)}.vs[data-s=room] .v-pn img{transform:none}.v-pn .hi{opacity:0;transition:opacity .5s,transform 1.4s cubic-bezier(.16,.8,.24,1)}.v-pn .hi.in{opacity:1}
+.vs .v-mk{position:absolute;width:calc(var(--u)*47);height:calc(var(--u)*47);min-width:34px;min-height:34px;transform:translate(-50%,-50%) scale(.4);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .4s;filter:drop-shadow(0 1px 5px rgba(0,0,0,.35))}
+.vs[data-s=room] .v-mk{transform:translate(-50%,-50%);opacity:1}.v-mk svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.v-mk:hover svg{transform:rotate(90deg) scale(1.1)}
+.v-mk span{position:absolute;left:50%;top:calc(100% + 6px);transform:translate(-50%,-4px);font-size:max(11px,calc(var(--u)*18));color:#fff;opacity:0;transition:opacity .2s,transform .3s;white-space:nowrap;text-transform:uppercase}.v-mk:hover span,.v-mk:focus-visible span{opacity:1;transform:translate(-50%,0)}
+/* a piece, a story */
+.v-sh{position:absolute;inset:0;background:rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.v-pop{position:absolute;left:50%;top:50%;width:calc(var(--u)*922);height:calc(var(--u)*683);margin:calc(var(--u)*-341) 0 0 calc(var(--u)*-461);background:#fff;overflow:hidden;overflow:clip;opacity:0;visibility:hidden;transform:translateY(calc(var(--u)*26));transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.pop .v-sh,.pop .v-pop{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.v-pg{display:flex;width:200%;height:100%;transition:transform .65s cubic-bezier(.5,0,.2,1)}.v-pg>img{width:50%;height:100%}
+.vs .v-x,.vs .v-l,.vs .v-n{position:absolute;z-index:2}.vs .v-x{right:calc(var(--u)*24);top:calc(var(--u)*24);width:calc(var(--u)*40);height:calc(var(--u)*40)}.v-x svg{width:100%;height:100%}.v-x::after{content:"";position:absolute;inset:-6px}
+.vs .v-l,.vs .v-n{top:50%;width:calc(var(--u)*44);height:calc(var(--u)*70);margin-top:calc(var(--u)*-35);display:grid;place-items:center}.vs .v-l{left:calc(var(--u)*12)}.vs .v-n{right:calc(var(--u)*12)}.v-l svg,.v-n svg{width:calc(var(--u)*13);height:calc(var(--u)*22)}.v-l:disabled,.v-n:disabled{opacity:.22;cursor:default}
+.v-pop.st{width:calc(var(--u)*603);margin-left:calc(var(--u)*-301)}.st .v-pg{width:100%}.st .v-l,.st .v-n{display:none}
+.v-tx{align-self:center;padding:0 calc(var(--u)*52);font:300 calc(var(--u)*20)/1.3 Jost,var(--text);letter-spacing:0}.v-tx h3{font:400 calc(var(--u)*29)/1.2 "Gilda Display",Georgia,serif;margin-bottom:calc(var(--u)*17)}.v-tx h3 i{display:inline-block;width:1px;height:.8em;background:#999;margin:0 .22em}.v-tx b{font-weight:500}.v-tx p+p{margin-top:calc(var(--u)*24)}
+/* phones: the plan and the rooms are wider than the screen, so you slide through them */
+.vs.m{font-size:calc(var(--u)*12.5)}
+.m .v-top{height:calc(var(--u)*58);padding:0 calc(var(--u)*18);grid-template-columns:1fr auto}.m .v-hint{position:absolute;left:0;right:0;top:calc(var(--u)*58);height:calc(var(--u)*30);justify-content:center;font-size:calc(var(--u)*10.5)}
+.m .v-ft{height:calc(var(--u)*78);padding:0 calc(var(--u)*18)}.m .v-ft>div img{width:calc(var(--u)*92)}.m .v-ft small{font-size:calc(var(--u)*6);margin-top:calc(var(--u)*9)}.m .v-lg{width:calc(var(--u)*118)}
+.m .v-ph{top:calc(var(--u)*92);bottom:calc(var(--u)*78)}.m .v-room .v-ph{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}.m .v-room .v-ph::-webkit-scrollbar,.m .v-pw::-webkit-scrollbar{display:none}
+.m .v-hd img{width:calc(var(--u)*170)}.m .v-hd span{font-size:calc(var(--u)*17)}.m .v-fc{width:calc(var(--u)*352)}.m .v-fc path{stroke-width:1.7}.m .v-hd{margin-top:0;gap:calc(var(--u)*7)}.vs.m .v-bt{height:calc(var(--u)*42);font-size:calc(var(--u)*13)}
+.m .v-ct{bottom:calc(var(--u)*94);left:calc(var(--u)*16);right:calc(var(--u)*16)}.m .v-ct svg{width:12px;height:14px}
+.m .v-pw{left:0;right:0;top:calc(var(--u)*94);height:auto;bottom:calc(var(--u)*230);display:block;overflow-x:auto;overflow-y:hidden;pointer-events:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.m .v-pl{height:100%;width:auto;aspect-ratio:1240/990;pointer-events:auto}
+.m .v-ls{top:auto;bottom:calc(var(--u)*148);left:calc(var(--u)*18);right:calc(var(--u)*18);transform:none;grid-template-columns:1fr 1fr;gap:calc(var(--u)*4) calc(var(--u)*10);font-size:calc(var(--u)*14)}.m .v-ls button{padding:.45em 0;text-align:left}
+.m .v-dl{left:calc(var(--u)*18);right:calc(var(--u)*18);bottom:calc(var(--u)*92);grid-template-columns:1fr 1fr;gap:calc(var(--u)*10)}.vs.m .v-dl .v-bt{width:auto;min-width:0;font-size:calc(var(--u)*11);padding:0 .4em}.m .v-dl p{width:100%}
+.vs.m .v-dot,.vs.m .v-inf{width:calc(var(--u)*20);height:calc(var(--u)*20);margin:calc(var(--u)*-10) 0 0 calc(var(--u)*-10)}.vs.m .v-inf{font-size:calc(var(--u)*13)}.m .v-dot span{display:none}
+.vs.m .v-mk{width:calc(var(--u)*40);height:calc(var(--u)*40)}
+.m .v-pop{width:calc(100% - 24px);height:auto;aspect-ratio:1240/919;left:12px;margin:0;top:50%;transform:translateY(-44%)}.pop.m .v-pop{transform:translateY(-50%)}
+.m .v-pop.st{aspect-ratio:auto;margin:0;width:calc(100% - 24px)}.m .v-tx{padding:calc(var(--u)*56) calc(var(--u)*22) calc(var(--u)*28);font-size:calc(var(--u)*14)}.m .v-tx h3{font-size:calc(var(--u)*20);margin-bottom:calc(var(--u)*10)}.m .v-tx p+p{margin-top:calc(var(--u)*12)}
+.vs.m .v-x{width:calc(var(--u)*30);height:calc(var(--u)*30);right:8px;top:8px;padding:4px}.vs.m .v-l,.vs.m .v-n{width:34px;height:60px;margin-top:-30px}.vs.m .v-l{left:0}.vs.m .v-n{right:0}.m .v-l svg,.m .v-n svg{width:9px;height:16px}
+/* a piece on a phone: the parts of the page stand one under the other */
+.m:not(.fl) .v-pop:not(.st){aspect-ratio:auto;height:min(calc(100% - 24px),calc(var(--u)*700))}
+.v-pp{width:50%;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:calc(var(--u)*20) calc(var(--u)*30) calc(var(--u)*30);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*18);scrollbar-width:none}.v-pp h4{font:400 calc(var(--u)*19)/1.2 "Gilda Display",Georgia,serif;text-transform:uppercase;letter-spacing:.01em}
+.v-cr{position:relative;overflow:hidden;flex:none}.v-cr img{position:absolute;height:auto;max-width:none;width:auto}.v-pg .v-cr img{height:auto}
+.m .v-dl p:not(:empty){background:#fefaf2;margin:0;padding:8px 0}
+@media(prefers-reduced-motion:reduce){.vs *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+/* the live film covers the still picture as soon as it is ready */
+.v-film canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}.wk .v-film canvas{opacity:1}.vs.wk .v-ct b{animation:none!important}.vs.wk .v-film .v-ph img{visibility:hidden;transition:visibility 0s .5s}

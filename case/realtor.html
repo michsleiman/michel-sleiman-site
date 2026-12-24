@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realtor.ca design system | Michel Sleiman</title>
+<meta name="description" content="One design system for Realtor.ca's desktop, mobile web, iOS and Android products. A case study by Michel Sleiman.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&family=Source+Sans+3:wght@400..600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="realtor.css">
+<script>if(window.top!==window){document.documentElement.classList.add("embedded","hold");setTimeout(function(){document.documentElement.classList.remove("hold")},4000);}</script>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+<span class="brand">Realtor.ca</span>
+<ul>
+<li><a href="#start">How it started</a></li>
+<li><a href="#went">How it went</a></li>
+<li><a href="#built">How it’s built</a></li>
+<li><a href="#test">Did it work</a></li>
+<li><a href="#changed">What changed</a></li>
+</ul>
+</div></nav>
+
+<!-- OPENING -->
+<section class="hero" data-bg="#ffffff">
+<div class="wrap">
+<div class="p-eye rv">Systems</div>
+<h1 class="p-title rv">Realtor.ca</h1>
+<p class="p-tag rv">Redesigning how millions of Canadians find their next home.</p>
+</div>
+</section>
+
+<!-- ONE CARD -->
+<section class="sc dk" id="card" data-bg="#000000">
+<div class="sc-in">
+<div class="cover" id="cover"><div class="p-hero rv"><img class="hero-ph" src="../img/realtor-cover.webp" width="1600" height="1050" alt="The new Realtor.ca map search on a laptop"></div></div>
+<div class="hs">
+<div class="h" data-b="0" data-in=".62,.86"><h2>The most-seen thing on Realtor.ca.<br><span class="dim">One listing card.</span></h2></div>
+<div class="h" data-b="1"><h2>Take it apart.<br><span class="dim">Every piece belongs to a system.</span></h2></div>
+<div class="h" data-b="2"><h2>Put it back together.<br><span class="dim">It works on every platform.</span></h2></div>
+<div class="h" data-b="3"><h2>Flip one switch.<br><span class="dim">Every screen follows.</span></h2></div>
+</div>
+<div class="one" id="one" aria-hidden="true"></div>
+<div class="flip" id="flip"><span>Light</span><button type="button" role="switch" aria-checked="false" aria-label="Dark theme on all four screens" id="sw"><i></i></button><span>Dark</span><code id="swv"></code></div>
+</div>
+</section>
+
+<!-- THE SHORT VERSION -->
+<section class="short" data-bg="#ffffff">
+<div class="wrap">
+<p class="lead rv">Realtor.ca’s desktop, mobile web, iOS and Android products had each grown on their own. I led the first design system they all share: the audit, the pitch, the tokens, the components and the testing. It gave four products <b>one set of parts to build from.</b></p>
+<dl class="facts chor"><div><dt>Company</dt><dd>CREA, Realtor.ca</dd></div><div><dt>Role</dt><dd>Senior Product Designer</dd></div><div><dt>Platforms</dt><dd>Desktop, mobile web, iOS, Android</dd></div></dl>
+<div class="p-stats chor">
+<div><b><span>60%</span></b><span>faster feature development</span></div>
+<div><b><span>40+</span></b><span>component sets</span></div>
+<div><b><span>1,600+</span></b><span>variations</span></div>
+</div>
+</div>
+</section>
+
+<!-- HOW IT STARTED -->
+<section class="sc" id="start" data-bg="#f5f5f7">
+<div class="sc-in">
+<div class="hs">
+<div class="h" data-b="0"><span class="ek">How it started</span><h2>It didn’t start that way.<br><span class="dim">One card, four versions.</span></h2></div>
+<div class="h" data-b="1"><span class="ek">How it started</span><h2>Same search.<br><span class="dim">Three different answers.</span></h2></div>
+<div class="h" data-b="2"><span class="ek">The audit</span><h2>So I collected everything.<br><span class="dim">Every button, card and form.</span></h2></div>
+<div class="h" data-b="3"><span class="ek">The audit</span><h2>Then I counted.<br><span class="dim">Nobody argues with their own screenshots.</span></h2></div>
+</div>
+<div class="fit" id="stF" aria-hidden="true"></div>
+</div>
+</section>
+
+<!-- HOW IT WENT -->
+<section class="sc" id="went" data-bg="#ffffff">
+<div class="sc-in">
+<div class="hs">
+<div class="h" data-b="0"><span class="ek">How it went</span><h2>Then I looked outside.<br><span class="dim">What do buyers already expect?</span></h2></div>
+<div class="h" data-b="1-4"><span class="ek">The first component</span><h2>The card went first.<br><span class="dim">It took four rounds to get right.</span></h2></div>
+</div>
+<div class="fit" id="wtF"></div>
+</div>
+</section>
+
+<!-- THE PITCH -->
+<section class="sc dk" id="pitch" data-bg="#000000">
+<div class="sc-in">
+<div class="hs">
+<div class="h" data-b="0"><span class="ek">The pitch</span><h2>Then I had to sell it.<br><span class="dim">A system, not a redesign.</span></h2></div>
+<div class="h" data-b="1"><span class="ek">The pitch</span><h2>Four questions came up.<br><span class="dim">Each one had an answer.</span></h2></div>
+</div>
+<div class="fit" id="ptF"></div>
+</div>
+</section>
+
+<!-- THE ROADMAP -->
+<section class="sc" id="road" data-bg="#ffffff">
+<div class="sc-in">
+<div class="hs">
+<div class="h" data-b="0"><span class="ek">The roadmap</span><h2>Sprint by sprint.<br><span class="dim">Foundations first, then the parts.</span></h2></div>
+<div class="h" data-b="1"><span class="ek">The roadmap</span><h2>Not all of it went to plan.<br><span class="dim">Two components hit problems.</span></h2></div>
+</div>
+<div class="fit" id="rdF" aria-hidden="true"></div>
+</div>
+</section>
+
+<!-- HOW IT'S BUILT -->
+<section class="sc dk" id="built" data-bg="#000000">
+<div class="sc-in">
+<div class="bl" id="bl">
+<div class="bl-l">
+<span class="ek">How it’s built</span>
+<div class="sx" data-i="0"><h2>Tokens</h2><p>Every color, size and space gets a name and a reason.</p></div>
+<div class="sx" data-i="1"><h2>Components</h2><p>40+ of them, each one with all of its states.</p></div>
+<div class="sx" data-i="2"><h2>Patterns</h2><p>Components become a header, a search bar, tabs.</p></div>
+<div class="sx" data-i="3"><h2>Screens</h2><p>And patterns become Realtor.ca.</p></div>
+<div class="prog"><b id="blBar"></b></div>
+</div>
+<div class="bl-r" id="blR"><div class="fit" id="blF" aria-hidden="true"></div></div>
+</div>
+</div>
+</section>
+
+<!-- DID IT WORK -->
+<section class="sc" id="test" data-bg="#ffffff">
+<div class="sc-in">
+<div class="hs">
+<div class="h" data-b="0"><span class="ek">Did it work?</span><h2>Then we asked 20 people.<br><span class="dim">Half had never used Realtor.ca.</span></h2></div>
+<div class="h" data-b="1"><span class="ek">Did it work?</span><h2>19 of 20 found it easy.<br><span class="dim">Two things still tripped people up.</span></h2></div>
+<div class="h" data-b="2"><span class="ek">Before and after</span><h2>Same search.<br><span class="dim">Finally one answer.</span></h2></div>
+</div>
+<div class="fit" id="tsF"></div>
+</div>
+</section>
+
+<!-- WHAT CHANGED -->
+<section class="sc" id="changed" data-bg="#f5f5f7">
+<div class="sc-in">
+<div class="hs">
+<div class="h" data-b="0-2"><span class="ek">What changed</span><h2>What it changed<br><span class="dim">for everyone who uses it.</span></h2></div>
+</div>
+<div class="fit" id="chF"></div>
+</div>
+</section>
+
+<!-- THE NEXT PAGE -->
+<section class="sc dk" id="next" data-bg="#000000">
+<div class="sc-in">
+<div class="hs">
+<div class="h" data-b="0"><span class="ek">Your turn</span><h2>Now make a new page.<br><span class="dim">There’s nothing new to draw.</span></h2></div>
+<div class="h" data-b="1"><span class="ek">Your turn</span><h2>The next page<br><span class="dim">is mostly made already.</span></h2></div>
+</div>
+<div class="fit" id="nxF"></div>
+</div>
+</section>
+
+<!-- NEXT PROJECT -->
+<section class="nx" id="nextp" data-bg="#000000">
+<div class="wrap">
+<a id="nxa" href="../#ai-process" data-id="ai-process"><div><span>Next project</span><b>Reinventing how designers design</b><em>An agency design process, rebuilt around AI.</em></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+</div>
+</section>
+
+<script src="kit.js"></script>
+<script src="realtor-ui.js"></script>
+<script src="realtor-fall.js"></script>
+<script src="realtor.js"></script>
+</body>
+</html>
