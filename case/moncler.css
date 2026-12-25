@@ -126,7 +126,6 @@
 /* the new page, at its real size. Same numbers as moncler-page.html; the script scales each window as one piece */
 .nw{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#fff}
 .nw>.bar{position:relative;z-index:6;height:34px;display:flex;align-items:center;gap:10px;padding:0 20px;background:#fafafa;border-bottom:1px solid #e6e6ea}.nw>.bar i{width:13px;height:13px;border-radius:50%;background:#dedee2}
-.nw.op{box-shadow:0 0 0 var(--l,1.5px) #3a3a3d}
 .pv{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#fff;color:#111;font:400 13px/normal var(--text);letter-spacing:0;text-align:left}
 .nw>.pv{top:auto;bottom:0}
 .lv{position:absolute;left:0;border:0;background:#fff;z-index:5}
@@ -213,12 +212,6 @@
 .sh-in iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0;transition:opacity .5s;background:#fff}.sh-in .in iframe{opacity:1}
 /* ---- one page, every product ---- */
 .dst{position:absolute;inset:0}
-.pi0{position:absolute;inset:0;opacity:0;transform:translateX(calc(var(--d,1)*-70px));transition:opacity .28s,transform .5s var(--ez)}
-.pi0.on{opacity:1;transform:none;transition:opacity .38s .1s,transform .7s var(--ez) .06s}
-.pi0 img{position:absolute;display:block;max-width:none}
-.pi0,.op .ng{background:#000}
-.tb0{position:absolute;padding:0;color:#86868b;transition:color .3s}.tb0 i{position:relative;display:block;width:100%;height:48px;overflow:hidden;border-radius:9px;background:#000;box-shadow:0 0 0 1px #3a3a3d;transition:box-shadow .3s}.tb0 img{position:absolute;display:block;max-width:none}.tb0 span{display:block;margin-top:7px;font:500 13px/1.2 var(--text);white-space:nowrap;text-align:center}
-.tb0:hover i{box-shadow:0 0 0 1px #86868b}.tb0.on{color:#f5f5f7}.tb0.on i{box-shadow:0 0 0 2px var(--blue)}
 /* below a small laptop, the text sits on top of the window */
 @media(max-width:1099px){
   .bl{display:flex;flex-direction:column;align-items:stretch;gap:26px;padding:min(5vh,52px) 28px 28px}
@@ -237,5 +230,7 @@
   #ty .bl-l{display:block}
   .sty{border-radius:18px}.sty .im{position:absolute;left:0;top:0;bottom:0;width:122px;height:auto}.sty .tx{left:140px;right:16px;top:18px}.sty h3{font-size:19px}.sty p{font-size:14.5px;line-height:1.42;margin-top:6px}.sty small{font-size:12.5px}
   .brw .bar{display:none}.blk h3{font-size:21px}.dd p{font-size:18px}.dd+.dd{margin-top:14px}.blk{text-align:left}
-  .sh-p{border-radius:22px}.sh-h{padding-top:min(5vh,34px)}.tb0 span{font-size:10.5px;letter-spacing:-.01em}.tb0 i{height:50px}
+  .sh-p{border-radius:22px}.sh-h{padding-top:min(5vh,34px)}
 }
+/* the page ends light, so the next project is dark on light here */
+.nx a{color:#1d1d1f;border-top-color:var(--line)}.nx span,.nx em,.nx i{color:var(--muted)}.nx a:hover i{color:#1d1d1f}.nx a:hover b{color:#424245}
