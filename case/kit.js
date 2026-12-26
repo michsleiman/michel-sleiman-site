@@ -51,7 +51,7 @@ var CS = (function(){
     S.forEach(function(s){ if(!s.near) return; var d = s.to - s.T;
       if(Math.abs(d) > 1e-4){ var up = d > 0, k = up ? Math.floor(s.T + 1e-6) : Math.ceil(s.T - 1e-6) - 1, gap = Math.abs(d), sp = (up ? 1 : 1.8)*(gap > 1.02 ? 1 + (s.o.rush || 2)*(gap - 1) : 1)*(up && s.r && s.r.bottom < innerHeight*1.04 ? s.o.end || 2.2 : 1), st = RMS ? 99 : dt/(s.o.dur[Math.max(0, Math.min(s.n - 1, k))] || 1600)*sp;
         s.T = up ? Math.min(s.to, s.T + st) : Math.max(s.to, s.T - st); render(s); busy = true }
-      else { var lv = s.o.live && s.o.live(s, ts, dt); if(lv || s.dirty){ s.dirty = false; s.o.draw(s.T, s); busy = true } } });
+      else { s.T = s.to; var lv = s.o.live && s.o.live(s, ts, dt); if(lv || s.dirty){ s.dirty = false; s.o.draw(s.T, s); busy = true } } });
     if(busy){ shade(); go() } else last = 0 }
   function go(){ if(!raf) raf = requestAnimationFrame(tick) }
   function scroll(){ var vh = innerHeight;
