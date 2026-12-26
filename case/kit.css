@@ -94,3 +94,17 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.012em}
 @media(max-width:760px){.nx em{font-size:14px}.nx svg{width:22px;height:22px}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.chor::before,.facts>div,.p-stats b span,.p-stats>div>span{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* the brief: what it is, the role and the outcome, on the first screen, before anything moves */
+.hero{padding-top:60px}
+.brief{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);column-gap:72px;align-items:start;margin-top:36px}
+.brief .lead{font-size:clamp(18px,1.36vw,20.5px);line-height:1.52;max-width:none;transition-delay:.1s}
+.brief .facts{grid-template-columns:1fr 1fr;gap:20px 28px;margin:0;padding:3px 0 0}.brief .facts::before{display:none}
+.brief .facts dd{font-size:16px;text-wrap:balance}
+.brief .p-stats{grid-column:1/-1;margin-top:30px;padding-top:26px}
+.brief .p-stats b{font-size:clamp(38px,3.7vw,54px)}.brief .p-stats>div>span{margin-top:6px;max-width:34ch}
+.hold .facts>div,.hold .p-stats>div>span{opacity:0!important;transition:none!important}.hold .p-stats b span{transform:translateY(118%)!important;transition:none!important}.hold .chor::before{transform:scaleX(0)!important;transition:none!important}
+@media(min-width:901px){.p-tag{max-width:none}}
+@media(max-width:900px){.brief{grid-template-columns:1fr;row-gap:24px}}
+@media(max-width:760px){.hero{padding-top:34px}.brief{margin-top:20px;row-gap:20px}.brief .lead{font-size:16.5px;line-height:1.48}.brief .facts{gap:14px 18px}.brief .facts dt{font-size:12px}.brief .facts dd{font-size:14.5px;margin-top:2px}
+  .brief .p-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:0;padding-top:18px}.brief .p-stats b{font-size:clamp(21px,6.1vw,28px);letter-spacing:-.045em}.brief .p-stats>div>span{font-size:11.5px;line-height:1.32;margin-top:4px}}

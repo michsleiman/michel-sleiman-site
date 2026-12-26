@@ -77,7 +77,7 @@ var CS = (function(){
     addEventListener('scroll', scroll, { passive: true }); if(D.fonts && D.fonts.ready) D.fonts.ready.then(ro); scroll();
     // reveals
     var on = function(e, f, th){ if(!('IntersectionObserver' in window)) return f(e); var x = new IntersectionObserver(function(q){ q.forEach(function(i){ if(i.isIntersecting){ f(e); x.disconnect() } }) }, { threshold: th }); x.observe(e) };
-    D.querySelectorAll('.rv').forEach(function(e){ on(e, function(){ e.classList.add('in') }, .12) });
+    D.querySelectorAll('.rv').forEach(function(e){ on(e, function(){ e.classList.add('in') }, e.classList.contains('p-hero') ? .01 : .12) });
     D.querySelectorAll('.chor').forEach(function(e){ on(e, function(){ e.classList.add('go') }, .35) });
     // pictures of a scene load while the one before it is on screen
     D.querySelectorAll('section').forEach(function(s){ var x = new IntersectionObserver(function(q){ if(q.some(function(k){ return k.isIntersecting })){ s.classList.add('ld'); s.querySelectorAll('[data-src]').forEach(function(i){ i.src = i.dataset.src; i.removeAttribute('data-src') }); x.disconnect() } }, { rootMargin: '170% 0px' }); x.observe(s) });

@@ -277,26 +277,19 @@
     CS.scene('changed', { n: 2, dur: [3200, 3000], len: [2.2, 2.4], size: function(s){ LOC.size(s); LAN.size(s) }, draw: function(T, s){ LOC.draw(T, LAN.rect()); LAN.draw(T - 1) }, live: function(s, ts, dt){ return s.T === 1 ? LOC.live(s, ts, dt) : s.T === 2 ? LAN.live(s, ts, dt) : false } });
   })();
 
-  /* ================= 6. the whole visit in five steps. Then it belongs to the visitor: from the first screen on, and as large as their own screen ================= */
+  /* ================= 6. the whole experience belongs to the visitor: from the first screen on, and as large as their own screen ================= */
   (function(){
-    // a phone sees the five steps; the experience itself was made for a computer
-    var PHONE = TOUCH && Math.min(screen.width, screen.height) < 600, sec = $('visit'), box = $('vs'), S, m, G = {}, vw = el('vw', BR + '<div class="va" role="group" aria-label="The interactive prospectus. Every part works."></div>', box), br = vw.firstChild, va = vw.lastChild, im = IMV.make(va, { full: 1 }), A1 = [1, 0, 3, 0, 0], ST = [['home', 'Choose a part'], ['film', 'Watch the film'], ['map', 'Find a location'], ['q3', 'Answer five questions'], ['res', 'See the courses']];
-    var bar = el('stp', ST.map(function(s){ return '<button type="button"><i></i>' + s[1] + '</button>' }).join(''), box), BB = [].slice.call(bar.children), on = -1, tt = 0, yours = 0, used = 0, ST2 = 3300, BH = 30; box.className = 'pz li';
-    if(PHONE){ sec.querySelectorAll('.h')[1].remove(); $('try').remove(); var na = document.querySelector('.nav a[href="#try"]'); if(na) na.parentNode.remove() }
-    BB.forEach(function(b, i){ b.addEventListener('click', function(){ go(i); tt = -4000 }) });
-    function go(i){ on = i; if(i > 2) im.answers(A1.slice(0, i === 3 ? 4 : 5)); im.go(ST[i][0]); BB.forEach(function(b, j){ b.classList.toggle('on', j === i) }) }
+    // it was made for a computer: a phone ends with the map
+    var sec = $('visit'), na = document.querySelector('.nav a[href="#visit"]'); if(TOUCH && Math.min(screen.width, screen.height) < 600){ sec.remove(); if(na) na.parentNode.remove(); return }
+    var box = $('vs'), S, G = {}, vw = el('vw', BR + '<div class="va" role="group" aria-label="The interactive prospectus. Every part works."></div>', box), br = vw.firstChild, va = vw.lastChild, im = IMV.make(va, { full: 1 }), on = 0, BH = 30; box.className = 'pz li';
     // whoever starts it in the small window gets the large one
-    im.touch = function(){ used = 1; if(!S || PHONE || S.to > 2) return; var r = sec.getBoundingClientRect(), nv = document.documentElement.classList.contains('embedded') ? 0 : 52; scrollTo({ top: scrollY + r.top - nv + (sec.offsetHeight - innerHeight)*L(S.cut[1], 1, .3), behavior: CS.RMS ? 'auto' : 'smooth' }) };
-    function size(s){ S = s; m = s.mob; var W = s.W, H = s.H, wide = W > H*1.150, h = wide ? H : Math.round(W*.5625), k = Math.min(W/im.W, h/im.H), bx = (W/k - im.W)/2, by = (h/k - im.H)/2, foot = m ? 44 : 70, gap = m ? 18 : Math.min(32, H*.036);
+    im.touch = function(){ if(!S || S.to > 1) return; var r = sec.getBoundingClientRect(), nv = document.documentElement.classList.contains('embedded') ? 0 : 52; scrollTo({ top: scrollY + r.top - nv + (sec.offsetHeight - innerHeight)*L(S.cut[0], 1, .3), behavior: CS.RMS ? 'auto' : 'smooth' }) };
+    function size(s){ S = s; var m = s.mob, W = s.W, H = s.H, wide = W > H*1.150, h = wide ? H : Math.round(W*.5625), k = Math.min(W/im.W, h/im.H), bx = (W/k - im.W)/2, by = (h/k - im.H)/2, gap = m ? 18 : Math.min(32, H*.036), foot = m ? 30 : Math.min(44, H*.05);
       css(vw, { width: W, height: h + BH }); css(va, { top: BH, width: W, height: h }); im.el.style.transform = 'translate(' + (bx*k).toFixed(2) + 'px,' + (by*k).toFixed(2) + 'px) scale(' + k.toFixed(5) + ')'; im.el.style.setProperty('--bx', bx.toFixed(1) + 'px'); im.el.style.setProperty('--by', by.toFixed(1) + 'px');
-      G.k = Math.min(m ? .94 : .78, (H - s.top - gap - foot)/(h + BH)); G.y = s.top + gap + Math.max(0, H - s.top - gap - foot - (h + BH)*G.k)*(m ? .28 : .4); G.y1 = (H - h)/2 - BH; G.by = G.y + (h + BH)*G.k + 14 }
-    function draw(T, s){ var a = seg(T, .06, .52), g = io(seg(T, 2.02, 2.94)), k = L(G.k, 1, g); put(vw, s.W*(1 - k)/2, L(G.y, G.y1, g) + (1 - oc(a))*60, k, iq(a)); br.style.opacity = 1 - seg(g, .5, .9); cls(vw, 'full', g >= 1); vw.style.pointerEvents = T > 1.3 ? '' : 'none';
-      put(bar, 0, G.by, 1, used ? 0 : seg(T, .5, .8)*(1 - seg(T, 1, 1.250))); if(T > 1.95) s.heads[1].e.style.opacity = 1 - seg(T, 2, 2.2);
-      // the five steps play until the next beat; there it goes back to the first screen
-      if(used) return; if(T < .05){ on = -1; tt = 0 } else if(T <= 1){ if(on < 0 || yours){ yours = 0; go(0); tt = 0 } } else if(T > 1.04 && !yours){ yours = 1; im.answers([]); im.go('start') } }
+      G.k = Math.min(m ? .94 : .78, (H - s.top - gap - foot)/(h + BH)); G.y = s.top + gap + Math.max(0, H - s.top - gap - foot - (h + BH)*G.k)*.4; G.y1 = (H - h)/2 - BH }
+    function draw(T, s){ var a = seg(T, .06, .60), g = io(seg(T, 1.02, 1.94)), k = L(G.k, 1, g); put(vw, s.W*(1 - k)/2, L(G.y, G.y1, g) + (1 - oc(a))*60, k, iq(a)); br.style.opacity = 1 - seg(g, .5, .9); cls(vw, 'full', g >= 1); vw.style.pointerEvents = T > .5 ? '' : 'none'; if(T > .95) s.heads[0].e.style.opacity = 1 - seg(T, 1, 1.2); if(!on && T > 0){ on = 1; im.go('start') } }
     WT.push(function(){ if(seen(S) && S.T > .5) im.play(); else im.pause() });
-    CS.scene('visit', { n: PHONE ? 1 : 3, dur: [2200, 1300, 1800], len: [2.300, 1.500, 2.100], size: size, draw: draw, bg: function(T){ return CS.mixA([245, 245, 247], [0, 0, 0], io(seg(T, 2.450, 2.940))) },
-      live: function(s, ts, dt){ if(s.T !== 1 || used || !seen(s)) return false; tt += dt; if(tt > ST2){ tt = 0; go((on + 1)%5) } bar.style.setProperty('--p', cl(tt/ST2).toFixed(3)); return true } });
+    CS.scene('visit', { n: 2, dur: [1600, 1800], len: [1.500, 2.100], size: size, draw: draw, bg: function(T){ return CS.mixA([245, 245, 247], [0, 0, 0], io(seg(T, 1.450, 1.940))) } });
   })();
 
   CS.start(); CS.panel(); var warm = 0; function ready(){ if(warm) return; warm = 1; setTimeout(CS.warm, 700) } addEventListener('scroll', ready, { passive: true }); addEventListener('wheel', ready, { passive: true }); addEventListener('touchstart', ready, { passive: true });
